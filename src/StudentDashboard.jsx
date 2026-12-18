@@ -22,6 +22,8 @@ import {
   Clock,
   BarChart3,
   Grid3x3,
+  Lock,
+  ShieldAlert,
 } from 'lucide-react';
 import { upscPrelimsQuestions } from './data/upscPrelimsQuestions';
 import { sscQuestions } from './data/sscQuestions';
@@ -92,6 +94,13 @@ const LABELS = {
     yourAnswerTag: 'Your answer',
     timeLeftLabel: 'Time Left',
     autoSubmittedMsg: "Time's up — your quiz was submitted automatically.",
+    secureModeLabel: 'Secure Exam Mode',
+    violationsLabel: 'Violations',
+    violationTabSwitchMsg: 'Warning: switching tabs or windows is not allowed during the exam.',
+    violationFullscreenMsg: 'Warning: exiting full-screen mode is not allowed during the exam.',
+    actionBlockedMsg: 'This action (copy, right-click or keyboard shortcut) is disabled during the exam.',
+    violationTerminatedMsg:
+      'Exam auto-submitted: too many security violations (tab switches / exiting full-screen).',
     performanceMatrixHeading: 'Performance Matrix',
     subjectWord: 'Subject',
     totalWord: 'Total',
@@ -226,6 +235,7 @@ const LABELS = {
         title: 'UPSC Prelims GS Paper I — Full Length Mock Test',
         examTag: 'UPSC Civil Services',
         timeLimitMinutes: 120,
+        secureMode: true,
         questions: upscPrelimsQuestions,
       },
       {
@@ -233,6 +243,7 @@ const LABELS = {
         title: 'SSC CGL / CHSL — Full Length Mock Test',
         examTag: 'SSC',
         timeLimitMinutes: 120,
+        secureMode: true,
         questions: sscQuestions,
       },
       {
@@ -240,6 +251,7 @@ const LABELS = {
         title: 'Banking (IBPS / SBI PO & Clerk) — Full Length Mock Test',
         examTag: 'Banking',
         timeLimitMinutes: 120,
+        secureMode: true,
         questions: bankingQuestions,
       },
     ],
@@ -463,6 +475,13 @@ const LABELS = {
     yourAnswerTag: 'तुमचे उत्तर',
     timeLeftLabel: 'उरलेला वेळ',
     autoSubmittedMsg: 'वेळ संपली — तुमची क्विझ आपोआप सबमिट करण्यात आली.',
+    secureModeLabel: 'सुरक्षित परीक्षा मोड',
+    violationsLabel: 'उल्लंघने',
+    violationTabSwitchMsg: 'इशारा: परीक्षेदरम्यान टॅब किंवा विंडो बदलण्याची परवानगी नाही.',
+    violationFullscreenMsg: 'इशारा: परीक्षेदरम्यान फुल-स्क्रीन मोडमधून बाहेर पडण्याची परवानगी नाही.',
+    actionBlockedMsg: 'ही क्रिया (कॉपी, राईट-क्लिक किंवा कीबोर्ड शॉर्टकट) परीक्षेदरम्यान बंद आहे.',
+    violationTerminatedMsg:
+      'परीक्षा आपोआप सबमिट झाली: सुरक्षा उल्लंघनांची संख्या जास्त झाली (टॅब बदलणे / फुल-स्क्रीनमधून बाहेर पडणे).',
     performanceMatrixHeading: 'कामगिरी विश्लेषण',
     subjectWord: 'विषय',
     totalWord: 'एकूण',
@@ -792,18 +811,89 @@ export default function StudentDashboard({
   const [remainingSeconds, setRemainingSeconds] = useState(null);
   const [quizTotalSeconds, setQuizTotalSeconds] = useState(null);
   const [showDetailedReview, setShowDetailedReview] = useState(false);
-  const [autoSubmitted, setAutoSubmitted] = useState(false);
+  const [autoSubmitReason, setAutoSubmitReason] = useState(null);
+  const [activeQuizSecure, setActiveQuizSecure] = useState(false);
+  const [secureViolationCount, setSecureViolationCount] = useState(0);
+  const [secureNotice, setSecureNotice] = useState(null);
 
   useEffect(() => {
     if (activeQuizId === null || quizSubmitted || remainingSeconds === null) return undefined;
     if (remainingSeconds <= 0) {
       setQuizSubmitted(true);
-      setAutoSubmitted(true);
+      setAutoSubmitReason('time');
       return undefined;
     }
     const timerId = setTimeout(() => setRemainingSeconds((s) => s - 1), 1000);
     return () => clearTimeout(timerId);
   }, [activeQuizId, quizSubmitted, remainingSeconds]);
+
+  useEffect(() => {
+    if (!activeQuizId || !activeQuizSecure || quizSubmitted) return undefined;
+
+    const registerViolation = (kind) => {
+      setSecureViolationCount((prev) => {
+        const next = prev + 1;
+        if (next >= 3) {
+          setSecureNotice({ kind: 'terminated', count: next });
+          setQuizSubmitted(true);
+          setAutoSubmitReason('violation');
+        } else {
+          setSecureNotice({ kind, count: next });
+        }
+        return next;
+      });
+    };
+
+    const handleVisibility = () => {
+      if (document.hidden) registerViolation('tabSwitch');
+    };
+    const handleFullscreenChange = () => {
+      if (!document.fullscreenElement) registerViolation('fullscreenExit');
+    };
+    const blockAction = (e) => {
+      e.preventDefault();
+      setSecureNotice({ kind: 'blocked', count: 0 });
+    };
+    const handleKeydown = (e) => {
+      const k = e.key.toLowerCase();
+      const isCtrlCmd = e.ctrlKey || e.metaKey;
+      const blockedCombo = isCtrlCmd && ['c', 'v', 'x', 'u', 's', 'p'].includes(k);
+      const blockedDevtools = e.key === 'F12' || (isCtrlCmd && e.shiftKey && ['i', 'j', 'c'].includes(k));
+      if (blockedCombo || blockedDevtools) {
+        e.preventDefault();
+        setSecureNotice({ kind: 'blocked', count: 0 });
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibility);
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    document.addEventListener('copy', blockAction);
+    document.addEventListener('cut', blockAction);
+    document.addEventListener('paste', blockAction);
+    document.addEventListener('contextmenu', blockAction);
+    document.addEventListener('keydown', handleKeydown);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+      document.removeEventListener('copy', blockAction);
+      document.removeEventListener('cut', blockAction);
+      document.removeEventListener('paste', blockAction);
+      document.removeEventListener('contextmenu', blockAction);
+      document.removeEventListener('keydown', handleKeydown);
+    };
+  }, [activeQuizId, activeQuizSecure, quizSubmitted]);
+
+  useEffect(() => {
+    if (!secureNotice || secureNotice.kind === 'terminated') return undefined;
+    const timer = setTimeout(() => setSecureNotice(null), 4000);
+    return () => clearTimeout(timer);
+  }, [secureNotice]);
+
+  useEffect(() => {
+    if (quizSubmitted && typeof document !== 'undefined' && document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    }
+  }, [quizSubmitted]);
 
   const navItems = [
     { id: 'dashboard', label: t.navDashboard, icon: LayoutDashboard },
@@ -1456,17 +1546,29 @@ export default function StudentDashboard({
                             {formatClock(quiz.timeLimitMinutes * 60)}
                           </div>
                         )}
+                        {quiz.secureMode && (
+                          <div style={{ color: '#C69B42' }} className="flex items-center gap-1 font-bold">
+                            <Lock className="w-3.5 h-3.5" />
+                            {t.secureModeLabel}
+                          </div>
+                        )}
                         <button
                           type="button"
                           onClick={() => {
                             setActiveQuizId(quiz.id);
                             setQuizAnswers({});
                             setQuizSubmitted(false);
-                            setAutoSubmitted(false);
+                            setAutoSubmitReason(null);
                             setShowDetailedReview(false);
                             const secs = quiz.timeLimitMinutes ? quiz.timeLimitMinutes * 60 : null;
                             setRemainingSeconds(secs);
                             setQuizTotalSeconds(secs);
+                            setSecureViolationCount(0);
+                            setSecureNotice(null);
+                            setActiveQuizSecure(!!quiz.secureMode);
+                            if (quiz.secureMode && document.documentElement.requestFullscreen) {
+                              document.documentElement.requestFullscreen().catch(() => {});
+                            }
                           }}
                           className="px-4 py-1.5 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] font-bold"
                         >
@@ -1510,15 +1612,34 @@ export default function StudentDashboard({
                     setActiveQuizId(null);
                     setRemainingSeconds(null);
                     setQuizTotalSeconds(null);
-                    setAutoSubmitted(false);
+                    setAutoSubmitReason(null);
                     setShowDetailedReview(false);
+                    setActiveQuizSecure(false);
+                    setSecureViolationCount(0);
+                    setSecureNotice(null);
+                    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
                   };
 
                   return (
-                    <div style={panelStyle} className="rounded-3xl border p-6 space-y-5 text-xs shadow-sm">
+                    <div
+                      style={panelStyle}
+                      className={`rounded-3xl border p-6 space-y-5 text-xs shadow-sm ${
+                        activeQuizSecure && !quizSubmitted ? 'select-none' : ''
+                      }`}
+                    >
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <h2 className="font-serif text-xl font-bold">{quiz.title}</h2>
                         <div className="flex items-center gap-3">
+                          {activeQuizSecure && !quizSubmitted && (
+                            <div
+                              style={{ borderColor: '#C69B42', color: '#C69B42' }}
+                              className="flex items-center gap-1.5 px-3 py-1 rounded-full border font-bold"
+                              title={`${t.violationsLabel}: ${secureViolationCount}/3`}
+                            >
+                              <Lock className="w-3.5 h-3.5" />
+                              {t.secureModeLabel} • {t.violationsLabel}: {secureViolationCount}/3
+                            </div>
+                          )}
                           {!quizSubmitted && remainingSeconds !== null && (
                             <div
                               style={subStyle}
@@ -1539,7 +1660,26 @@ export default function StudentDashboard({
                         </div>
                       </div>
 
-                      {autoSubmitted && quizSubmitted && (
+                      {secureNotice && !quizSubmitted && (
+                        <div
+                          style={{
+                            backgroundColor: darkMode ? 'rgba(239,68,68,0.15)' : '#FEF2F2',
+                            borderColor: '#EF4444',
+                          }}
+                          className="p-3 rounded-2xl border font-bold flex items-center gap-2"
+                        >
+                          <ShieldAlert className="w-4 h-4 shrink-0" style={{ color: '#EF4444' }} />
+                          <span>
+                            {secureNotice.kind === 'tabSwitch' &&
+                              `${t.violationTabSwitchMsg} (${secureNotice.count}/3)`}
+                            {secureNotice.kind === 'fullscreenExit' &&
+                              `${t.violationFullscreenMsg} (${secureNotice.count}/3)`}
+                            {secureNotice.kind === 'blocked' && t.actionBlockedMsg}
+                          </span>
+                        </div>
+                      )}
+
+                      {autoSubmitReason === 'time' && quizSubmitted && (
                         <div
                           style={{
                             backgroundColor: darkMode ? 'rgba(239,68,68,0.15)' : '#FEF2F2',
@@ -1548,6 +1688,19 @@ export default function StudentDashboard({
                           className="p-3 rounded-2xl border font-bold"
                         >
                           {t.autoSubmittedMsg}
+                        </div>
+                      )}
+
+                      {autoSubmitReason === 'violation' && quizSubmitted && (
+                        <div
+                          style={{
+                            backgroundColor: darkMode ? 'rgba(239,68,68,0.15)' : '#FEF2F2',
+                            borderColor: '#EF4444',
+                          }}
+                          className="p-3 rounded-2xl border font-bold flex items-center gap-2"
+                        >
+                          <ShieldAlert className="w-4 h-4 shrink-0" style={{ color: '#EF4444' }} />
+                          {t.violationTerminatedMsg}
                         </div>
                       )}
 
@@ -1763,9 +1916,14 @@ export default function StudentDashboard({
                           onClick={() => {
                             setQuizAnswers({});
                             setQuizSubmitted(false);
-                            setAutoSubmitted(false);
+                            setAutoSubmitReason(null);
                             setShowDetailedReview(false);
                             setRemainingSeconds(quizTotalSeconds);
+                            setSecureViolationCount(0);
+                            setSecureNotice(null);
+                            if (activeQuizSecure && document.documentElement.requestFullscreen) {
+                              document.documentElement.requestFullscreen().catch(() => {});
+                            }
                           }}
                           className="px-5 py-2 rounded-full bg-[#3D3019] text-[#FFF8E9] font-bold"
                         >
