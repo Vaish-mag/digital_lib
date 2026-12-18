@@ -794,7 +794,7 @@ export default function StudentDashboard({
             </div>
           )}
 
-          {activeNav === 'question-banks' && (
+                    {activeNav === 'question-banks' && (
             <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs shadow-sm">
               <h2 className="font-serif text-xl font-bold">{t.qbHeading}</h2>
               <div className="grid md:grid-cols-2 gap-4">
@@ -837,9 +837,46 @@ export default function StudentDashboard({
                   </div>
                 ))}
               </div>
+            </div>
+          )}
+
+          {activeNav === 'attendance' && (
+            <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-serif text-xl font-bold">{t.attendanceHeading}</h2>
+                <span style={emeraldBadgeStyle} className="px-3 py-1 rounded-full font-extrabold">
+                  {presentCount} / {attendanceRecords.length} {t.presentWord} ({attendancePct}%)
+                </span>
+              </div>
+
+              <div className="space-y-2">
+                {attendanceRecords.map((rec) => (
+                  <div
+                    key={rec.id}
+                    style={subStyle}
+                    className="p-3.5 rounded-2xl border flex flex-wrap items-center justify-between gap-2"
+                  >
+                    <div>
+                      <div className="font-bold">{rec.topic}</div>
+                      <div style={{ color: mutedText }} className="font-medium">
+                        {rec.batch} • {rec.date}
+                      </div>
+                    </div>
+                    <span
+                      className={`px-3 py-1 rounded-full font-extrabold text-[11px] ${
+                        rec.status === 'Present'
+                          ? 'bg-[#4F5832] text-[#FFF8E9]'
+                          : 'bg-[#991B1B] text-[#FFF8E9]'
+                      }`}
+                    >
+                      {rec.status === 'Present' ? t.presentWord : t.absentWord}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
           )}
+          
 
           {activeNav === 'attendance' && (
             <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs shadow-sm">
