@@ -1017,7 +1017,6 @@ export default function StudentDashboard({
 
           {activeNav === 'library' && (
             <div className="space-y-6">
-              {bookSetsBlock}
               {externalResourcesBlock}
               {examSectorsBlock}
             </div>
@@ -1025,6 +1024,7 @@ export default function StudentDashboard({
 
           {activeNav === 'ebooks' && (
             <div className="space-y-6">
+              {bookSetsBlock}
               <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 text-xs">
               {ebooks.map((book) => {
                 const isSelected = selectedBook?.id === book.id;
