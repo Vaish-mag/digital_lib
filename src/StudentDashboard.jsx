@@ -15,6 +15,7 @@ import {
   FileText,
   PlayCircle,
   X,
+  ExternalLink,
 } from 'lucide-react';
 
 const LABELS = {
@@ -87,6 +88,67 @@ const LABELS = {
         summary: 'Concise factual notes for Prelims MCQs and Mains answer enrichment.',
       },
     ],
+    freeResourcesHeading: 'Free Official Resources',
+    freeResourcesSub: 'Items marked "PDF" open the document directly; others go to the official portal (opens in a new tab)',
+    resourceGroups: [
+      {
+        category: 'NCERT & Core Study Material',
+        links: [
+          {
+            name: 'NCERT Class 10 Polity — Ch.1 Power-Sharing',
+            previewUrl: 'https://ncert.nic.in/textbook/pdf/jess401.pdf',
+          },
+          {
+            name: 'NCERT Class 10 Economics — Ch.1 Development',
+            previewUrl: 'https://ncert.nic.in/textbook/pdf/jess201.pdf',
+          },
+          {
+            name: 'NCERT Class 10 History — Ch.1 Nationalism in Europe',
+            previewUrl: 'https://ncert.nic.in/textbook/pdf/jess301.pdf',
+          },
+          { name: 'NCERT Textbooks (All Classes & Subjects)', url: 'https://ncert.nic.in/textbook.php' },
+          { name: 'National Digital Library of India', url: 'https://ndl.iitkgp.ac.in/' },
+        ],
+      },
+      {
+        category: 'Current Affairs & Govt. Publications',
+        links: [
+          {
+            name: 'Economic Survey — Full Report',
+            previewUrl: 'https://www.indiabudget.gov.in/economicsurvey/doc/echapter.pdf',
+          },
+          { name: 'PIB — Press Information Bureau', url: 'https://pib.gov.in/' },
+          { name: 'Yojana Magazine', url: 'https://yojana.gov.in/' },
+          { name: 'Kurukshetra Magazine', url: 'https://kurukshetra.gov.in/' },
+        ],
+      },
+      {
+        category: 'UPSC / Civil Services',
+        links: [
+          {
+            name: 'UPSC CSE Prelims 2025 — GS Paper I (PYQ)',
+            previewUrl:
+              'https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-I-26052025.pdf',
+          },
+          { name: 'UPSC Official (Syllabus & All Papers)', url: 'https://upsc.gov.in/' },
+          { name: 'India Code (Constitution & Laws)', url: 'https://www.indiacode.nic.in/' },
+          { name: 'PRS Legislative Research', url: 'https://prsindia.org/' },
+        ],
+      },
+      {
+        category: 'MPSC / Maharashtra State Services',
+        links: [{ name: 'MPSC Official Site', url: 'https://mpsc.gov.in/' }],
+      },
+      {
+        category: 'SSC, Banking & Railways',
+        links: [
+          { name: 'SSC Official (Previous Papers)', url: 'https://ssc.nic.in/' },
+          { name: 'IBPS (Banking)', url: 'https://www.ibps.in/' },
+          { name: 'RBI Recruitment', url: 'https://opportunities.rbi.org.in/' },
+          { name: 'RRB (Railways)', url: 'https://www.rrbapply.gov.in/' },
+        ],
+      },
+    ],
   },
   mr: {
     portalTag: 'विद्यार्थी पोर्टल',
@@ -155,6 +217,67 @@ const LABELS = {
         tag: 'अर्थव्यवस्था व विज्ञान',
         title: 'RBI पतधोरण, हरित ऊर्जा व अवकाश मोहीम मासिक आढावा',
         summary: 'पूर्व व मुख्य परीक्षेसाठी उपयुक्त संक्षिप्त तथ्यात्मक नोट्स.',
+      },
+    ],
+    freeResourcesHeading: 'मोफत अधिकृत संसाधने',
+    freeResourcesSub: '"PDF" असलेल्या वस्तू थेट उघडतात; इतर अधिकृत संकेतस्थळावर जातात (नवीन टॅबमध्ये)',
+    resourceGroups: [
+      {
+        category: 'NCERT व मुख्य अभ्यास साहित्य',
+        links: [
+          {
+            name: 'NCERT इयत्ता १० राज्यशास्त्र — प्रकरण १ सत्तेची वाटणी',
+            previewUrl: 'https://ncert.nic.in/textbook/pdf/jess401.pdf',
+          },
+          {
+            name: 'NCERT इयत्ता १० अर्थशास्त्र — प्रकरण १ विकास',
+            previewUrl: 'https://ncert.nic.in/textbook/pdf/jess201.pdf',
+          },
+          {
+            name: 'NCERT इयत्ता १० इतिहास — प्रकरण १ राष्ट्रवाद',
+            previewUrl: 'https://ncert.nic.in/textbook/pdf/jess301.pdf',
+          },
+          { name: 'NCERT पाठ्यपुस्तके (सर्व इयत्ता व विषय)', url: 'https://ncert.nic.in/textbook.php' },
+          { name: 'राष्ट्रीय डिजिटल ग्रंथालय (NDLI)', url: 'https://ndl.iitkgp.ac.in/' },
+        ],
+      },
+      {
+        category: 'चालू घडामोडी व सरकारी प्रकाशने',
+        links: [
+          {
+            name: 'आर्थिक पाहणी अहवाल — संपूर्ण अहवाल',
+            previewUrl: 'https://www.indiabudget.gov.in/economicsurvey/doc/echapter.pdf',
+          },
+          { name: 'PIB — प्रेस माहिती ब्यूरो', url: 'https://pib.gov.in/' },
+          { name: 'योजना मासिक', url: 'https://yojana.gov.in/' },
+          { name: 'कुरुक्षेत्र मासिक', url: 'https://kurukshetra.gov.in/' },
+        ],
+      },
+      {
+        category: 'UPSC / नागरी सेवा',
+        links: [
+          {
+            name: 'UPSC CSE पूर्व २०२५ — GS पेपर १ (मागील प्रश्नपत्रिका)',
+            previewUrl:
+              'https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-I-26052025.pdf',
+          },
+          { name: 'UPSC अधिकृत संकेतस्थळ (अभ्यासक्रम व सर्व पेपर)', url: 'https://upsc.gov.in/' },
+          { name: 'India Code (राज्यघटना व कायदे)', url: 'https://www.indiacode.nic.in/' },
+          { name: 'PRS Legislative Research', url: 'https://prsindia.org/' },
+        ],
+      },
+      {
+        category: 'MPSC / महाराष्ट्र राज्यसेवा',
+        links: [{ name: 'MPSC अधिकृत संकेतस्थळ', url: 'https://mpsc.gov.in/' }],
+      },
+      {
+        category: 'SSC, बँकिंग व रेल्वे',
+        links: [
+          { name: 'SSC अधिकृत संकेतस्थळ (मागील प्रश्नपत्रिका)', url: 'https://ssc.nic.in/' },
+          { name: 'IBPS (बँकिंग)', url: 'https://www.ibps.in/' },
+          { name: 'RBI भरती', url: 'https://opportunities.rbi.org.in/' },
+          { name: 'RRB (रेल्वे)', url: 'https://www.rrbapply.gov.in/' },
+        ],
       },
     ],
   },
@@ -610,7 +733,9 @@ export default function StudentDashboard({
           )}
 
           {(activeNav === 'ebooks' || activeNav === 'library') && (
-            <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 text-xs">
+            <div className="space-y-6">
+              {externalResourcesBlock}
+              <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 text-xs">
               {ebooks.map((book) => {
                 const isSelected = selectedBook?.id === book.id;
                 return (
@@ -665,6 +790,7 @@ export default function StudentDashboard({
                   </div>
                 );
               })}
+              </div>
             </div>
           )}
 
@@ -710,6 +836,7 @@ export default function StudentDashboard({
                     </div>
                   </div>
                 ))}
+              </div>
               </div>
             </div>
           )}
