@@ -16,6 +16,9 @@ import {
   PlayCircle,
   X,
   ExternalLink,
+  ListChecks,
+  CheckCircle2,
+  XCircle,
 } from 'lucide-react';
 
 const ncertChapters = (code, count, chapterWord = 'Chapter') =>
@@ -37,6 +40,7 @@ const LABELS = {
     navCurrentAffairs: 'Current Affairs',
     navEbooks: 'E-Books',
     navLibrary: 'Digital Library',
+    navQuizzes: 'Quizzes',
     navQuestionBanks: 'Question Banks',
     navAttendance: 'Attendance',
     statEbooks: 'E-Books Available',
@@ -61,6 +65,114 @@ const LABELS = {
     viewFileBtn: 'Read',
     qbHeading: 'Question Banks',
     filesCount: 'files',
+    quizzesHeading: 'Quizzes',
+    quizzesSub: 'Quick multiple-choice quizzes — pick an answer for each question, then submit to see your score',
+    questionsWord: 'Questions',
+    startQuizBtn: 'Start Quiz',
+    backToQuizzesBtn: 'Back to Quizzes',
+    scoreLabel: 'Your Score',
+    submitQuizBtn: 'Submit Quiz',
+    retakeQuizBtn: 'Retake Quiz',
+    correctAnswerTag: 'Correct answer',
+    yourAnswerTag: 'Your answer',
+    quizzes: [
+      {
+        id: 'polity-quiz-1',
+        title: 'Indian Polity — Quick Quiz',
+        examTag: 'UPSC / MPSC',
+        questions: [
+          {
+            q: 'Who is known as the "Father of the Indian Constitution"?',
+            options: ['Mahatma Gandhi', 'Dr. B.R. Ambedkar', 'Jawaharlal Nehru', 'Sardar Patel'],
+            correct: 1,
+          },
+          {
+            q: 'The Constitution of India was adopted on which date?',
+            options: ['26 January 1950', '15 August 1947', '26 November 1949', '26 January 1949'],
+            correct: 2,
+          },
+          {
+            q: 'How many Fundamental Duties are currently listed in the Constitution?',
+            options: ['9', '10', '11', '12'],
+            correct: 2,
+          },
+          {
+            q: 'Which Article of the Constitution abolished untouchability?',
+            options: ['Article 15', 'Article 17', 'Article 19', 'Article 21'],
+            correct: 1,
+          },
+          {
+            q: 'The Right to Education is a Fundamental Right under which Article?',
+            options: ['Article 14', 'Article 19', 'Article 21A', 'Article 32'],
+            correct: 2,
+          },
+        ],
+      },
+      {
+        id: 'geography-quiz-1',
+        title: 'Indian Geography — Quick Quiz',
+        examTag: 'SSC / Railways',
+        questions: [
+          {
+            q: 'Which is the longest river in India?',
+            options: ['Godavari', 'Yamuna', 'Narmada', 'Ganga'],
+            correct: 3,
+          },
+          {
+            q: 'Mount K2 is located in which mountain range?',
+            options: ['Himalayas', 'Karakoram', 'Aravalli', 'Western Ghats'],
+            correct: 1,
+          },
+          {
+            q: 'Which state has the longest coastline in India?',
+            options: ['Maharashtra', 'Tamil Nadu', 'Gujarat', 'Andhra Pradesh'],
+            correct: 2,
+          },
+          {
+            q: 'The Tropic of Cancer passes through how many Indian states?',
+            options: ['6', '7', '8', '9'],
+            correct: 2,
+          },
+          {
+            q: 'Which is the largest desert in India?',
+            options: ['Thar', 'Rann of Kutch', 'Deccan', 'Rajasthan'],
+            correct: 0,
+          },
+        ],
+      },
+      {
+        id: 'gk-quiz-1',
+        title: 'General Knowledge — Quick Quiz',
+        examTag: 'Banking / All Exams',
+        questions: [
+          {
+            q: 'The Reserve Bank of India (RBI) was established in which year?',
+            options: ['1935', '1947', '1950', '1969'],
+            correct: 0,
+          },
+          {
+            q: 'Who was the first President of India?',
+            options: ['Jawaharlal Nehru', 'Dr. Rajendra Prasad', 'Dr. S. Radhakrishnan', 'Zakir Hussain'],
+            correct: 1,
+          },
+          {
+            q: 'SEBI regulates which sector in India?',
+            options: ['Banking', 'Insurance', 'Securities Market', 'Telecom'],
+            correct: 2,
+          },
+          {
+            q: 'NITI Aayog replaced which earlier body?',
+            options: ['Finance Commission', 'Planning Commission', 'Law Commission', 'Election Commission'],
+            correct: 1,
+          },
+          {
+            q: 'The headquarters of the United Nations is located in?',
+            options: ['Geneva', 'Paris', 'London', 'New York'],
+            correct: 3,
+          },
+        ],
+      },
+    ],
     attendanceHeading: 'Attendance Record',
     presentWord: 'Present',
     absentWord: 'Absent',
@@ -244,6 +356,7 @@ const LABELS = {
     navCurrentAffairs: 'चालू घडामोडी',
     navEbooks: 'ई-पुस्तके',
     navLibrary: 'डिजिटल ग्रंथालय',
+    navQuizzes: 'प्रश्नमंजुषा',
     navQuestionBanks: 'प्रश्नसंच',
     navAttendance: 'उपस्थिती नोंद',
     statEbooks: 'उपलब्ध ई-पुस्तके',
@@ -268,6 +381,114 @@ const LABELS = {
     viewFileBtn: 'वाचा',
     qbHeading: 'प्रश्नसंच (Question Banks)',
     filesCount: 'फाईल',
+    quizzesHeading: 'प्रश्नमंजुषा',
+    quizzesSub: 'जलद बहुपर्यायी प्रश्नमंजुषा — प्रत्येक प्रश्नासाठी उत्तर निवडा, नंतर सबमिट करून तुमचा गुण पहा',
+    questionsWord: 'प्रश्न',
+    startQuizBtn: 'क्विझ सुरू करा',
+    backToQuizzesBtn: 'प्रश्नमंजुषांकडे परत जा',
+    scoreLabel: 'तुमचा गुण',
+    submitQuizBtn: 'क्विझ सबमिट करा',
+    retakeQuizBtn: 'पुन्हा द्या',
+    correctAnswerTag: 'बरोबर उत्तर',
+    yourAnswerTag: 'तुमचे उत्तर',
+    quizzes: [
+      {
+        id: 'polity-quiz-1',
+        title: 'भारतीय राज्यव्यवस्था — जलद क्विझ',
+        examTag: 'UPSC / MPSC',
+        questions: [
+          {
+            q: '"भारतीय राज्यघटनेचे जनक" म्हणून कोणाला ओळखले जाते?',
+            options: ['महात्मा गांधी', 'डॉ. बी.आर. आंबेडकर', 'जवाहरलाल नेहरू', 'सरदार पटेल'],
+            correct: 1,
+          },
+          {
+            q: 'भारताची राज्यघटना कोणत्या तारखेला स्वीकारण्यात आली?',
+            options: ['२६ जानेवारी १९५०', '१५ ऑगस्ट १९४७', '२६ नोव्हेंबर १९४९', '२६ जानेवारी १९४९'],
+            correct: 2,
+          },
+          {
+            q: 'राज्यघटनेत सध्या किती मूलभूत कर्तव्ये नमूद आहेत?',
+            options: ['९', '१०', '११', '१२'],
+            correct: 2,
+          },
+          {
+            q: 'राज्यघटनेच्या कोणत्या कलमाने अस्पृश्यता नष्ट केली?',
+            options: ['कलम १५', 'कलम १७', 'कलम १९', 'कलम २१'],
+            correct: 1,
+          },
+          {
+            q: 'शिक्षणाचा हक्क हा कोणत्या कलमाखाली मूलभूत हक्क आहे?',
+            options: ['कलम १४', 'कलम १९', 'कलम २१अ', 'कलम ३२'],
+            correct: 2,
+          },
+        ],
+      },
+      {
+        id: 'geography-quiz-1',
+        title: 'भारतीय भूगोल — जलद क्विझ',
+        examTag: 'SSC / रेल्वे',
+        questions: [
+          {
+            q: 'भारतातील सर्वात लांब नदी कोणती?',
+            options: ['गोदावरी', 'यमुना', 'नर्मदा', 'गंगा'],
+            correct: 3,
+          },
+          {
+            q: 'माउंट के२ कोणत्या पर्वतरांगेत आहे?',
+            options: ['हिमालय', 'काराकोरम', 'अरवली', 'पश्चिम घाट'],
+            correct: 1,
+          },
+          {
+            q: 'भारतातील सर्वात लांब किनारपट्टी कोणत्या राज्याची आहे?',
+            options: ['महाराष्ट्र', 'तामिळनाडू', 'गुजरात', 'आंध्र प्रदेश'],
+            correct: 2,
+          },
+          {
+            q: 'कर्कवृत्त भारतातील किती राज्यांतून जाते?',
+            options: ['६', '७', '८', '९'],
+            correct: 2,
+          },
+          {
+            q: 'भारतातील सर्वात मोठे वाळवंट कोणते?',
+            options: ['थर', 'कच्छचे रण', 'दख्खन', 'राजस्थान'],
+            correct: 0,
+          },
+        ],
+      },
+      {
+        id: 'gk-quiz-1',
+        title: 'सामान्य ज्ञान — जलद क्विझ',
+        examTag: 'बँकिंग / सर्व परीक्षा',
+        questions: [
+          {
+            q: 'भारतीय रिझर्व्ह बँक (RBI) ची स्थापना कोणत्या वर्षी झाली?',
+            options: ['१९३५', '१९४७', '१९५०', '१९६९'],
+            correct: 0,
+          },
+          {
+            q: 'भारताचे पहिले राष्ट्रपती कोण होते?',
+            options: ['जवाहरलाल नेहरू', 'डॉ. राजेंद्र प्रसाद', 'डॉ. एस. राधाकृष्णन', 'झाकीर हुसेन'],
+            correct: 1,
+          },
+          {
+            q: 'SEBI भारतात कोणत्या क्षेत्राचे नियमन करते?',
+            options: ['बँकिंग', 'विमा', 'रोखे बाजार (Securities Market)', 'दूरसंचार'],
+            correct: 2,
+          },
+          {
+            q: 'NITI आयोगाने यापूर्वीच्या कोणत्या संस्थेची जागा घेतली?',
+            options: ['वित्त आयोग', 'नियोजन आयोग', 'विधि आयोग', 'निवडणूक आयोग'],
+            correct: 1,
+          },
+          {
+            q: 'संयुक्त राष्ट्रांचे मुख्यालय कोठे आहे?',
+            options: ['जिनिव्हा', 'पॅरिस', 'लंडन', 'न्यूयॉर्क'],
+            correct: 3,
+          },
+        ],
+      },
+    ],
     attendanceHeading: 'उपस्थिती अहवाल',
     presentWord: 'हजर',
     absentWord: 'गैरहजर',
@@ -461,6 +682,9 @@ export default function StudentDashboard({
   const [selectedBook, setSelectedBook] = useState(null);
   const [previewFile, setPreviewFile] = useState(null);
   const [selectedCert, setSelectedCert] = useState(null);
+  const [activeQuizId, setActiveQuizId] = useState(null);
+  const [quizAnswers, setQuizAnswers] = useState({});
+  const [quizSubmitted, setQuizSubmitted] = useState(false);
 
   const navItems = [
     { id: 'dashboard', label: t.navDashboard, icon: LayoutDashboard },
@@ -468,6 +692,7 @@ export default function StudentDashboard({
     { id: 'current-affairs', label: t.navCurrentAffairs, icon: Newspaper },
     { id: 'ebooks', label: t.navEbooks, icon: BookMarked },
     { id: 'library', label: t.navLibrary, icon: Library },
+    { id: 'quizzes', label: t.navQuizzes, icon: ListChecks },
     { id: 'question-banks', label: t.navQuestionBanks, icon: FileQuestion },
     { id: 'attendance', label: t.navAttendance, icon: CalendarCheck },
   ];
@@ -1081,6 +1306,162 @@ export default function StudentDashboard({
                 );
               })}
               </div>
+            </div>
+          )}
+
+          {activeNav === 'quizzes' && (
+            <div className="space-y-6">
+              {!activeQuizId ? (
+                <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs shadow-sm">
+                  <div>
+                    <h2 className="font-serif text-xl font-bold">{t.quizzesHeading}</h2>
+                    <p style={{ color: mutedText }} className="font-semibold">
+                      {t.quizzesSub}
+                    </p>
+                  </div>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    {t.quizzes.map((quiz) => (
+                      <div key={quiz.id} style={subStyle} className="p-4 rounded-2xl border space-y-2.5">
+                        <div className="flex items-center justify-between">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#66603A] text-[#FFF8E9] font-bold text-[11px]">
+                            {quiz.examTag}
+                          </span>
+                          <span style={{ color: mutedText }} className="font-bold">
+                            {quiz.questions.length} {t.questionsWord}
+                          </span>
+                        </div>
+                        <h3 className="font-serif text-base font-bold">{quiz.title}</h3>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setActiveQuizId(quiz.id);
+                            setQuizAnswers({});
+                            setQuizSubmitted(false);
+                          }}
+                          className="px-4 py-1.5 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] font-bold"
+                        >
+                          {t.startQuizBtn}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                (() => {
+                  const quiz = t.quizzes.find((q) => q.id === activeQuizId);
+                  if (!quiz) return null;
+                  const score = quiz.questions.reduce(
+                    (acc, q, qi) => acc + (quizAnswers[qi] === q.correct ? 1 : 0),
+                    0
+                  );
+                  return (
+                    <div style={panelStyle} className="rounded-3xl border p-6 space-y-5 text-xs shadow-sm">
+                      <div className="flex items-center justify-between gap-3">
+                        <h2 className="font-serif text-xl font-bold">{quiz.title}</h2>
+                        <button
+                          type="button"
+                          onClick={() => setActiveQuizId(null)}
+                          style={innerRowStyle}
+                          className="px-3 py-1 rounded-full border font-bold shrink-0"
+                        >
+                          {t.backToQuizzesBtn}
+                        </button>
+                      </div>
+
+                      {quizSubmitted && (
+                        <div
+                          style={subStyle}
+                          className="p-4 rounded-2xl border-2 border-[#C69B42] font-bold text-sm"
+                        >
+                          {t.scoreLabel}: {score} / {quiz.questions.length}
+                        </div>
+                      )}
+
+                      <div className="space-y-4">
+                        {quiz.questions.map((q, qi) => {
+                          const selected = quizAnswers[qi];
+                          return (
+                            <div key={qi} style={subStyle} className="p-4 rounded-2xl border space-y-2.5">
+                              <div className="font-bold">
+                                {qi + 1}. {q.q}
+                              </div>
+                              <div className="space-y-1.5">
+                                {q.options.map((opt, oi) => {
+                                  const isCorrect = oi === q.correct;
+                                  const isSelected = oi === selected;
+                                  let optStyle = innerRowStyle;
+                                  if (quizSubmitted && isCorrect) {
+                                    optStyle = {
+                                      backgroundColor: darkMode ? 'rgba(16,185,129,0.18)' : '#ECFDF5',
+                                      borderColor: '#10B981',
+                                      color: innerRowStyle.color,
+                                    };
+                                  } else if (quizSubmitted && isSelected) {
+                                    optStyle = {
+                                      backgroundColor: darkMode ? 'rgba(239,68,68,0.15)' : '#FEF2F2',
+                                      borderColor: '#EF4444',
+                                      color: innerRowStyle.color,
+                                    };
+                                  } else if (!quizSubmitted && isSelected) {
+                                    optStyle = { ...innerRowStyle, borderColor: '#C69B42' };
+                                  }
+                                  return (
+                                    <button
+                                      type="button"
+                                      key={oi}
+                                      disabled={quizSubmitted}
+                                      onClick={() => setQuizAnswers((prev) => ({ ...prev, [qi]: oi }))}
+                                      style={optStyle}
+                                      className={`w-full text-left p-2.5 rounded-xl border font-semibold flex items-center justify-between gap-2 ${
+                                        quizSubmitted ? '' : 'hover:border-[#C69B42] transition'
+                                      }`}
+                                    >
+                                      <span>{opt}</span>
+                                      {quizSubmitted && isCorrect && (
+                                        <span className="flex items-center gap-1 text-[10px] font-bold shrink-0">
+                                          <CheckCircle2 className="w-3.5 h-3.5" style={{ color: '#10B981' }} />
+                                          {t.correctAnswerTag}
+                                        </span>
+                                      )}
+                                      {quizSubmitted && isSelected && !isCorrect && (
+                                        <span className="flex items-center gap-1 text-[10px] font-bold shrink-0">
+                                          <XCircle className="w-3.5 h-3.5" style={{ color: '#EF4444' }} />
+                                          {t.yourAnswerTag}
+                                        </span>
+                                      )}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      {!quizSubmitted ? (
+                        <button
+                          type="button"
+                          onClick={() => setQuizSubmitted(true)}
+                          className="px-5 py-2 rounded-full bg-[#3D3019] text-[#FFF8E9] font-bold"
+                        >
+                          {t.submitQuizBtn}
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setQuizAnswers({});
+                            setQuizSubmitted(false);
+                          }}
+                          className="px-5 py-2 rounded-full bg-[#3D3019] text-[#FFF8E9] font-bold"
+                        >
+                          {t.retakeQuizBtn}
+                        </button>
+                      )}
+                    </div>
+                  );
+                })()
+              )}
             </div>
           )}
 
