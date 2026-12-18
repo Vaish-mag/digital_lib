@@ -1085,11 +1085,7 @@ export default function StudentDashboard({
           )}
 
                     {activeNav === 'question-banks' && (
-            <div className="space-y-6">
-              {bookSetsBlock}
-              {externalResourcesBlock}
-              {examSectorsBlock}
-              <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs shadow-sm">
+            <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs shadow-sm">
               <h2 className="font-serif text-xl font-bold">{t.qbHeading}</h2>
               <div className="grid md:grid-cols-2 gap-4">
                 {questionBanks.map((qb) => (
@@ -1130,7 +1126,6 @@ export default function StudentDashboard({
                     </div>
                   </div>
                 ))}
-              </div>
               </div>
             </div>
           )}
