@@ -166,28 +166,69 @@ const LABELS = {
           { name: 'PIB — Press Information Bureau', url: 'https://pib.gov.in/' },
           { name: 'Yojana Magazine', url: 'https://yojana.gov.in/' },
           { name: 'Kurukshetra Magazine', url: 'https://kurukshetra.gov.in/' },
-        ],
-      },
-      {
-        category: 'UPSC / Civil Services — Official Portals',
-        links: [
-          { name: 'UPSC Official (Syllabus, Notifications & All Papers)', url: 'https://upsc.gov.in/' },
           { name: 'India Code (Constitution & Laws)', url: 'https://www.indiacode.nic.in/' },
           { name: 'PRS Legislative Research', url: 'https://prsindia.org/' },
         ],
       },
+    ],
+    examSectors: [
       {
-        category: 'MPSC / Maharashtra State Services',
-        links: [{ name: 'MPSC Official Site', url: 'https://mpsc.gov.in/' }],
+        category: 'UPSC — Civil Services',
+        links: [
+          { name: 'Official Website', url: 'https://upsc.gov.in/' },
+          { name: 'Notifications & Exam Calendar', url: 'https://upsc.gov.in/whats-new' },
+        ],
       },
       {
-        category: 'SSC, Banking & Railways',
+        category: 'SSC — Staff Selection Commission',
+        links: [{ name: 'Official Website & Notices', url: 'https://ssc.nic.in/' }],
+      },
+      {
+        category: 'Banking',
         links: [
-          { name: 'SSC Official (Previous Papers)', url: 'https://ssc.nic.in/' },
-          { name: 'IBPS (Banking)', url: 'https://www.ibps.in/' },
-          { name: 'RBI Recruitment', url: 'https://opportunities.rbi.org.in/' },
-          { name: 'RRB (Railways)', url: 'https://www.rrbapply.gov.in/' },
+          { name: 'IBPS — Official Website', url: 'https://www.ibps.in/' },
+          { name: 'RBI — Recruitment Portal', url: 'https://opportunities.rbi.org.in/' },
         ],
+      },
+      {
+        category: 'Railways',
+        links: [{ name: 'RRB — Official Apply Portal', url: 'https://www.rrbapply.gov.in/' }],
+      },
+      {
+        category: 'Defence',
+        links: [
+          { name: 'Join Indian Army', url: 'https://joinindianarmy.nic.in/' },
+          { name: 'Join Indian Navy', url: 'https://www.joinindiannavy.gov.in/' },
+          { name: 'Join Indian Air Force', url: 'https://indianairforce.nic.in/' },
+        ],
+      },
+      {
+        category: 'Teaching',
+        links: [
+          { name: 'CTET — Official Website', url: 'https://ctet.nic.in/' },
+          { name: 'UGC NET — Official Website', url: 'https://ugcnet.nta.ac.in/' },
+          { name: 'Maharashtra TET — Exam Timetable', url: 'https://mahatet.in/Notices/TimeTable/ShowTimeTable' },
+        ],
+      },
+      {
+        category: 'Judiciary',
+        links: [{ name: 'Department of Justice, Govt. of India', url: 'https://doj.gov.in/' }],
+      },
+      {
+        category: 'State Public Service Commissions',
+        links: [
+          { name: 'MPSC — Maharashtra (Official, incl. Latest Updates)', url: 'https://mpsc.gov.in/' },
+          { name: 'UPPSC — Notifications/Advertisements', url: 'https://uppsc.up.nic.in/CandidatePages/Notifications.aspx' },
+          { name: 'RPSC — Event / Exam Calendar', url: 'https://rpsc.rajasthan.gov.in/eventcalendar' },
+        ],
+      },
+      {
+        category: 'PSU / Engineering',
+        links: [{ name: 'SAIL — Careers & Notifications', url: 'https://sailcareers.com/' }],
+      },
+      {
+        category: 'State Police',
+        links: [{ name: 'Maharashtra Police — Recruitment 2024–25', url: 'https://www.mahapolice.gov.in/police-recru.php/' }],
       },
     ],
   },
@@ -332,28 +373,69 @@ const LABELS = {
           { name: 'PIB — प्रेस माहिती ब्यूरो', url: 'https://pib.gov.in/' },
           { name: 'योजना मासिक', url: 'https://yojana.gov.in/' },
           { name: 'कुरुक्षेत्र मासिक', url: 'https://kurukshetra.gov.in/' },
-        ],
-      },
-      {
-        category: 'UPSC / नागरी सेवा — अधिकृत संकेतस्थळे',
-        links: [
-          { name: 'UPSC अधिकृत संकेतस्थळ (अभ्यासक्रम, सूचना व सर्व पेपर)', url: 'https://upsc.gov.in/' },
           { name: 'India Code (राज्यघटना व कायदे)', url: 'https://www.indiacode.nic.in/' },
           { name: 'PRS Legislative Research', url: 'https://prsindia.org/' },
         ],
       },
+    ],
+    examSectors: [
       {
-        category: 'MPSC / महाराष्ट्र राज्यसेवा',
-        links: [{ name: 'MPSC अधिकृत संकेतस्थळ', url: 'https://mpsc.gov.in/' }],
+        category: 'UPSC — नागरी सेवा',
+        links: [
+          { name: 'अधिकृत संकेतस्थळ', url: 'https://upsc.gov.in/' },
+          { name: 'सूचना व परीक्षा दिनदर्शिका', url: 'https://upsc.gov.in/whats-new' },
+        ],
       },
       {
-        category: 'SSC, बँकिंग व रेल्वे',
+        category: 'SSC — कर्मचारी निवड आयोग',
+        links: [{ name: 'अधिकृत संकेतस्थळ व सूचना', url: 'https://ssc.nic.in/' }],
+      },
+      {
+        category: 'बँकिंग',
         links: [
-          { name: 'SSC अधिकृत संकेतस्थळ (मागील प्रश्नपत्रिका)', url: 'https://ssc.nic.in/' },
-          { name: 'IBPS (बँकिंग)', url: 'https://www.ibps.in/' },
-          { name: 'RBI भरती', url: 'https://opportunities.rbi.org.in/' },
-          { name: 'RRB (रेल्वे)', url: 'https://www.rrbapply.gov.in/' },
+          { name: 'IBPS — अधिकृत संकेतस्थळ', url: 'https://www.ibps.in/' },
+          { name: 'RBI — भरती पोर्टल', url: 'https://opportunities.rbi.org.in/' },
         ],
+      },
+      {
+        category: 'रेल्वे',
+        links: [{ name: 'RRB — अधिकृत अर्ज पोर्टल', url: 'https://www.rrbapply.gov.in/' }],
+      },
+      {
+        category: 'संरक्षण दल (Defence)',
+        links: [
+          { name: 'भारतीय सैन्य भरती', url: 'https://joinindianarmy.nic.in/' },
+          { name: 'भारतीय नौदल भरती', url: 'https://www.joinindiannavy.gov.in/' },
+          { name: 'भारतीय हवाई दल भरती', url: 'https://indianairforce.nic.in/' },
+        ],
+      },
+      {
+        category: 'अध्यापन (Teaching)',
+        links: [
+          { name: 'CTET — अधिकृत संकेतस्थळ', url: 'https://ctet.nic.in/' },
+          { name: 'UGC NET — अधिकृत संकेतस्थळ', url: 'https://ugcnet.nta.ac.in/' },
+          { name: 'महाराष्ट्र TET — परीक्षा वेळापत्रक', url: 'https://mahatet.in/Notices/TimeTable/ShowTimeTable' },
+        ],
+      },
+      {
+        category: 'न्यायव्यवस्था (Judiciary)',
+        links: [{ name: 'विधि व न्याय मंत्रालय, भारत सरकार', url: 'https://doj.gov.in/' }],
+      },
+      {
+        category: 'राज्य लोकसेवा आयोग',
+        links: [
+          { name: 'MPSC — महाराष्ट्र (अधिकृत, ताज्या सूचनांसह)', url: 'https://mpsc.gov.in/' },
+          { name: 'UPPSC — सूचना/जाहिराती', url: 'https://uppsc.up.nic.in/CandidatePages/Notifications.aspx' },
+          { name: 'RPSC — कार्यक्रम/परीक्षा दिनदर्शिका', url: 'https://rpsc.rajasthan.gov.in/eventcalendar' },
+        ],
+      },
+      {
+        category: 'PSU / अभियांत्रिकी',
+        links: [{ name: 'SAIL — करिअर व सूचना', url: 'https://sailcareers.com/' }],
+      },
+      {
+        category: 'राज्य पोलीस',
+        links: [{ name: 'महाराष्ट्र पोलीस — भरती २०२४–२५', url: 'https://www.mahapolice.gov.in/police-recru.php/' }],
       },
     ],
   },
@@ -480,6 +562,46 @@ export default function StudentDashboard({
       </div>
       <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
         {t.resourceGroups.map((group) => (
+          <div key={group.category} style={subStyle} className="p-3.5 rounded-2xl border space-y-2">
+            <h3 style={{ color: accentText }} className="text-[11px] font-extrabold uppercase tracking-wide">
+              {group.category}
+            </h3>
+            <div className="space-y-1.5">
+              {group.links.map((link) => (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={innerRowStyle}
+                  className="flex items-center justify-between gap-2 p-2 rounded-xl border font-bold hover:border-[#C69B42] transition"
+                >
+                  <span className="truncate">{link.name}</span>
+                  <ExternalLink style={{ color: accentText }} className="w-3.5 h-3.5 shrink-0" />
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  const examSectorsBlock = t.examSectors && (
+    <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs shadow-sm">
+      <div className="flex items-center gap-2.5">
+        <div className="w-9 h-9 rounded-2xl bg-[#3D3019] text-[#C69B42] flex items-center justify-center shrink-0 border border-[#C69B42]/70">
+          <CalendarCheck className="w-4 h-4" />
+        </div>
+        <div>
+          <h2 className="font-serif text-xl font-bold">Exam Sectors — Official Sites & Exam Dates</h2>
+          <p style={{ color: mutedText }} className="font-semibold">
+            Direct links to each sector's own official website and its notifications/exam-calendar page
+          </p>
+        </div>
+      </div>
+      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+        {t.examSectors.map((group) => (
           <div key={group.category} style={subStyle} className="p-3.5 rounded-2xl border space-y-2">
             <h3 style={{ color: accentText }} className="text-[11px] font-extrabold uppercase tracking-wide">
               {group.category}
@@ -897,6 +1019,7 @@ export default function StudentDashboard({
             <div className="space-y-6">
               {bookSetsBlock}
               {externalResourcesBlock}
+              {examSectorsBlock}
               <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 text-xs">
               {ebooks.map((book) => {
                 const isSelected = selectedBook?.id === book.id;
@@ -960,6 +1083,7 @@ export default function StudentDashboard({
             <div className="space-y-6">
               {bookSetsBlock}
               {externalResourcesBlock}
+              {examSectorsBlock}
               <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs shadow-sm">
               <h2 className="font-serif text-xl font-bold">{t.qbHeading}</h2>
               <div className="grid md:grid-cols-2 gap-4">
