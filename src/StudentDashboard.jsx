@@ -15,6 +15,7 @@ import {
   FileText,
   PlayCircle,
   X,
+  ExternalLink,
 } from 'lucide-react';
 
 const LABELS = {
@@ -87,6 +88,49 @@ const LABELS = {
         summary: 'Concise factual notes for Prelims MCQs and Mains answer enrichment.',
       },
     ],
+    freeResourcesHeading: 'Free Official Resources',
+    freeResourcesSub: 'Authorized government & NCERT sources for extra study material (opens in a new tab)',
+    resourceGroups: [
+      {
+        category: 'NCERT & Core Study Material',
+        links: [
+          { name: 'NCERT Textbooks (All Classes)', url: 'https://ncert.nic.in/textbook.php' },
+          { name: 'ePathshala (NCERT Digital Library)', url: 'https://epathshala.nic.in/' },
+          { name: 'NIOS Study Material', url: 'https://www.nios.ac.in/online-course-material.aspx' },
+          { name: 'National Digital Library of India', url: 'https://ndl.iitkgp.ac.in/' },
+        ],
+      },
+      {
+        category: 'Current Affairs & Govt. Publications',
+        links: [
+          { name: 'PIB — Press Information Bureau', url: 'https://pib.gov.in/' },
+          { name: 'Yojana Magazine', url: 'https://yojana.gov.in/' },
+          { name: 'Kurukshetra Magazine', url: 'https://kurukshetra.gov.in/' },
+          { name: 'Union Budget & Economic Survey', url: 'https://www.indiabudget.gov.in/' },
+        ],
+      },
+      {
+        category: 'UPSC / Civil Services',
+        links: [
+          { name: 'UPSC Official (Syllabus & Papers)', url: 'https://upsc.gov.in/' },
+          { name: 'India Code (Constitution & Laws)', url: 'https://www.indiacode.nic.in/' },
+          { name: 'PRS Legislative Research', url: 'https://prsindia.org/' },
+        ],
+      },
+      {
+        category: 'MPSC / Maharashtra State Services',
+        links: [{ name: 'MPSC Official Site', url: 'https://mpsc.gov.in/' }],
+      },
+      {
+        category: 'SSC, Banking & Railways',
+        links: [
+          { name: 'SSC Official', url: 'https://ssc.nic.in/' },
+          { name: 'IBPS (Banking)', url: 'https://www.ibps.in/' },
+          { name: 'RBI Recruitment', url: 'https://opportunities.rbi.org.in/' },
+          { name: 'RRB (Railways)', url: 'https://www.rrbapply.gov.in/' },
+        ],
+      },
+    ],
   },
   mr: {
     portalTag: 'विद्यार्थी पोर्टल',
@@ -157,6 +201,49 @@ const LABELS = {
         summary: 'पूर्व व मुख्य परीक्षेसाठी उपयुक्त संक्षिप्त तथ्यात्मक नोट्स.',
       },
     ],
+    freeResourcesHeading: 'मोफत अधिकृत संसाधने',
+    freeResourcesSub: 'अतिरिक्त अभ्यासासाठी अधिकृत सरकारी व NCERT स्रोत (नवीन टॅबमध्ये उघडेल)',
+    resourceGroups: [
+      {
+        category: 'NCERT व मुख्य अभ्यास साहित्य',
+        links: [
+          { name: 'NCERT पाठ्यपुस्तके (सर्व इयत्ता)', url: 'https://ncert.nic.in/textbook.php' },
+          { name: 'ePathshala (NCERT डिजिटल ग्रंथालय)', url: 'https://epathshala.nic.in/' },
+          { name: 'NIOS अभ्यास साहित्य', url: 'https://www.nios.ac.in/online-course-material.aspx' },
+          { name: 'राष्ट्रीय डिजिटल ग्रंथालय (NDLI)', url: 'https://ndl.iitkgp.ac.in/' },
+        ],
+      },
+      {
+        category: 'चालू घडामोडी व सरकारी प्रकाशने',
+        links: [
+          { name: 'PIB — प्रेस माहिती ब्यूरो', url: 'https://pib.gov.in/' },
+          { name: 'योजना मासिक', url: 'https://yojana.gov.in/' },
+          { name: 'कुरुक्षेत्र मासिक', url: 'https://kurukshetra.gov.in/' },
+          { name: 'केंद्रीय अर्थसंकल्प व आर्थिक पाहणी', url: 'https://www.indiabudget.gov.in/' },
+        ],
+      },
+      {
+        category: 'UPSC / नागरी सेवा',
+        links: [
+          { name: 'UPSC अधिकृत संकेतस्थळ (अभ्यासक्रम व पेपर)', url: 'https://upsc.gov.in/' },
+          { name: 'India Code (राज्यघटना व कायदे)', url: 'https://www.indiacode.nic.in/' },
+          { name: 'PRS Legislative Research', url: 'https://prsindia.org/' },
+        ],
+      },
+      {
+        category: 'MPSC / महाराष्ट्र राज्यसेवा',
+        links: [{ name: 'MPSC अधिकृत संकेतस्थळ', url: 'https://mpsc.gov.in/' }],
+      },
+      {
+        category: 'SSC, बँकिंग व रेल्वे',
+        links: [
+          { name: 'SSC अधिकृत संकेतस्थळ', url: 'https://ssc.nic.in/' },
+          { name: 'IBPS (बँकिंग)', url: 'https://www.ibps.in/' },
+          { name: 'RBI भरती', url: 'https://opportunities.rbi.org.in/' },
+          { name: 'RRB (रेल्वे)', url: 'https://www.rrbapply.gov.in/' },
+        ],
+      },
+    ],
   },
 };
 
@@ -220,6 +307,49 @@ export default function StudentDashboard({
   const emeraldBadgeStyle = darkMode
     ? { backgroundColor: 'rgba(16, 185, 129, 0.2)', color: '#6ee7b7', border: '1px solid #059669' }
     : { backgroundColor: '#ecfdf5', color: '#065f46', border: '1px solid #6ee7b7' };
+
+  const externalResourcesBlock = t.resourceGroups && (
+    <div style={panelStyle} className="rounded-3xl border-2 p-5 sm:p-6 space-y-4 shadow-sm">
+      <div className="flex items-center gap-2.5">
+        <div className="w-8 h-8 rounded-xl bg-blue-900 text-amber-300 flex items-center justify-center shrink-0">
+          <ExternalLink className="w-4 h-4" />
+        </div>
+        <div>
+          <h2 className="text-base font-extrabold">{t.freeResourcesHeading}</h2>
+          <p style={{ color: mutedText }} className="text-[11px] font-semibold">
+            {t.freeResourcesSub}
+          </p>
+        </div>
+      </div>
+      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4 text-xs">
+        {t.resourceGroups.map((group) => (
+          <div key={group.category} style={subStyle} className="p-3.5 rounded-2xl border space-y-2">
+            <h3
+              style={{ color: accentText }}
+              className="text-[11px] font-extrabold uppercase tracking-wide"
+            >
+              {group.category}
+            </h3>
+            <div className="space-y-1.5">
+              {group.links.map((link) => (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={innerRowStyle}
+                  className="flex items-center justify-between gap-2 p-2 rounded-xl border font-bold hover:border-blue-700 transition"
+                >
+                  <span className="truncate">{link.name}</span>
+                  <ExternalLink style={{ color: accentText }} className="w-3.5 h-3.5 shrink-0" />
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 
   const openCurrentAffairsCertificates = () => {
     setActiveNav('current-affairs');
@@ -603,7 +733,9 @@ export default function StudentDashboard({
           )}
 
           {(activeNav === 'ebooks' || activeNav === 'library') && (
-            <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 text-xs">
+            <div className="space-y-6">
+              {externalResourcesBlock}
+              <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 text-xs">
               {ebooks.map((book) => {
                 const isSelected = selectedBook?.id === book.id;
                 return (
@@ -658,11 +790,14 @@ export default function StudentDashboard({
                   </div>
                 );
               })}
+              </div>
             </div>
           )}
 
           {activeNav === 'question-banks' && (
-            <div style={panelStyle} className="rounded-3xl border-2 p-6 space-y-4 text-xs shadow-sm">
+            <div className="space-y-6">
+              {externalResourcesBlock}
+              <div style={panelStyle} className="rounded-3xl border-2 p-6 space-y-4 text-xs shadow-sm">
               <h2 className="text-lg font-extrabold">{t.qbHeading}</h2>
               <div className="grid md:grid-cols-2 gap-4">
                 {questionBanks.map((qb) => (
@@ -703,6 +838,7 @@ export default function StudentDashboard({
                     </div>
                   </div>
                 ))}
+              </div>
               </div>
             </div>
           )}
