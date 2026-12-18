@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { upscPrelimsQuestions } from './data/upscPrelimsQuestions';
 import { sscQuestions } from './data/sscQuestions';
+import { bankingQuestions } from './data/bankingQuestions';
 
 const ncertChapters = (code, count, chapterWord = 'Chapter') =>
   Array.from({ length: count }, (_, i) => ({
@@ -233,6 +234,13 @@ const LABELS = {
         examTag: 'SSC',
         timeLimitMinutes: 120,
         questions: sscQuestions,
+      },
+      {
+        id: 'banking-mock-1',
+        title: 'Banking (IBPS / SBI PO & Clerk) — Full Length Mock Test',
+        examTag: 'Banking',
+        timeLimitMinutes: 120,
+        questions: bankingQuestions,
       },
     ],
     attendanceHeading: 'Attendance Record',
