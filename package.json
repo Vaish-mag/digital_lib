@@ -1,8 +1,11 @@
-﻿{
+{
   "name": "digital-library-lms",
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -10,6 +13,7 @@
   },
   "dependencies": {
     "lucide-react": "^0.460.0",
+    "newsdata-nodejs-client": "^0.5.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
@@ -18,6 +22,6 @@
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.15",
-    "vite": "^5.4.11"
+    "vite": "^5.4.21"
   }
 }

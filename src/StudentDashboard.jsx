@@ -198,28 +198,28 @@ export default function StudentDashboard({
       : 100;
 
   const pageStyle = darkMode
-    ? { backgroundColor: '#020617', color: '#f8fafc' }
-    : { backgroundColor: '#f1f5f9', color: '#0f172a' };
+    ? { backgroundColor: '#1B150B', color: '#F6EBD5' }
+    : { backgroundColor: '#F6EBD5', color: '#3D3019' };
 
   const panelStyle = darkMode
-    ? { backgroundColor: '#0f172a', color: '#f8fafc', borderColor: '#334155' }
-    : { backgroundColor: '#ffffff', color: '#0f172a', borderColor: '#cbd5e1' };
+    ? { backgroundColor: '#251D10', color: '#F6EBD5', borderColor: '#4D412A' }
+    : { backgroundColor: '#FFF8E9', color: '#3D3019', borderColor: '#D9C8A5' };
 
   const subStyle = darkMode
-    ? { backgroundColor: '#1e293b', color: '#f1f5f9', borderColor: '#475569' }
-    : { backgroundColor: '#f8fafc', color: '#0f172a', borderColor: '#cbd5e1' };
+    ? { backgroundColor: '#1B150B', color: '#F6EBD5', borderColor: '#4D412A' }
+    : { backgroundColor: '#F6EBD5', color: '#3D3019', borderColor: '#D9C8A5' };
 
   const innerRowStyle = darkMode
-    ? { backgroundColor: '#0f172a', color: '#f1f5f9', borderColor: '#475569' }
-    : { backgroundColor: '#ffffff', color: '#0f172a', borderColor: '#cbd5e1' };
+    ? { backgroundColor: '#251D10', color: '#F6EBD5', borderColor: '#4D412A' }
+    : { backgroundColor: '#FFF8E9', color: '#3D3019', borderColor: '#D9C8A5' };
 
-  const mutedText = darkMode ? '#cbd5e1' : '#334155';
-  const accentText = darkMode ? '#fbbf24' : '#1e3a8a';
-  const dividerColor = darkMode ? '#334155' : '#cbd5e1';
+  const mutedText = darkMode ? '#D9C8A5' : '#5D5137';
+  const accentText = darkMode ? '#C69B42' : '#66603A';
+  const dividerColor = darkMode ? '#4D412A' : '#D9C8A5';
 
   const emeraldBadgeStyle = darkMode
-    ? { backgroundColor: 'rgba(16, 185, 129, 0.2)', color: '#6ee7b7', border: '1px solid #059669' }
-    : { backgroundColor: '#ecfdf5', color: '#065f46', border: '1px solid #6ee7b7' };
+    ? { backgroundColor: 'rgba(102, 96, 58, 0.25)', color: '#E8C574', border: '1px solid #C69B42' }
+    : { backgroundColor: '#F6EBD5', color: '#3D3019', border: '1px solid #66603A' };
 
   const openCurrentAffairsCertificates = () => {
     setActiveNav('current-affairs');
@@ -239,17 +239,22 @@ export default function StudentDashboard({
   };
 
   return (
-    <div style={pageStyle} className="min-h-screen flex flex-col transition-colors">
+    <div
+      style={pageStyle}
+      className={`min-h-screen flex flex-col transition-colors ${
+        darkMode ? 'khadi-dark-bg' : 'khadi-weave-bg'
+      }`}
+    >
       {/* Top Navbar for Student Dashboard */}
       <header
         style={panelStyle}
-        className="sticky top-0 z-30 border-b-2 px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 shadow-xs"
+        className="sticky top-0 z-30 border-b px-4 sm:px-[2%] py-2.5 flex items-center justify-between gap-3 shadow-xs backdrop-blur-md"
       >
         <div className="flex items-center gap-2.5 shrink-0">
-          <div className="w-9 h-9 rounded-2xl bg-blue-900 text-amber-300 flex items-center justify-center font-extrabold border border-amber-400/50">
+          <div className="w-9 h-9 rounded-2xl bg-[#3D3019] text-[#C69B42] flex items-center justify-center font-extrabold border border-[#C69B42]/70">
             <BookOpen className="w-4 h-4" />
           </div>
-          <span style={{ color: accentText }} className="text-sm font-extrabold">
+          <span style={{ color: accentText }} className="font-serif text-sm font-bold">
             {t.portalTag}
           </span>
         </div>
@@ -266,8 +271,10 @@ export default function StudentDashboard({
                   setActiveNav(item.id);
                   if (item.id === 'current-affairs') setCaSubTab('affairs');
                 }}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-extrabold transition ${
-                  isActive ? 'bg-blue-900 text-white' : 'hover:bg-blue-900/10'
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-bold transition ${
+                  isActive
+                    ? 'bg-[#3D3019] text-[#FFF8E9] border border-[#C69B42]/50'
+                    : 'hover:bg-[#3D3019]/10'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -281,7 +288,7 @@ export default function StudentDashboard({
           <button
             type="button"
             onClick={() => setLang(lang === 'en' ? 'mr' : 'en')}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold"
+            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#C69B42] hover:bg-[#B58932] text-[#2A200F] font-extrabold transition"
           >
             <Globe className="w-3.5 h-3.5" />
             <span>{lang === 'en' ? 'मराठी' : 'ENG'}</span>
@@ -290,21 +297,21 @@ export default function StudentDashboard({
           <button
             type="button"
             onClick={() => setDarkMode(!darkMode)}
-            style={{ borderColor: darkMode ? '#475569' : '#94a3b8' }}
-            className="p-2 rounded-xl border"
+            style={{ borderColor: dividerColor }}
+            className="p-2 rounded-full border hover:border-[#C69B42] transition"
             title="Toggle Theme"
           >
             {darkMode ? (
-              <Sun className="w-3.5 h-3.5 text-amber-400" />
+              <Sun className="w-3.5 h-3.5 text-[#C69B42]" />
             ) : (
-              <Moon className="w-3.5 h-3.5 text-slate-800" />
+              <Moon className="w-3.5 h-3.5 text-[#3D3019]" />
             )}
           </button>
 
           <button
             type="button"
             onClick={onLogout}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold transition"
+            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#7F1D1D] hover:bg-[#991B1B] text-[#FFF8E9] font-bold transition"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>{t.logout}</span>
@@ -316,17 +323,17 @@ export default function StudentDashboard({
       <div className="flex-1 flex flex-col lg:flex-row">
         <aside
           style={panelStyle}
-          className="w-full lg:w-72 border-b-2 lg:border-b-0 lg:border-r-2 p-4 flex flex-col justify-between shrink-0"
+          className="w-full lg:w-72 border-b lg:border-b-0 lg:border-r p-4 flex flex-col justify-between shrink-0"
         >
           <div className="space-y-4">
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 text-white border border-amber-400/50 shadow-sm">
-              <div className="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
+            <div className="p-4 rounded-2xl bg-gradient-to-br from-[#2A200F] via-[#3D3019] to-[#59522F] text-[#FFF8E9] border border-[#C69B42]/60 shadow-sm">
+              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#C69B42]">
                 {t.portalTag}
               </div>
-              <div className="text-sm font-extrabold mt-1 text-white">{user.name}</div>
+              <div className="font-serif text-base font-bold mt-1 text-[#FFF8E9]">{user.name}</div>
             </div>
 
-            <nav className="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0 text-xs">
+            <nav className="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0 text-xs khadi-scrollbar">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeNav === item.id;
@@ -338,13 +345,13 @@ export default function StudentDashboard({
                       setActiveNav(item.id);
                       if (item.id === 'current-affairs') setCaSubTab('affairs');
                     }}
-                    className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl font-extrabold whitespace-nowrap transition ${
+                    className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl font-bold whitespace-nowrap transition ${
                       isActive
-                        ? 'bg-blue-900 text-white shadow-xs'
-                        : 'hover:bg-blue-900/10'
+                        ? 'bg-[#3D3019] text-[#FFF8E9] border border-[#C69B42]/60 shadow-xs'
+                        : 'hover:bg-[#3D3019]/10'
                     }`}
                   >
-                    <Icon className="w-4 h-4 shrink-0" />
+                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#C69B42]' : ''}`} />
                     <span>{item.label}</span>
                   </button>
                 );
@@ -353,11 +360,11 @@ export default function StudentDashboard({
           </div>
         </aside>
 
-        <main className="flex-1 p-4 sm:p-7 space-y-6">
+        <main className="flex-1 p-4 sm:p-[2%] space-y-6">
           {/* Welcome Card with Name & Student ID */}
           <div
             style={panelStyle}
-            className="rounded-3xl border-2 p-5 flex flex-wrap items-center justify-between gap-4 shadow-sm"
+            className="rounded-3xl border p-5 flex flex-wrap items-center justify-between gap-4 shadow-sm"
           >
             <div className="space-y-1">
               <div
@@ -366,8 +373,8 @@ export default function StudentDashboard({
               >
                 {t.welcome}
               </div>
-              <h1 className="text-xl sm:text-2xl font-extrabold">{user.name}</h1>
-              <p style={{ color: mutedText }} className="text-xs font-bold">
+              <h1 className="font-serif text-xl sm:text-2xl font-bold">{user.name}</h1>
+              <p style={{ color: mutedText }} className="text-xs font-semibold">
                 {t.studentIdPrefix}: {user.id} • {t.subtitle}
               </p>
             </div>
@@ -376,7 +383,7 @@ export default function StudentDashboard({
               <button
                 type="button"
                 onClick={openCurrentAffairsCertificates}
-                className="px-3.5 py-1.5 rounded-full bg-amber-500 text-slate-950 font-extrabold flex items-center gap-1.5"
+                className="px-4 py-2 rounded-full bg-[#C69B42] hover:bg-[#B58932] text-[#2A200F] font-extrabold flex items-center gap-1.5 transition"
               >
                 <Award className="w-3.5 h-3.5" />
                 <span>
@@ -403,12 +410,12 @@ export default function StudentDashboard({
                       else setActiveNav(stat.tab);
                     }}
                     style={panelStyle}
-                    className="rounded-3xl border-2 p-5 text-left hover:border-blue-700 transition shadow-sm"
+                    className="rounded-3xl border p-5 text-left hover:border-[#C69B42] transition shadow-sm"
                   >
-                    <div style={{ color: mutedText }} className="text-xs font-extrabold">
+                    <div style={{ color: mutedText }} className="text-xs font-bold">
                       {stat.label}
                     </div>
-                    <div style={{ color: accentText }} className="text-2xl font-extrabold mt-1">
+                    <div style={{ color: accentText }} className="font-serif text-2xl font-bold mt-1">
                       {stat.val}
                     </div>
                   </button>
@@ -416,8 +423,8 @@ export default function StudentDashboard({
               </div>
 
               <div className="grid lg:grid-cols-2 gap-6">
-                <div style={panelStyle} className="rounded-3xl border-2 p-5 space-y-3 shadow-sm">
-                  <h2 className="text-base font-extrabold">{t.recentEbooksTitle}</h2>
+                <div style={panelStyle} className="rounded-3xl border p-5 space-y-3 shadow-sm">
+                  <h2 className="font-serif text-lg font-bold">{t.recentEbooksTitle}</h2>
                   {ebooks.map((bk) => (
                     <div
                       key={bk.id}
@@ -428,10 +435,10 @@ export default function StudentDashboard({
                         <img
                           src={bk.coverImage}
                           alt={bk.title}
-                          className="w-12 h-14 object-cover rounded-xl shrink-0 border border-slate-400"
+                          className="w-12 h-14 object-cover rounded-xl shrink-0 border border-[#D9C8A5]"
                         />
                         <div className="truncate">
-                          <div className="font-extrabold truncate">{bk.title}</div>
+                          <div className="font-bold truncate">{bk.title}</div>
                           <div style={{ color: mutedText }} className="font-medium">
                             {bk.files?.length || 0} {t.filesAttached}
                           </div>
@@ -443,7 +450,7 @@ export default function StudentDashboard({
                           setSelectedBook(bk);
                           setActiveNav('ebooks');
                         }}
-                        className="px-3 py-1.5 rounded-xl bg-blue-900 text-white font-bold shrink-0"
+                        className="px-3.5 py-1.5 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] font-bold shrink-0"
                       >
                         {t.openBtn}
                       </button>
@@ -451,11 +458,11 @@ export default function StudentDashboard({
                   ))}
                 </div>
 
-                <div style={panelStyle} className="rounded-3xl border-2 p-5 space-y-3 shadow-sm">
-                  <h2 className="text-base font-extrabold">{t.caCertTitle}</h2>
+                <div style={panelStyle} className="rounded-3xl border p-5 space-y-3 shadow-sm">
+                  <h2 className="font-serif text-lg font-bold">{t.caCertTitle}</h2>
                   {t.caItems.slice(0, 2).map((ca) => (
                     <div key={ca.id} style={subStyle} className="p-3.5 rounded-2xl border text-xs space-y-1">
-                      <div style={{ color: accentText }} className="flex justify-between font-extrabold">
+                      <div style={{ color: accentText }} className="flex justify-between font-bold">
                         <span>{ca.tag}</span>
                         <span>{ca.date}</span>
                       </div>
@@ -465,7 +472,7 @@ export default function StudentDashboard({
                   <button
                     type="button"
                     onClick={openCurrentAffairsCertificates}
-                    className="w-full py-2.5 rounded-2xl bg-amber-500 text-slate-950 font-extrabold text-xs"
+                    className="w-full py-2.5 rounded-2xl bg-[#C69B42] hover:bg-[#B58932] text-[#2A200F] font-extrabold text-xs transition"
                   >
                     {t.viewCertsInCa} ({certificates.length})
                   </button>
@@ -475,21 +482,21 @@ export default function StudentDashboard({
           )}
 
           {activeNav === 'courses' && (
-            <div style={panelStyle} className="rounded-3xl border-2 p-6 space-y-4 shadow-sm">
-              <h2 className="text-lg font-extrabold">{t.lecturesTitle}</h2>
+            <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 shadow-sm">
+              <h2 className="font-serif text-xl font-bold">{t.lecturesTitle}</h2>
               <div className="grid md:grid-cols-2 gap-4 text-xs">
                 {videos.map((vid) => (
                   <div key={vid.id} style={subStyle} className="p-4 rounded-2xl border space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="px-2.5 py-0.5 rounded-full bg-blue-900 text-amber-300 font-bold text-[11px]">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#3D3019] text-[#C69B42] font-bold text-[11px]">
                         {vid.examTag || 'General'}
                       </span>
                       <span style={{ color: mutedText }} className="font-bold">
                         {vid.duration || 'Video'}
                       </span>
                     </div>
-                    <h3 className="text-sm font-extrabold flex items-center gap-2">
-                      <PlayCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                    <h3 className="font-serif text-base font-bold flex items-center gap-2">
+                      <PlayCircle className="w-4 h-4 text-[#C69B42] shrink-0" />
                       <span>{vid.title}</span>
                     </h3>
                     <div className="pt-1 flex items-center justify-between gap-2">
@@ -500,7 +507,7 @@ export default function StudentDashboard({
                         href={vid.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="px-3 py-1.5 rounded-xl bg-blue-900 text-white font-bold shrink-0"
+                        className="px-3.5 py-1.5 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] font-bold shrink-0"
                       >
                         {t.watchBtn}
                       </a>
@@ -518,8 +525,8 @@ export default function StudentDashboard({
                   type="button"
                   onClick={() => setCaSubTab('affairs')}
                   style={caSubTab === 'affairs' ? undefined : panelStyle}
-                  className={`px-4 py-2 rounded-2xl font-extrabold border-2 ${
-                    caSubTab === 'affairs' ? 'bg-blue-900 text-white border-blue-900' : ''
+                  className={`px-4 py-2 rounded-full font-bold border ${
+                    caSubTab === 'affairs' ? 'bg-[#3D3019] text-[#FFF8E9] border-[#3D3019]' : ''
                   }`}
                 >
                   {t.caTabAffairs}
@@ -528,8 +535,8 @@ export default function StudentDashboard({
                   type="button"
                   onClick={() => setCaSubTab('certificates')}
                   style={caSubTab === 'certificates' ? undefined : panelStyle}
-                  className={`px-4 py-2 rounded-2xl font-extrabold border-2 flex items-center gap-1.5 ${
-                    caSubTab === 'certificates' ? 'bg-amber-500 text-slate-950 border-amber-500' : ''
+                  className={`px-4 py-2 rounded-full font-bold border flex items-center gap-1.5 ${
+                    caSubTab === 'certificates' ? 'bg-[#C69B42] text-[#2A200F] border-[#C69B42]' : ''
                   }`}
                 >
                   <Award className="w-4 h-4" />
@@ -542,14 +549,14 @@ export default function StudentDashboard({
               {caSubTab === 'affairs' ? (
                 <div className="grid md:grid-cols-3 gap-4 text-xs">
                   {t.caItems.map((item) => (
-                    <div key={item.id} style={panelStyle} className="rounded-3xl border-2 p-5 space-y-2 shadow-sm">
+                    <div key={item.id} style={panelStyle} className="rounded-3xl border p-5 space-y-2 shadow-sm">
                       <div className="flex items-center justify-between font-bold">
-                        <span className="px-2.5 py-0.5 rounded-full bg-blue-900 text-amber-300 text-[11px]">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#3D3019] text-[#C69B42] text-[11px]">
                           {item.tag}
                         </span>
                         <span style={{ color: mutedText }}>{item.date}</span>
                       </div>
-                      <h3 className="text-sm font-extrabold leading-snug">{item.title}</h3>
+                      <h3 className="font-serif text-base font-bold leading-snug">{item.title}</h3>
                       <p style={{ color: mutedText }} className="leading-relaxed font-medium">
                         {item.summary}
                       </p>
@@ -557,9 +564,9 @@ export default function StudentDashboard({
                   ))}
                 </div>
               ) : (
-                <div style={panelStyle} className="rounded-3xl border-2 p-6 space-y-4 shadow-sm">
-                  <h2 className="text-lg font-extrabold flex items-center gap-2">
-                    <Award className="w-5 h-5 text-amber-600" />
+                <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 shadow-sm">
+                  <h2 className="font-serif text-xl font-bold flex items-center gap-2">
+                    <Award className="w-5 h-5 text-[#C69B42]" />
                     <span>{t.myCertsHeading}</span>
                   </h2>
 
@@ -573,15 +580,15 @@ export default function StudentDashboard({
                         <div
                           key={cert.id}
                           style={subStyle}
-                          className="p-4 rounded-2xl border-2 border-amber-500 space-y-2"
+                          className="p-4 rounded-2xl border-2 border-[#C69B42] space-y-2"
                         >
-                          <div className="flex items-center justify-between font-extrabold">
-                            <span style={{ color: darkMode ? '#34d399' : '#047857' }}>
+                          <div className="flex items-center justify-between font-bold">
+                            <span style={{ color: accentText }}>
                               {t.certIdPrefix}: {cert.id}
                             </span>
                             <span style={{ color: mutedText }}>{cert.issueDate}</span>
                           </div>
-                          <div className="text-sm font-extrabold">{cert.courseOrExam}</div>
+                          <div className="font-serif text-base font-bold">{cert.courseOrExam}</div>
                           <div style={{ color: mutedText }}>
                             {t.issuedTo}: <strong>{cert.studentName}</strong> ({cert.studentId})
                           </div>
@@ -589,7 +596,7 @@ export default function StudentDashboard({
                           <button
                             type="button"
                             onClick={() => setSelectedCert(cert)}
-                            className="mt-1 px-3.5 py-1.5 rounded-xl bg-blue-900 text-white font-bold"
+                            className="mt-1 px-4 py-1.5 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] font-bold"
                           >
                             {t.viewCertBtn}
                           </button>
@@ -610,27 +617,27 @@ export default function StudentDashboard({
                   <div
                     key={book.id}
                     style={panelStyle}
-                    className={`rounded-3xl border-2 overflow-hidden flex flex-col justify-between shadow-sm ${
-                      isSelected ? 'border-amber-500' : ''
+                    className={`rounded-3xl border overflow-hidden flex flex-col justify-between shadow-sm ${
+                      isSelected ? 'border-[#C69B42] border-2' : ''
                     }`}
                   >
                     <div>
-                      <div className="h-44 bg-slate-900 relative overflow-hidden">
+                      <div className="h-44 bg-[#2A200F] relative overflow-hidden">
                         <img
                           src={book.coverImage}
                           alt={book.title}
                           className="w-full h-full object-cover"
                         />
-                        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-blue-950/95 text-amber-300 text-[10px] font-extrabold">
+                        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#3D3019]/95 text-[#C69B42] border border-[#C69B42]/50 text-[10px] font-extrabold">
                           {book.category || 'E-Book'}
                         </span>
                       </div>
 
                       <div className="p-5 space-y-3">
-                        <h3 className="text-base font-extrabold leading-snug">{book.title}</h3>
+                        <h3 className="font-serif text-lg font-bold leading-snug">{book.title}</h3>
 
                         <div className="space-y-1.5">
-                          <div style={{ color: mutedText }} className="font-extrabold">
+                          <div style={{ color: mutedText }} className="font-bold">
                             {t.attachedFiles} ({book.files?.length || 0}):
                           </div>
                           {(book.files || []).map((file, idx) => (
@@ -646,7 +653,7 @@ export default function StudentDashboard({
                               <button
                                 type="button"
                                 onClick={() => setPreviewFile({ ...file, bookTitle: book.title })}
-                                className="px-2.5 py-1 rounded-lg bg-blue-900 text-white font-bold shrink-0"
+                                className="px-3 py-1 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] font-bold shrink-0"
                               >
                                 {t.viewFileBtn}
                               </button>
@@ -662,20 +669,20 @@ export default function StudentDashboard({
           )}
 
           {activeNav === 'question-banks' && (
-            <div style={panelStyle} className="rounded-3xl border-2 p-6 space-y-4 text-xs shadow-sm">
-              <h2 className="text-lg font-extrabold">{t.qbHeading}</h2>
+            <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs shadow-sm">
+              <h2 className="font-serif text-xl font-bold">{t.qbHeading}</h2>
               <div className="grid md:grid-cols-2 gap-4">
                 {questionBanks.map((qb) => (
                   <div key={qb.id} style={subStyle} className="p-4 rounded-2xl border space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-700 text-white font-bold text-[11px]">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#66603A] text-[#FFF8E9] font-bold text-[11px]">
                         {qb.examTag || 'Question Bank'}
                       </span>
                       <span style={{ color: mutedText }} className="font-bold">
                         {qb.files?.length || 0} {t.filesCount}
                       </span>
                     </div>
-                    <h3 className="text-sm font-extrabold">{qb.title}</h3>
+                    <h3 className="font-serif text-base font-bold">{qb.title}</h3>
                     <div className="space-y-1.5">
                       {(qb.files || []).map((f, i) => (
                         <div
@@ -692,7 +699,7 @@ export default function StudentDashboard({
                               <button
                                 type="button"
                                 onClick={() => setPreviewFile({ ...f, bookTitle: qb.title })}
-                                className="px-2.5 py-1 rounded-lg bg-blue-900 text-white font-bold"
+                                className="px-3 py-1 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] font-bold"
                               >
                                 {t.viewFileBtn}
                               </button>
@@ -708,9 +715,9 @@ export default function StudentDashboard({
           )}
 
           {activeNav === 'attendance' && (
-            <div style={panelStyle} className="rounded-3xl border-2 p-6 space-y-4 text-xs shadow-sm">
-              <div className="flex items-center justify-between">
-                <h2 className="text-lg font-extrabold">{t.attendanceHeading}</h2>
+            <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-serif text-xl font-bold">{t.attendanceHeading}</h2>
                 <span style={emeraldBadgeStyle} className="px-3 py-1 rounded-full font-extrabold">
                   {presentCount} / {attendanceRecords.length} {t.presentWord} ({attendancePct}%)
                 </span>
@@ -724,7 +731,7 @@ export default function StudentDashboard({
                     className="p-3.5 rounded-2xl border flex flex-wrap items-center justify-between gap-2"
                   >
                     <div>
-                      <div className="font-extrabold">{rec.topic}</div>
+                      <div className="font-bold">{rec.topic}</div>
                       <div style={{ color: mutedText }} className="font-medium">
                         {rec.batch} • {rec.date}
                       </div>
@@ -732,8 +739,8 @@ export default function StudentDashboard({
                     <span
                       className={`px-3 py-1 rounded-full font-extrabold text-[11px] ${
                         rec.status === 'Present'
-                          ? 'bg-emerald-600 text-white'
-                          : 'bg-rose-600 text-white'
+                          ? 'bg-[#4F5832] text-[#FFF8E9]'
+                          : 'bg-[#991B1B] text-[#FFF8E9]'
                       }`}
                     >
                       {rec.status === 'Present' ? t.presentWord : t.absentWord}
@@ -755,14 +762,14 @@ export default function StudentDashboard({
           <div
             onClick={(e) => e.stopPropagation()}
             style={panelStyle}
-            className="max-w-4xl w-full rounded-3xl border-2 p-5 sm:p-6 space-y-4 text-xs shadow-2xl"
+            className="max-w-4xl w-full rounded-3xl border-2 border-[#C69B42] p-5 sm:p-6 space-y-4 text-xs shadow-2xl"
           >
             <div
               style={{ borderColor: dividerColor }}
               className="flex items-center justify-between border-b pb-3"
             >
               <div>
-                <h3 className="text-sm font-extrabold">{previewFile.name}</h3>
+                <h3 className="font-serif text-base font-bold">{previewFile.name}</h3>
                 <p style={{ color: mutedText }} className="font-medium">
                   {previewFile.bookTitle}
                 </p>
@@ -770,7 +777,7 @@ export default function StudentDashboard({
               <button
                 type="button"
                 onClick={() => setPreviewFile(null)}
-                style={{ borderColor: darkMode ? '#475569' : '#94a3b8' }}
+                style={{ borderColor: dividerColor }}
                 className="p-1.5 rounded-full border"
               >
                 <X className="w-4 h-4" />
@@ -779,7 +786,7 @@ export default function StudentDashboard({
 
             {previewFile.previewUrl ? (
               isImageFile(previewFile) ? (
-                <div className="p-3 rounded-2xl border bg-slate-900/5 flex justify-center">
+                <div className="p-3 rounded-2xl border border-[#D9C8A5] bg-[#3D3019]/5 flex justify-center">
                   <img
                     src={previewFile.previewUrl}
                     alt={previewFile.name}
@@ -787,7 +794,7 @@ export default function StudentDashboard({
                   />
                 </div>
               ) : (
-                <div className="rounded-2xl border-2 overflow-hidden bg-slate-900">
+                <div className="rounded-2xl border-2 border-[#D9C8A5] overflow-hidden bg-[#2A200F]">
                   <iframe
                     src={getCleanStudyEmbedUrl(previewFile.previewUrl)}
                     title={previewFile.name}
@@ -805,7 +812,7 @@ export default function StudentDashboard({
               <button
                 type="button"
                 onClick={() => setPreviewFile(null)}
-                className="px-5 py-2 rounded-2xl bg-blue-900 text-white font-bold"
+                className="px-5 py-2 rounded-full bg-[#3D3019] text-[#FFF8E9] font-bold"
               >
                 {t.closeBtn}
               </button>
@@ -823,9 +830,9 @@ export default function StudentDashboard({
           <div
             onClick={(e) => e.stopPropagation()}
             style={panelStyle}
-            className="max-w-lg w-full rounded-3xl border-4 border-amber-500 p-6 space-y-4 text-center shadow-2xl"
+            className="max-w-lg w-full rounded-3xl border-4 border-[#C69B42] p-6 space-y-4 text-center shadow-2xl"
           >
-            <div className="w-12 h-12 rounded-full bg-amber-100 text-amber-800 mx-auto flex items-center justify-center">
+            <div className="w-12 h-12 rounded-full bg-[#C69B42]/20 text-[#3D3019] dark:text-[#C69B42] mx-auto flex items-center justify-center border border-[#C69B42]/50">
               <Award className="w-7 h-7" />
             </div>
             <div
@@ -834,7 +841,7 @@ export default function StudentDashboard({
             >
               {t.certOfCompletion}
             </div>
-            <h3 className="text-xl font-extrabold">{selectedCert.courseOrExam}</h3>
+            <h3 className="font-serif text-xl font-bold">{selectedCert.courseOrExam}</h3>
             <p style={{ color: mutedText }} className="text-xs font-medium">
               {t.awardedToPrefix} <strong>{selectedCert.studentName}</strong> ({selectedCert.studentId}){' '}
               {t.onDateWord} <strong>{selectedCert.issueDate}</strong>
@@ -850,7 +857,7 @@ export default function StudentDashboard({
             <button
               type="button"
               onClick={() => setSelectedCert(null)}
-              className="px-5 py-2 rounded-2xl bg-blue-900 text-white text-xs font-bold"
+              className="px-5 py-2 rounded-full bg-[#3D3019] text-[#FFF8E9] text-xs font-bold"
             >
               {t.closeBtn}
             </button>

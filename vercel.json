@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/news.html", "destination": "/index.html" },
+    { "source": "/news-detail.html", "destination": "/index.html" },
+    { "source": "/((?!api/|assets/|.*\\..*).*)", "destination": "/index.html" }
+  ]
+}

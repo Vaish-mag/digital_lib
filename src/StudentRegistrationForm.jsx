@@ -10,14 +10,18 @@ import {
 } from 'lucide-react';
 
 const EXAM_OPTIONS = [
-  'All Exams (UPSC + MPSC + SSC + Banking + Railways)',
-  'UPSC (CSE / IFoS / ESE / CAPF)',
-  'MPSC & Maharashtra (Rajyaseva / Group B / Talathi / Police)',
-  'SSC (CGL / CHSL / MTS)',
-  'Banking & RBI (IBPS / SBI / RBI)',
-  'Railways (RRB NTPC / ALP / JE)',
-  'Defence (NDA / CDS / AFCAT)',
-  'Teaching, SET/NET & GATE (MAHA-TET / TAIT / NET / GATE)',
+  'All Exams (Central & State Government Integrated)',
+  'UPSC (CSE / CDS / NDA / CAPF / ESE / IFoS)',
+  'SSC (CGL / CHSL / MTS / GD / JE / Steno / CPO)',
+  'Banking & RBI (IBPS / SBI / RBI / NABARD)',
+  'Insurance (LIC AAO / LIC ADO / NIACL / GIC / NIA)',
+  'Railways (RRB NTPC / Group D / JE / ALP)',
+  'Defence (NDA / CDS / AFCAT / Agniveer Army, Navy & Air Force)',
+  'Teaching (CTET / UGC NET / State TETs / MAHA-TET & TAIT)',
+  'Judiciary (State Judicial Services / PCS-J)',
+  'State Public Service Commissions (State Civil Services / MPSC / BPSC / UPPSC / WBPSC)',
+  'PSU / Engineering (GATE / ISRO / DRDO / ONGC / BHEL / NTPC)',
+  'State Police (State Police SI / State Police Constable)',
 ];
 
 const QUALIFICATION_OPTIONS = [
@@ -54,9 +58,14 @@ export default function StudentRegistrationForm({
 
   useEffect(() => {
     if (preselectedExam) {
-      const matched = EXAM_OPTIONS.find((opt) =>
-        opt.toLowerCase().includes(preselectedExam.toLowerCase().split(' ')[0])
-      );
+      const tokens = preselectedExam
+        .toLowerCase()
+        .replace(/[()/,]/g, ' ')
+        .split(/\s+/)
+        .filter((w) => w.length >= 2);
+      const matched =
+        EXAM_OPTIONS.find((opt) => opt.toLowerCase().includes(preselectedExam.toLowerCase())) ||
+        EXAM_OPTIONS.find((opt) => tokens.some((tok) => opt.toLowerCase().includes(tok)));
       setForm((prev) => ({
         ...prev,
         selectedExam: matched || preselectedExam,
@@ -152,12 +161,12 @@ export default function StudentRegistrationForm({
   };
 
   const modalStyle = darkMode
-    ? { backgroundColor: '#0f172a', color: '#f8fafc', borderColor: '#334155' }
-    : { backgroundColor: '#ffffff', color: '#0f172a', borderColor: '#cbd5e1' };
+    ? { backgroundColor: '#251D10', color: '#F6EBD5', borderColor: '#4D412A' }
+    : { backgroundColor: '#FFF8E9', color: '#3D3019', borderColor: '#D9C8A5' };
 
   const inputStyle = darkMode
-    ? { backgroundColor: '#1e293b', color: '#f8fafc', borderColor: '#475569' }
-    : { backgroundColor: '#f8fafc', color: '#0f172a', borderColor: '#cbd5e1' };
+    ? { backgroundColor: '#1B150B', color: '#F6EBD5', borderColor: '#4D412A' }
+    : { backgroundColor: '#F6EBD5', color: '#3D3019', borderColor: '#D9C8A5' };
 
   return (
     <div
@@ -170,13 +179,13 @@ export default function StudentRegistrationForm({
         className="w-full max-w-2xl rounded-3xl border-2 p-5 sm:p-7 shadow-2xl my-auto max-h-[92vh] overflow-y-auto space-y-5"
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div className="flex items-start justify-between gap-3 border-b border-[#D9C8A5] dark:border-[#4D412A] pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-blue-900 text-amber-400 flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-2xl bg-[#3D3019] text-[#C69B42] border border-[#C69B42]/60 flex items-center justify-center shrink-0">
               <UserPlus className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-xl font-extrabold">Aspirant Registration</h2>
+              <h2 className="font-serif text-xl font-bold">Aspirant Registration</h2>
               <p className="text-xs opacity-75">
                 All fields marked with * are required. Password requires a full character mix.
               </p>
@@ -185,16 +194,16 @@ export default function StudentRegistrationForm({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-full border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="p-2 rounded-full border border-[#D9C8A5] dark:border-[#4D412A] hover:bg-[#F6EBD5] dark:hover:bg-[#3D3019]"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {submittedUser ? (
-          <div className="p-6 rounded-2xl border-2 border-emerald-500/50 bg-emerald-500/10 space-y-4 text-center">
-            <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-            <h3 className="text-lg font-extrabold text-emerald-700 dark:text-emerald-400">
+          <div className="p-6 rounded-2xl border-2 border-[#66603A]/60 bg-[#66603A]/10 space-y-4 text-center">
+            <CheckCircle2 className="w-12 h-12 text-[#4F5832] dark:text-[#C69B42] mx-auto" />
+            <h3 className="font-serif text-lg font-bold text-[#3D3019] dark:text-[#E8C574]">
               Registration Verified & Saved!
             </h3>
             <p className="text-xs opacity-85">
@@ -209,7 +218,7 @@ export default function StudentRegistrationForm({
                   setSubmittedUser(null);
                   onClose();
                 }}
-                className="px-5 py-2.5 rounded-2xl bg-blue-900 text-white text-xs font-bold"
+                className="px-5 py-2.5 rounded-2xl bg-[#3D3019] text-[#FFF8E9] text-xs font-bold"
               >
                 Done
               </button>
@@ -227,7 +236,7 @@ export default function StudentRegistrationForm({
                   onChange={(e) => handleChange('fullName', e.target.value)}
                   style={inputStyle}
                   placeholder="Enter full name"
-                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-blue-700"
+                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
                 />
                 {errors.fullName && (
                   <p className="text-rose-600 font-semibold mt-1">{errors.fullName}</p>
@@ -242,7 +251,7 @@ export default function StudentRegistrationForm({
                   value={form.dob}
                   onChange={(e) => handleChange('dob', e.target.value)}
                   style={inputStyle}
-                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-blue-700"
+                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
                 />
                 {errors.dob && (
                   <p className="text-rose-600 font-semibold mt-1">{errors.dob}</p>
@@ -264,8 +273,8 @@ export default function StudentRegistrationForm({
                       style={active ? undefined : inputStyle}
                       className={`px-3 py-2 rounded-2xl border text-left font-bold transition ${
                         active
-                          ? 'bg-blue-900 text-white border-blue-900'
-                          : 'hover:border-blue-700'
+                          ? 'bg-[#3D3019] text-[#FFF8E9] border-[#C69B42]'
+                          : 'hover:border-[#C69B42]'
                       }`}
                     >
                       {q.label}
@@ -279,7 +288,7 @@ export default function StudentRegistrationForm({
             </div>
 
             {/* ID Option: Aadhaar Number OR Masked Aadhaar ID No. */}
-            <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+            <div className="p-4 rounded-2xl border border-[#D9C8A5] dark:border-[#4D412A] space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-bold">Identity Verification Option *</span>
                 <div className="flex gap-2">
@@ -291,8 +300,8 @@ export default function StudentRegistrationForm({
                     }}
                     className={`px-3 py-1 rounded-full text-[11px] font-bold border ${
                       form.idType === 'aadhaar'
-                        ? 'bg-amber-500 text-slate-950 border-amber-500'
-                        : 'border-slate-300 dark:border-slate-700'
+                        ? 'bg-[#C69B42] text-[#2A200F] border-[#C69B42]'
+                        : 'border-[#D9C8A5] dark:border-[#4D412A]'
                     }`}
                   >
                     Aadhaar Number
@@ -305,8 +314,8 @@ export default function StudentRegistrationForm({
                     }}
                     className={`px-3 py-1 rounded-full text-[11px] font-bold border ${
                       form.idType === 'masked_aadhaar'
-                        ? 'bg-amber-500 text-slate-950 border-amber-500'
-                        : 'border-slate-300 dark:border-slate-700'
+                        ? 'bg-[#C69B42] text-[#2A200F] border-[#C69B42]'
+                        : 'border-[#D9C8A5] dark:border-[#4D412A]'
                     }`}
                   >
                     Masked Aadhaar ID No.
@@ -330,7 +339,7 @@ export default function StudentRegistrationForm({
                       ? 'Enter 12-digit Aadhaar number'
                       : 'Enter masked ID e.g. XXXX-XXXX-4589'
                   }
-                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-blue-700"
+                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
                 />
                 {errors.idNumber && (
                   <p className="text-rose-600 font-semibold mt-1">{errors.idNumber}</p>
@@ -345,8 +354,11 @@ export default function StudentRegistrationForm({
                 value={form.selectedExam}
                 onChange={(e) => handleChange('selectedExam', e.target.value)}
                 style={inputStyle}
-                className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-blue-700 font-semibold"
+                className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42] font-semibold"
               >
+                {!EXAM_OPTIONS.includes(form.selectedExam) && form.selectedExam && (
+                  <option value={form.selectedExam}>{form.selectedExam}</option>
+                )}
                 {EXAM_OPTIONS.map((examOpt) => (
                   <option key={examOpt} value={examOpt}>
                     {examOpt}
@@ -366,7 +378,7 @@ export default function StudentRegistrationForm({
                   value={form.gender}
                   onChange={(e) => handleChange('gender', e.target.value)}
                   style={inputStyle}
-                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-blue-700"
+                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
                 >
                   <option value="">Select Gender</option>
                   <option value="Male">Male</option>
@@ -384,7 +396,7 @@ export default function StudentRegistrationForm({
                   value={form.socialCategory}
                   onChange={(e) => handleChange('socialCategory', e.target.value)}
                   style={inputStyle}
-                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-blue-700"
+                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
                 >
                   <option value="">Select Category</option>
                   <option value="General / Open">General / Open</option>
@@ -410,7 +422,7 @@ export default function StudentRegistrationForm({
                   onChange={(e) => handleChange('email', e.target.value)}
                   style={inputStyle}
                   placeholder="aspirant@example.com"
-                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-blue-700"
+                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
                 />
                 {errors.email && (
                   <p className="text-rose-600 font-semibold mt-1">{errors.email}</p>
@@ -425,7 +437,7 @@ export default function StudentRegistrationForm({
                   onChange={(e) => handleChange('contactNo', e.target.value)}
                   style={inputStyle}
                   placeholder="10-digit mobile number"
-                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-blue-700"
+                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
                 />
                 {errors.contactNo && (
                   <p className="text-rose-600 font-semibold mt-1">{errors.contactNo}</p>
@@ -443,7 +455,7 @@ export default function StudentRegistrationForm({
                   onChange={(e) => handleChange('password', e.target.value)}
                   style={inputStyle}
                   placeholder="Create strong password (A-Z, a-z, 0-9, symbol)"
-                  className="w-full px-3.5 py-2.5 pr-10 rounded-2xl border outline-none focus:border-blue-700"
+                  className="w-full px-3.5 py-2.5 pr-10 rounded-2xl border outline-none focus:border-[#C69B42]"
                 />
                 <button
                   type="button"
@@ -466,8 +478,8 @@ export default function StudentRegistrationForm({
                     key={c.label}
                     className={`px-2 py-1 rounded-xl font-bold text-center border ${
                       c.ok
-                        ? 'bg-emerald-600/15 text-emerald-700 dark:text-emerald-400 border-emerald-600/40'
-                        : 'opacity-60 border-slate-300 dark:border-slate-700'
+                        ? 'bg-[#4F5832]/15 text-[#4F5832] dark:text-[#C69B42] border-[#66603A]/50'
+                        : 'opacity-60 border-[#D9C8A5] dark:border-[#4D412A]'
                     }`}
                   >
                     {c.label}
@@ -487,15 +499,15 @@ export default function StudentRegistrationForm({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2.5 rounded-2xl border border-slate-300 dark:border-slate-700 font-bold"
+                className="px-4 py-2.5 rounded-2xl border border-[#D9C8A5] dark:border-[#4D412A] font-bold"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-6 py-2.5 rounded-2xl bg-blue-900 hover:bg-blue-800 text-white font-extrabold flex items-center gap-2 transition"
+                className="px-6 py-2.5 rounded-2xl bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] border border-[#C69B42]/60 font-extrabold flex items-center gap-2 transition"
               >
-                <ShieldCheck className="w-4 h-4 text-amber-400" />
+                <ShieldCheck className="w-4 h-4 text-[#C69B42]" />
                 <span>Verify & Register</span>
               </button>
             </div>

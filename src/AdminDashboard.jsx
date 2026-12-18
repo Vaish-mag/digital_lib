@@ -69,16 +69,16 @@ export default function AdminDashboard({
   ];
 
   const pageStyle = darkMode
-    ? { backgroundColor: '#020617', color: '#f8fafc' }
-    : { backgroundColor: '#f8fafc', color: '#0f172a' };
+    ? { backgroundColor: '#1B150B', color: '#F6EBD5' }
+    : { backgroundColor: '#F6EBD5', color: '#3D3019' };
 
   const panelStyle = darkMode
-    ? { backgroundColor: '#0f172a', color: '#f8fafc', borderColor: '#1e293b' }
-    : { backgroundColor: '#ffffff', color: '#0f172a', borderColor: '#cbd5e1' };
+    ? { backgroundColor: '#251D10', color: '#F6EBD5', borderColor: '#4D412A' }
+    : { backgroundColor: '#FFF8E9', color: '#3D3019', borderColor: '#D9C8A5' };
 
   const inputStyle = darkMode
-    ? { backgroundColor: '#1e293b', color: '#f8fafc', borderColor: '#475569' }
-    : { backgroundColor: '#f8fafc', color: '#0f172a', borderColor: '#cbd5e1' };
+    ? { backgroundColor: '#1B150B', color: '#F6EBD5', borderColor: '#4D412A' }
+    : { backgroundColor: '#F6EBD5', color: '#3D3019', borderColor: '#D9C8A5' };
 
   const mapUploadedFiles = (fileList, prefix) =>
     Array.from(fileList).map((file, idx) => ({
@@ -174,21 +174,27 @@ export default function AdminDashboard({
   };
 
   return (
-    <div style={pageStyle} className="min-h-screen flex flex-col lg:flex-row">
+    <div
+      style={pageStyle}
+      className={`min-h-screen flex flex-col lg:flex-row transition-colors ${
+        darkMode ? 'khadi-dark-bg' : 'khadi-weave-bg'
+      }`}
+    >
       <aside
         style={panelStyle}
         className="w-full lg:w-72 border-b lg:border-b-0 lg:border-r p-4 flex flex-col justify-between shrink-0"
       >
         <div className="space-y-4">
-          <div className="p-3.5 rounded-2xl bg-slate-900 text-amber-300 border border-amber-400/50">
+          <div className="p-4 rounded-2xl bg-gradient-to-br from-[#2A200F] via-[#3D3019] to-[#524123] text-[#C69B42] border border-[#C69B42]/60 shadow-sm">
             <div className="text-[10px] font-extrabold uppercase tracking-wider">Admin Control</div>
-            <div className="text-sm font-extrabold text-white mt-0.5">{user.name}</div>
-            <div className="text-[11px] text-slate-300">ID: {user.id}</div>
+            <div className="font-serif text-base font-bold text-[#FFF8E9] mt-0.5">{user.name}</div>
+            <div className="text-[11px] text-[#F6EBD5]/85">ID: {user.id}</div>
           </div>
 
-          <nav className="flex lg:flex-col gap-1.5 overflow-x-auto text-xs">
+          <nav className="flex lg:flex-col gap-1.5 overflow-x-auto text-xs khadi-scrollbar">
             {navItems.map((item) => {
               const Icon = item.icon;
+              const isActive = activeNav === item.id;
               return (
                 <button
                   key={item.id}
@@ -198,10 +204,12 @@ export default function AdminDashboard({
                     setBannerMsg('');
                   }}
                   className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl font-bold whitespace-nowrap transition ${
-                    activeNav === item.id ? 'bg-blue-900 text-white' : 'hover:bg-blue-900/10'
+                    isActive
+                      ? 'bg-[#3D3019] text-[#FFF8E9] border border-[#C69B42]/60 shadow-xs'
+                      : 'hover:bg-[#3D3019]/10'
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#C69B42]' : ''}`} />
                   <span>{item.label}</span>
                 </button>
               );
@@ -209,11 +217,11 @@ export default function AdminDashboard({
           </nav>
         </div>
 
-        <div className="pt-4 mt-4 border-t border-slate-200 flex items-center justify-between gap-2 text-xs">
+        <div className="pt-4 mt-4 border-t border-[#D9C8A5] dark:border-[#4D412A] flex items-center justify-between gap-2 text-xs">
           <button
             type="button"
             onClick={() => setLang(lang === 'en' ? 'mr' : 'en')}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold"
+            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#C69B42] hover:bg-[#B58932] text-[#2A200F] font-extrabold transition"
           >
             <Globe className="w-3.5 h-3.5" />
             <span>{lang === 'en' ? 'मराठी' : 'ENG'}</span>
@@ -221,14 +229,15 @@ export default function AdminDashboard({
           <button
             type="button"
             onClick={() => setDarkMode(!darkMode)}
-            className="p-2 rounded-xl border border-slate-300"
+            className="p-2 rounded-full border border-[#D9C8A5] dark:border-[#4D412A] hover:border-[#C69B42] transition"
+            title="Toggle Theme"
           >
-            {darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
+            {darkMode ? <Sun className="w-4 h-4 text-[#C69B42]" /> : <Moon className="w-4 h-4 text-[#3D3019]" />}
           </button>
           <button
             type="button"
             onClick={onLogout}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-xl border border-rose-500/40 text-rose-600 font-bold"
+            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#7F1D1D] hover:bg-[#991B1B] text-[#FFF8E9] font-bold transition"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Exit</span>
@@ -236,17 +245,17 @@ export default function AdminDashboard({
         </div>
       </aside>
 
-      <main className="flex-1 p-4 sm:p-7 space-y-6 text-xs">
-        <div style={panelStyle} className="rounded-3xl border-2 p-5 flex flex-wrap items-center justify-between gap-3">
+      <main className="flex-1 p-4 sm:p-[2.5%] space-y-6 text-xs">
+        <div style={panelStyle} className="rounded-3xl border p-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
           <div>
-            <h1 className="text-xl font-extrabold">Admin Content & Certificate Studio</h1>
-            <p className="opacity-75 mt-0.5">
+            <h1 className="font-serif text-xl sm:text-2xl font-bold">Admin Content & Certificate Studio</h1>
+            <p className="opacity-80 mt-0.5 font-medium">
               E-Books: {ebooks.length} • Question Banks: {questionBanks.length} • Videos: {videos.length} • Certificates: {certificates.length}
             </p>
           </div>
           {bannerMsg && (
-            <span className="px-3.5 py-1.5 rounded-full bg-emerald-600 text-white font-bold flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span className="px-3.5 py-1.5 rounded-full bg-[#4F5832] text-[#FFF8E9] border border-[#C69B42]/50 font-bold flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-[#C69B42]" />
               <span>{bannerMsg}</span>
             </span>
           )}
@@ -254,29 +263,29 @@ export default function AdminDashboard({
 
         {activeNav === 'overview' && (
           <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            <div style={panelStyle} className="rounded-3xl border-2 p-5">
-              <div className="opacity-75 font-bold">E-Books</div>
-              <div className="text-2xl font-extrabold mt-1">{ebooks.length}</div>
+            <div style={panelStyle} className="rounded-3xl border p-5 shadow-sm">
+              <div className="opacity-80 font-bold">E-Books</div>
+              <div className="font-serif text-2xl font-bold mt-1 text-[#66603A] dark:text-[#C69B42]">{ebooks.length}</div>
             </div>
-            <div style={panelStyle} className="rounded-3xl border-2 p-5">
-              <div className="opacity-75 font-bold">Question Banks</div>
-              <div className="text-2xl font-extrabold mt-1">{questionBanks.length}</div>
+            <div style={panelStyle} className="rounded-3xl border p-5 shadow-sm">
+              <div className="opacity-80 font-bold">Question Banks</div>
+              <div className="font-serif text-2xl font-bold mt-1 text-[#66603A] dark:text-[#C69B42]">{questionBanks.length}</div>
             </div>
-            <div style={panelStyle} className="rounded-3xl border-2 p-5">
-              <div className="opacity-75 font-bold">Videos & YT Links</div>
-              <div className="text-2xl font-extrabold mt-1">{videos.length}</div>
+            <div style={panelStyle} className="rounded-3xl border p-5 shadow-sm">
+              <div className="opacity-80 font-bold">Videos & YT Links</div>
+              <div className="font-serif text-2xl font-bold mt-1 text-[#66603A] dark:text-[#C69B42]">{videos.length}</div>
             </div>
-            <div style={panelStyle} className="rounded-3xl border-2 p-5">
-              <div className="opacity-75 font-bold">Certificates Issued</div>
-              <div className="text-2xl font-extrabold mt-1">{certificates.length}</div>
+            <div style={panelStyle} className="rounded-3xl border p-5 shadow-sm">
+              <div className="opacity-80 font-bold">Certificates Issued</div>
+              <div className="font-serif text-2xl font-bold mt-1 text-[#66603A] dark:text-[#C69B42]">{certificates.length}</div>
             </div>
           </div>
         )}
 
         {activeNav === 'ebooks' && (
-          <form onSubmit={handleEbookSubmit} style={panelStyle} className="rounded-3xl border-2 p-6 space-y-4 max-w-2xl">
-            <h2 className="text-base font-extrabold flex items-center gap-2">
-              <Upload className="w-4 h-4 text-blue-800 dark:text-amber-400" />
+          <form onSubmit={handleEbookSubmit} style={panelStyle} className="rounded-3xl border p-6 space-y-4 max-w-2xl shadow-sm">
+            <h2 className="font-serif text-lg font-bold flex items-center gap-2">
+              <Upload className="w-4 h-4 text-[#C69B42]" />
               <span>Upload E-Book with Cover Image & Multiple Files</span>
             </h2>
 
@@ -289,7 +298,7 @@ export default function AdminDashboard({
                   onChange={(e) => setBookTitle(e.target.value)}
                   style={inputStyle}
                   placeholder="e.g., NCERT & Balbharati Geography Set"
-                  className="w-full px-3.5 py-2.5 rounded-2xl border"
+                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
                 />
               </div>
 
@@ -300,7 +309,7 @@ export default function AdminDashboard({
                   value={bookCategory}
                   onChange={(e) => setBookCategory(e.target.value)}
                   style={inputStyle}
-                  className="w-full px-3.5 py-2.5 rounded-2xl border"
+                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
                 />
               </div>
             </div>
@@ -313,7 +322,7 @@ export default function AdminDashboard({
                   accept="image/*"
                   onChange={handleCoverFileChange}
                   style={inputStyle}
-                  className="w-full px-3 py-2 rounded-2xl border"
+                  className="w-full px-3 py-2 rounded-2xl border outline-none focus:border-[#C69B42]"
                 />
                 <input
                   type="text"
@@ -321,7 +330,7 @@ export default function AdminDashboard({
                   onChange={(e) => setCoverPreview(e.target.value)}
                   style={inputStyle}
                   placeholder="Or paste cover image URL"
-                  className="w-full px-3 py-2 rounded-2xl border"
+                  className="w-full px-3 py-2 rounded-2xl border outline-none focus:border-[#C69B42]"
                 />
               </div>
 
@@ -329,7 +338,7 @@ export default function AdminDashboard({
                 <img
                   src={coverPreview || DEFAULT_COVER}
                   alt="Cover Preview"
-                  className="w-28 h-36 object-cover rounded-2xl border-2 border-amber-500/50"
+                  className="w-28 h-36 object-cover rounded-2xl border-2 border-[#C69B42]/70"
                 />
               </div>
             </div>
@@ -344,7 +353,7 @@ export default function AdminDashboard({
                 multiple
                 onChange={(e) => setBookFiles(e.target.files || [])}
                 style={inputStyle}
-                className="w-full px-3.5 py-2.5 rounded-2xl border"
+                className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
               />
               {bookFiles.length > 0 && (
                 <div className="mt-2 text-[11px] font-semibold opacity-80">
@@ -358,7 +367,7 @@ export default function AdminDashboard({
 
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-2xl bg-blue-900 hover:bg-blue-800 text-white font-extrabold"
+              className="px-6 py-2.5 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] border border-[#C69B42]/60 font-extrabold transition"
             >
               Publish E-Book to Student Library
             </button>
@@ -366,8 +375,8 @@ export default function AdminDashboard({
         )}
 
         {activeNav === 'qbs' && (
-          <form onSubmit={handleQbSubmit} style={panelStyle} className="rounded-3xl border-2 p-6 space-y-4 max-w-xl">
-            <h2 className="text-base font-extrabold">Upload Question Bank (Multiple Files)</h2>
+          <form onSubmit={handleQbSubmit} style={panelStyle} className="rounded-3xl border p-6 space-y-4 max-w-xl shadow-sm">
+            <h2 className="font-serif text-lg font-bold">Upload Question Bank (Multiple Files)</h2>
             <div>
               <label className="block font-bold mb-1">Question Bank Title *</label>
               <input
@@ -376,7 +385,7 @@ export default function AdminDashboard({
                 onChange={(e) => setQbTitle(e.target.value)}
                 style={inputStyle}
                 placeholder="e.g., Combined Prelims PYQ Bank"
-                className="w-full px-3.5 py-2.5 rounded-2xl border"
+                className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
               />
             </div>
             <div>
@@ -386,7 +395,7 @@ export default function AdminDashboard({
                 value={qbExamTag}
                 onChange={(e) => setQbExamTag(e.target.value)}
                 style={inputStyle}
-                className="w-full px-3.5 py-2.5 rounded-2xl border"
+                className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
               />
             </div>
             <div>
@@ -397,18 +406,18 @@ export default function AdminDashboard({
                 multiple
                 onChange={(e) => setQbFiles(e.target.files || [])}
                 style={inputStyle}
-                className="w-full px-3.5 py-2 rounded-2xl border"
+                className="w-full px-3.5 py-2 rounded-2xl border outline-none focus:border-[#C69B42]"
               />
             </div>
-            <button type="submit" className="px-6 py-2.5 rounded-2xl bg-blue-900 text-white font-extrabold">
+            <button type="submit" className="px-6 py-2.5 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] border border-[#C69B42]/60 font-extrabold transition">
               Publish Question Bank
             </button>
           </form>
         )}
 
         {activeNav === 'videos' && (
-          <form onSubmit={handleVideoSubmit} style={panelStyle} className="rounded-3xl border-2 p-6 space-y-4 max-w-xl">
-            <h2 className="text-base font-extrabold">Add Video or YouTube Link</h2>
+          <form onSubmit={handleVideoSubmit} style={panelStyle} className="rounded-3xl border p-6 space-y-4 max-w-xl shadow-sm">
+            <h2 className="font-serif text-lg font-bold">Add Video or YouTube Link</h2>
             <div>
               <label className="block font-bold mb-1">Title *</label>
               <input
@@ -417,7 +426,7 @@ export default function AdminDashboard({
                 onChange={(e) => setVideoTitle(e.target.value)}
                 style={inputStyle}
                 placeholder="Enter video / lecture title"
-                className="w-full px-3.5 py-2.5 rounded-2xl border"
+                className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
               />
             </div>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -427,7 +436,7 @@ export default function AdminDashboard({
                   value={videoType}
                   onChange={(e) => setVideoType(e.target.value)}
                   style={inputStyle}
-                  className="w-full px-3.5 py-2.5 rounded-2xl border"
+                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
                 >
                   <option value="youtube">YouTube Link</option>
                   <option value="video">Video URL / Stream</option>
@@ -440,7 +449,7 @@ export default function AdminDashboard({
                   value={videoExam}
                   onChange={(e) => setVideoExam(e.target.value)}
                   style={inputStyle}
-                  className="w-full px-3.5 py-2.5 rounded-2xl border"
+                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
                 />
               </div>
             </div>
@@ -452,18 +461,18 @@ export default function AdminDashboard({
                 onChange={(e) => setVideoUrl(e.target.value)}
                 style={inputStyle}
                 placeholder="https://www.youtube.com/watch?v=..."
-                className="w-full px-3.5 py-2.5 rounded-2xl border"
+                className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
               />
             </div>
-            <button type="submit" className="px-6 py-2.5 rounded-2xl bg-blue-900 text-white font-extrabold">
+            <button type="submit" className="px-6 py-2.5 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] border border-[#C69B42]/60 font-extrabold transition">
               Save Video / YouTube Link
             </button>
           </form>
         )}
 
         {activeNav === 'certificates' && (
-          <form onSubmit={handleCertificateSubmit} style={panelStyle} className="rounded-3xl border-2 p-6 space-y-4 max-w-xl">
-            <h2 className="text-base font-extrabold">Generate Certificate for Student</h2>
+          <form onSubmit={handleCertificateSubmit} style={panelStyle} className="rounded-3xl border p-6 space-y-4 max-w-xl shadow-sm">
+            <h2 className="font-serif text-lg font-bold">Generate Certificate for Student</h2>
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label className="block font-bold mb-1">Student Name *</label>
@@ -472,7 +481,7 @@ export default function AdminDashboard({
                   value={certStudentName}
                   onChange={(e) => setCertStudentName(e.target.value)}
                   style={inputStyle}
-                  className="w-full px-3.5 py-2.5 rounded-2xl border"
+                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
                 />
               </div>
               <div>
@@ -482,7 +491,7 @@ export default function AdminDashboard({
                   value={certStudentId}
                   onChange={(e) => setCertStudentId(e.target.value)}
                   style={inputStyle}
-                  className="w-full px-3.5 py-2.5 rounded-2xl border"
+                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
                 />
               </div>
             </div>
@@ -495,7 +504,7 @@ export default function AdminDashboard({
                   value={certCourse}
                   onChange={(e) => setCertCourse(e.target.value)}
                   style={inputStyle}
-                  className="w-full px-3.5 py-2.5 rounded-2xl border"
+                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
                 />
               </div>
               <div>
@@ -505,7 +514,7 @@ export default function AdminDashboard({
                   value={certDate}
                   onChange={(e) => setCertDate(e.target.value)}
                   style={inputStyle}
-                  className="w-full px-3.5 py-2.5 rounded-2xl border"
+                  className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
                 />
               </div>
             </div>
@@ -517,13 +526,13 @@ export default function AdminDashboard({
                 value={certRemarks}
                 onChange={(e) => setCertRemarks(e.target.value)}
                 style={inputStyle}
-                className="w-full px-3.5 py-2.5 rounded-2xl border"
+                className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
               />
             </div>
 
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold"
+              className="px-6 py-2.5 rounded-full bg-[#C69B42] hover:bg-[#B58932] text-[#2A200F] font-extrabold transition"
             >
               Generate & Send Certificate
             </button>
