@@ -18,6 +18,12 @@ import {
   ExternalLink,
 } from 'lucide-react';
 
+const ncertChapters = (code, count, chapterWord = 'Chapter') =>
+  Array.from({ length: count }, (_, i) => ({
+    name: `${chapterWord} ${i + 1}`,
+    url: `https://ncert.nic.in/textbook/pdf/${code}${String(i + 1).padStart(2, '0')}.pdf`,
+  }));
+
 const LABELS = {
   en: {
     portalTag: 'Student Portal',
@@ -89,48 +95,83 @@ const LABELS = {
       },
     ],
     freeResourcesHeading: 'Free Official Resources',
-    freeResourcesSub: 'Items marked "PDF" open the document directly; others go to the official portal (opens in a new tab)',
+    freeResourcesSub: 'Complete official PDFs — click any chapter/paper to open it directly in a new tab',
+    resourceBookSets: [
+      {
+        category: 'NCERT Class 10 — Complete Textbooks (All Chapters)',
+        sets: [
+          { title: 'Geography — Contemporary India II', files: ncertChapters('jess1', 7) },
+          { title: 'Economics — Understanding Economic Development', files: ncertChapters('jess2', 5) },
+          { title: 'History — India & the Contemporary World II', files: ncertChapters('jess3', 5) },
+          { title: 'Political Science — Democratic Politics II', files: ncertChapters('jess4', 5) },
+        ],
+      },
+      {
+        category: 'UPSC Civil Services Exam 2025 — Previous Year Papers (Full Set)',
+        sets: [
+          {
+            title: 'Preliminary Examination',
+            files: [
+              {
+                name: 'General Studies Paper I',
+                url: 'https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-I-26052025.pdf',
+              },
+              {
+                name: 'General Studies Paper II (CSAT)',
+                url: 'https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-II-26052025-1.pdf',
+              },
+            ],
+          },
+          {
+            title: 'Main Examination',
+            files: [
+              { name: 'General Studies Paper I', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-1-1.pdf' },
+              { name: 'General Studies Paper II', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-1-1.pdf' },
+              { name: 'General Studies Paper III', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-1-1.pdf' },
+              { name: 'General Studies Paper IV', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iv-1-1.pdf' },
+            ],
+          },
+        ],
+      },
+      {
+        category: 'Union Budget & Economic Survey 2026–27',
+        sets: [
+          {
+            title: 'Union Budget Documents',
+            files: [
+              { name: "Finance Minister's Budget Speech", url: 'https://www.indiabudget.gov.in/doc/Budget_Speech.pdf' },
+              { name: 'Budget Highlights (Key Features)', url: 'https://www.indiabudget.gov.in/doc/bh1.pdf' },
+            ],
+          },
+          {
+            title: 'Economic Survey',
+            files: [{ name: 'Full Report', url: 'https://www.indiabudget.gov.in/economicsurvey/doc/echapter.pdf' }],
+          },
+        ],
+      },
+    ],
     resourceGroups: [
       {
-        category: 'NCERT & Core Study Material',
+        category: 'More NCERT & Digital Libraries',
         links: [
-          {
-            name: 'NCERT Class 10 Polity — Ch.1 Power-Sharing',
-            previewUrl: 'https://ncert.nic.in/textbook/pdf/jess401.pdf',
-          },
-          {
-            name: 'NCERT Class 10 Economics — Ch.1 Development',
-            previewUrl: 'https://ncert.nic.in/textbook/pdf/jess201.pdf',
-          },
-          {
-            name: 'NCERT Class 10 History — Ch.1 Nationalism in Europe',
-            previewUrl: 'https://ncert.nic.in/textbook/pdf/jess301.pdf',
-          },
           { name: 'NCERT Textbooks (All Classes & Subjects)', url: 'https://ncert.nic.in/textbook.php' },
+          { name: 'ePathshala (NCERT Digital Library)', url: 'https://epathshala.nic.in/' },
+          { name: 'NIOS Study Material', url: 'https://www.nios.ac.in/online-course-material.aspx' },
           { name: 'National Digital Library of India', url: 'https://ndl.iitkgp.ac.in/' },
         ],
       },
       {
         category: 'Current Affairs & Govt. Publications',
         links: [
-          {
-            name: 'Economic Survey — Full Report',
-            previewUrl: 'https://www.indiabudget.gov.in/economicsurvey/doc/echapter.pdf',
-          },
           { name: 'PIB — Press Information Bureau', url: 'https://pib.gov.in/' },
           { name: 'Yojana Magazine', url: 'https://yojana.gov.in/' },
           { name: 'Kurukshetra Magazine', url: 'https://kurukshetra.gov.in/' },
         ],
       },
       {
-        category: 'UPSC / Civil Services',
+        category: 'UPSC / Civil Services — Official Portals',
         links: [
-          {
-            name: 'UPSC CSE Prelims 2025 — GS Paper I (PYQ)',
-            previewUrl:
-              'https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-I-26052025.pdf',
-          },
-          { name: 'UPSC Official (Syllabus & All Papers)', url: 'https://upsc.gov.in/' },
+          { name: 'UPSC Official (Syllabus, Notifications & All Papers)', url: 'https://upsc.gov.in/' },
           { name: 'India Code (Constitution & Laws)', url: 'https://www.indiacode.nic.in/' },
           { name: 'PRS Legislative Research', url: 'https://prsindia.org/' },
         ],
@@ -220,48 +261,83 @@ const LABELS = {
       },
     ],
     freeResourcesHeading: 'मोफत अधिकृत संसाधने',
-    freeResourcesSub: '"PDF" असलेल्या वस्तू थेट उघडतात; इतर अधिकृत संकेतस्थळावर जातात (नवीन टॅबमध्ये)',
+    freeResourcesSub: 'संपूर्ण अधिकृत PDF — कोणतेही प्रकरण/पेपर नवीन टॅबमध्ये थेट उघडण्यासाठी क्लिक करा',
+    resourceBookSets: [
+      {
+        category: 'NCERT इयत्ता १० — संपूर्ण पाठ्यपुस्तके (सर्व प्रकरणे)',
+        sets: [
+          { title: 'भूगोल — समकालीन भारत II', files: ncertChapters('jess1', 7, 'प्रकरण') },
+          { title: 'अर्थशास्त्र — आर्थिक विकासाची समज', files: ncertChapters('jess2', 5, 'प्रकरण') },
+          { title: 'इतिहास — भारत व समकालीन विश्व II', files: ncertChapters('jess3', 5, 'प्रकरण') },
+          { title: 'राज्यशास्त्र — लोकशाही राजकारण II', files: ncertChapters('jess4', 5, 'प्रकरण') },
+        ],
+      },
+      {
+        category: 'UPSC नागरी सेवा परीक्षा २०२५ — मागील प्रश्नपत्रिका (संपूर्ण संच)',
+        sets: [
+          {
+            title: 'पूर्व परीक्षा (Preliminary)',
+            files: [
+              {
+                name: 'सामान्य अध्ययन पेपर १',
+                url: 'https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-I-26052025.pdf',
+              },
+              {
+                name: 'सामान्य अध्ययन पेपर २ (CSAT)',
+                url: 'https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-II-26052025-1.pdf',
+              },
+            ],
+          },
+          {
+            title: 'मुख्य परीक्षा (Main)',
+            files: [
+              { name: 'सामान्य अध्ययन पेपर १', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-1-1.pdf' },
+              { name: 'सामान्य अध्ययन पेपर २', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-1-1.pdf' },
+              { name: 'सामान्य अध्ययन पेपर ३', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-1-1.pdf' },
+              { name: 'सामान्य अध्ययन पेपर ४', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iv-1-1.pdf' },
+            ],
+          },
+        ],
+      },
+      {
+        category: 'केंद्रीय अर्थसंकल्प व आर्थिक पाहणी २०२६–२७',
+        sets: [
+          {
+            title: 'अर्थसंकल्प कागदपत्रे',
+            files: [
+              { name: 'अर्थमंत्र्यांचे अर्थसंकल्पीय भाषण', url: 'https://www.indiabudget.gov.in/doc/Budget_Speech.pdf' },
+              { name: 'अर्थसंकल्प ठळक मुद्दे', url: 'https://www.indiabudget.gov.in/doc/bh1.pdf' },
+            ],
+          },
+          {
+            title: 'आर्थिक पाहणी अहवाल',
+            files: [{ name: 'संपूर्ण अहवाल', url: 'https://www.indiabudget.gov.in/economicsurvey/doc/echapter.pdf' }],
+          },
+        ],
+      },
+    ],
     resourceGroups: [
       {
-        category: 'NCERT व मुख्य अभ्यास साहित्य',
+        category: 'अधिक NCERT व डिजिटल ग्रंथालये',
         links: [
-          {
-            name: 'NCERT इयत्ता १० राज्यशास्त्र — प्रकरण १ सत्तेची वाटणी',
-            previewUrl: 'https://ncert.nic.in/textbook/pdf/jess401.pdf',
-          },
-          {
-            name: 'NCERT इयत्ता १० अर्थशास्त्र — प्रकरण १ विकास',
-            previewUrl: 'https://ncert.nic.in/textbook/pdf/jess201.pdf',
-          },
-          {
-            name: 'NCERT इयत्ता १० इतिहास — प्रकरण १ राष्ट्रवाद',
-            previewUrl: 'https://ncert.nic.in/textbook/pdf/jess301.pdf',
-          },
           { name: 'NCERT पाठ्यपुस्तके (सर्व इयत्ता व विषय)', url: 'https://ncert.nic.in/textbook.php' },
+          { name: 'ePathshala (NCERT डिजिटल ग्रंथालय)', url: 'https://epathshala.nic.in/' },
+          { name: 'NIOS अभ्यास साहित्य', url: 'https://www.nios.ac.in/online-course-material.aspx' },
           { name: 'राष्ट्रीय डिजिटल ग्रंथालय (NDLI)', url: 'https://ndl.iitkgp.ac.in/' },
         ],
       },
       {
         category: 'चालू घडामोडी व सरकारी प्रकाशने',
         links: [
-          {
-            name: 'आर्थिक पाहणी अहवाल — संपूर्ण अहवाल',
-            previewUrl: 'https://www.indiabudget.gov.in/economicsurvey/doc/echapter.pdf',
-          },
           { name: 'PIB — प्रेस माहिती ब्यूरो', url: 'https://pib.gov.in/' },
           { name: 'योजना मासिक', url: 'https://yojana.gov.in/' },
           { name: 'कुरुक्षेत्र मासिक', url: 'https://kurukshetra.gov.in/' },
         ],
       },
       {
-        category: 'UPSC / नागरी सेवा',
+        category: 'UPSC / नागरी सेवा — अधिकृत संकेतस्थळे',
         links: [
-          {
-            name: 'UPSC CSE पूर्व २०२५ — GS पेपर १ (मागील प्रश्नपत्रिका)',
-            previewUrl:
-              'https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-I-26052025.pdf',
-          },
-          { name: 'UPSC अधिकृत संकेतस्थळ (अभ्यासक्रम व सर्व पेपर)', url: 'https://upsc.gov.in/' },
+          { name: 'UPSC अधिकृत संकेतस्थळ (अभ्यासक्रम, सूचना व सर्व पेपर)', url: 'https://upsc.gov.in/' },
           { name: 'India Code (राज्यघटना व कायदे)', url: 'https://www.indiacode.nic.in/' },
           { name: 'PRS Legislative Research', url: 'https://prsindia.org/' },
         ],
@@ -343,6 +419,91 @@ export default function StudentDashboard({
   const emeraldBadgeStyle = darkMode
     ? { backgroundColor: 'rgba(102, 96, 58, 0.25)', color: '#E8C574', border: '1px solid #C69B42' }
     : { backgroundColor: '#F6EBD5', color: '#3D3019', border: '1px solid #66603A' };
+
+  const bookSetsBlock = t.resourceBookSets && (
+    <div style={panelStyle} className="rounded-3xl border p-6 space-y-5 text-xs shadow-sm">
+      <div className="flex items-center gap-2.5">
+        <div className="w-9 h-9 rounded-2xl bg-[#3D3019] text-[#C69B42] flex items-center justify-center shrink-0 border border-[#C69B42]/70">
+          <FileText className="w-4 h-4" />
+        </div>
+        <div>
+          <h2 className="font-serif text-xl font-bold">{t.freeResourcesHeading}</h2>
+          <p style={{ color: mutedText }} className="font-semibold">
+            {t.freeResourcesSub}
+          </p>
+        </div>
+      </div>
+      {t.resourceBookSets.map((group) => (
+        <div key={group.category} className="space-y-3">
+          <h3 style={{ color: accentText }} className="text-sm font-extrabold">
+            {group.category}
+          </h3>
+          <div className="grid md:grid-cols-2 gap-4">
+            {group.sets.map((set) => (
+              <div key={set.title} style={subStyle} className="p-3.5 rounded-2xl border space-y-2">
+                <h4 className="font-bold">{set.title}</h4>
+                <div className="flex flex-wrap gap-1.5">
+                  {set.files.map((file) => (
+                    <a
+                      key={file.url}
+                      href={file.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={innerRowStyle}
+                      className="flex items-center gap-1 px-2 py-1 rounded-lg border font-bold hover:border-[#C69B42] transition"
+                    >
+                      <FileText style={{ color: accentText }} className="w-3 h-3 shrink-0" />
+                      <span className="truncate">{file.name}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+
+  const externalResourcesBlock = t.resourceGroups && (
+    <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs shadow-sm">
+      <div className="flex items-center gap-2.5">
+        <div className="w-9 h-9 rounded-2xl bg-[#3D3019] text-[#C69B42] flex items-center justify-center shrink-0 border border-[#C69B42]/70">
+          <ExternalLink className="w-4 h-4" />
+        </div>
+        <div>
+          <h2 className="font-serif text-xl font-bold">Official Portals</h2>
+          <p style={{ color: mutedText }} className="font-semibold">
+            These sites host many documents that change by year/exam — browse the portal (opens in a new tab)
+          </p>
+        </div>
+      </div>
+      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+        {t.resourceGroups.map((group) => (
+          <div key={group.category} style={subStyle} className="p-3.5 rounded-2xl border space-y-2">
+            <h3 style={{ color: accentText }} className="text-[11px] font-extrabold uppercase tracking-wide">
+              {group.category}
+            </h3>
+            <div className="space-y-1.5">
+              {group.links.map((link) => (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={innerRowStyle}
+                  className="flex items-center justify-between gap-2 p-2 rounded-xl border font-bold hover:border-[#C69B42] transition"
+                >
+                  <span className="truncate">{link.name}</span>
+                  <ExternalLink style={{ color: accentText }} className="w-3.5 h-3.5 shrink-0" />
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 
   const openCurrentAffairsCertificates = () => {
     setActiveNav('current-affairs');
@@ -734,6 +895,7 @@ export default function StudentDashboard({
 
           {(activeNav === 'ebooks' || activeNav === 'library') && (
             <div className="space-y-6">
+              {bookSetsBlock}
               {externalResourcesBlock}
               <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 text-xs">
               {ebooks.map((book) => {
@@ -795,7 +957,10 @@ export default function StudentDashboard({
           )}
 
                     {activeNav === 'question-banks' && (
-            <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs shadow-sm">
+            <div className="space-y-6">
+              {bookSetsBlock}
+              {externalResourcesBlock}
+              <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs shadow-sm">
               <h2 className="font-serif text-xl font-bold">{t.qbHeading}</h2>
               <div className="grid md:grid-cols-2 gap-4">
                 {questionBanks.map((qb) => (
@@ -836,6 +1001,7 @@ export default function StudentDashboard({
                     </div>
                   </div>
                 ))}
+              </div>
               </div>
             </div>
           )}
