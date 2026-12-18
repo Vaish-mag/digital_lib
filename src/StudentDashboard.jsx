@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   LayoutDashboard,
   BookOpen,
@@ -19,13 +19,26 @@ import {
   ListChecks,
   CheckCircle2,
   XCircle,
+  Clock,
+  BarChart3,
+  Grid3x3,
 } from 'lucide-react';
+import { upscPrelimsQuestions } from './data/upscPrelimsQuestions';
 
 const ncertChapters = (code, count, chapterWord = 'Chapter') =>
   Array.from({ length: count }, (_, i) => ({
     name: `${chapterWord} ${i + 1}`,
     url: `https://ncert.nic.in/textbook/pdf/${code}${String(i + 1).padStart(2, '0')}.pdf`,
   }));
+
+const formatClock = (totalSeconds) => {
+  const s = Math.max(0, totalSeconds);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  const pad = (n) => String(n).padStart(2, '0');
+  return h > 0 ? `${pad(h)}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
+};
 
 const LABELS = {
   en: {
@@ -75,36 +88,58 @@ const LABELS = {
     retakeQuizBtn: 'Retake Quiz',
     correctAnswerTag: 'Correct answer',
     yourAnswerTag: 'Your answer',
+    timeLeftLabel: 'Time Left',
+    autoSubmittedMsg: "Time's up — your quiz was submitted automatically.",
+    performanceMatrixHeading: 'Performance Matrix',
+    subjectWord: 'Subject',
+    totalWord: 'Total',
+    correctWord: 'Correct',
+    incorrectWord: 'Incorrect',
+    unattemptedWord: 'Unattempted',
+    accuracyWord: 'Accuracy',
+    overallScoreLabel: 'Overall Score',
+    timeTakenLabel: 'Time Taken',
+    showReviewBtn: 'Show Detailed Answer Review',
+    hideReviewBtn: 'Hide Detailed Answer Review',
+    jumpToLabel: 'Jump to question',
+    answeredWord: 'Answered',
+    notAnsweredWord: 'Not answered',
     quizzes: [
       {
         id: 'polity-quiz-1',
         title: 'Indian Polity — Quick Quiz',
         examTag: 'UPSC / MPSC',
+        timeLimitMinutes: 10,
         questions: [
           {
             q: 'Who is known as the "Father of the Indian Constitution"?',
             options: ['Mahatma Gandhi', 'Dr. B.R. Ambedkar', 'Jawaharlal Nehru', 'Sardar Patel'],
             correct: 1,
+            subject: 'Polity',
           },
           {
             q: 'The Constitution of India was adopted on which date?',
             options: ['26 January 1950', '15 August 1947', '26 November 1949', '26 January 1949'],
             correct: 2,
+            subject: 'Polity',
           },
           {
             q: 'How many Fundamental Duties are currently listed in the Constitution?',
             options: ['9', '10', '11', '12'],
             correct: 2,
+            subject: 'Polity',
           },
           {
             q: 'Which Article of the Constitution abolished untouchability?',
             options: ['Article 15', 'Article 17', 'Article 19', 'Article 21'],
             correct: 1,
+            subject: 'Polity',
           },
           {
             q: 'The Right to Education is a Fundamental Right under which Article?',
             options: ['Article 14', 'Article 19', 'Article 21A', 'Article 32'],
             correct: 2,
+            subject: 'Polity',
           },
         ],
       },
@@ -112,31 +147,37 @@ const LABELS = {
         id: 'geography-quiz-1',
         title: 'Indian Geography — Quick Quiz',
         examTag: 'SSC / Railways',
+        timeLimitMinutes: 10,
         questions: [
           {
             q: 'Which is the longest river in India?',
             options: ['Godavari', 'Yamuna', 'Narmada', 'Ganga'],
             correct: 3,
+            subject: 'Geography',
           },
           {
             q: 'Mount K2 is located in which mountain range?',
             options: ['Himalayas', 'Karakoram', 'Aravalli', 'Western Ghats'],
             correct: 1,
+            subject: 'Geography',
           },
           {
             q: 'Which state has the longest coastline in India?',
             options: ['Maharashtra', 'Tamil Nadu', 'Gujarat', 'Andhra Pradesh'],
             correct: 2,
+            subject: 'Geography',
           },
           {
             q: 'The Tropic of Cancer passes through how many Indian states?',
             options: ['6', '7', '8', '9'],
             correct: 2,
+            subject: 'Geography',
           },
           {
             q: 'Which is the largest desert in India?',
             options: ['Thar', 'Rann of Kutch', 'Deccan', 'Rajasthan'],
             correct: 0,
+            subject: 'Geography',
           },
         ],
       },
@@ -144,33 +185,46 @@ const LABELS = {
         id: 'gk-quiz-1',
         title: 'General Knowledge — Quick Quiz',
         examTag: 'Banking / All Exams',
+        timeLimitMinutes: 10,
         questions: [
           {
             q: 'The Reserve Bank of India (RBI) was established in which year?',
             options: ['1935', '1947', '1950', '1969'],
             correct: 0,
+            subject: 'General Knowledge',
           },
           {
             q: 'Who was the first President of India?',
             options: ['Jawaharlal Nehru', 'Dr. Rajendra Prasad', 'Dr. S. Radhakrishnan', 'Zakir Hussain'],
             correct: 1,
+            subject: 'General Knowledge',
           },
           {
             q: 'SEBI regulates which sector in India?',
             options: ['Banking', 'Insurance', 'Securities Market', 'Telecom'],
             correct: 2,
+            subject: 'General Knowledge',
           },
           {
             q: 'NITI Aayog replaced which earlier body?',
             options: ['Finance Commission', 'Planning Commission', 'Law Commission', 'Election Commission'],
             correct: 1,
+            subject: 'General Knowledge',
           },
           {
             q: 'The headquarters of the United Nations is located in?',
             options: ['Geneva', 'Paris', 'London', 'New York'],
             correct: 3,
+            subject: 'General Knowledge',
           },
         ],
+      },
+      {
+        id: 'upsc-prelims-mock-1',
+        title: 'UPSC Prelims GS Paper I — Full Length Mock Test',
+        examTag: 'UPSC Civil Services',
+        timeLimitMinutes: 120,
+        questions: upscPrelimsQuestions,
       },
     ],
     attendanceHeading: 'Attendance Record',
@@ -391,36 +445,58 @@ const LABELS = {
     retakeQuizBtn: 'पुन्हा द्या',
     correctAnswerTag: 'बरोबर उत्तर',
     yourAnswerTag: 'तुमचे उत्तर',
+    timeLeftLabel: 'उरलेला वेळ',
+    autoSubmittedMsg: 'वेळ संपली — तुमची क्विझ आपोआप सबमिट करण्यात आली.',
+    performanceMatrixHeading: 'कामगिरी विश्लेषण',
+    subjectWord: 'विषय',
+    totalWord: 'एकूण',
+    correctWord: 'बरोबर',
+    incorrectWord: 'चुकीचे',
+    unattemptedWord: 'न सोडवलेले',
+    accuracyWord: 'अचूकता',
+    overallScoreLabel: 'एकूण गुण',
+    timeTakenLabel: 'लागलेला वेळ',
+    showReviewBtn: 'सविस्तर उत्तर पुनरावलोकन दाखवा',
+    hideReviewBtn: 'सविस्तर उत्तर पुनरावलोकन लपवा',
+    jumpToLabel: 'प्रश्नावर जा',
+    answeredWord: 'उत्तर दिले',
+    notAnsweredWord: 'उत्तर नाही',
     quizzes: [
       {
         id: 'polity-quiz-1',
         title: 'भारतीय राज्यव्यवस्था — जलद क्विझ',
         examTag: 'UPSC / MPSC',
+        timeLimitMinutes: 10,
         questions: [
           {
             q: '"भारतीय राज्यघटनेचे जनक" म्हणून कोणाला ओळखले जाते?',
             options: ['महात्मा गांधी', 'डॉ. बी.आर. आंबेडकर', 'जवाहरलाल नेहरू', 'सरदार पटेल'],
             correct: 1,
+            subject: 'राज्यव्यवस्था',
           },
           {
             q: 'भारताची राज्यघटना कोणत्या तारखेला स्वीकारण्यात आली?',
             options: ['२६ जानेवारी १९५०', '१५ ऑगस्ट १९४७', '२६ नोव्हेंबर १९४९', '२६ जानेवारी १९४९'],
             correct: 2,
+            subject: 'राज्यव्यवस्था',
           },
           {
             q: 'राज्यघटनेत सध्या किती मूलभूत कर्तव्ये नमूद आहेत?',
             options: ['९', '१०', '११', '१२'],
             correct: 2,
+            subject: 'राज्यव्यवस्था',
           },
           {
             q: 'राज्यघटनेच्या कोणत्या कलमाने अस्पृश्यता नष्ट केली?',
             options: ['कलम १५', 'कलम १७', 'कलम १९', 'कलम २१'],
             correct: 1,
+            subject: 'राज्यव्यवस्था',
           },
           {
             q: 'शिक्षणाचा हक्क हा कोणत्या कलमाखाली मूलभूत हक्क आहे?',
             options: ['कलम १४', 'कलम १९', 'कलम २१अ', 'कलम ३२'],
             correct: 2,
+            subject: 'राज्यव्यवस्था',
           },
         ],
       },
@@ -428,31 +504,37 @@ const LABELS = {
         id: 'geography-quiz-1',
         title: 'भारतीय भूगोल — जलद क्विझ',
         examTag: 'SSC / रेल्वे',
+        timeLimitMinutes: 10,
         questions: [
           {
             q: 'भारतातील सर्वात लांब नदी कोणती?',
             options: ['गोदावरी', 'यमुना', 'नर्मदा', 'गंगा'],
             correct: 3,
+            subject: 'भूगोल',
           },
           {
             q: 'माउंट के२ कोणत्या पर्वतरांगेत आहे?',
             options: ['हिमालय', 'काराकोरम', 'अरवली', 'पश्चिम घाट'],
             correct: 1,
+            subject: 'भूगोल',
           },
           {
             q: 'भारतातील सर्वात लांब किनारपट्टी कोणत्या राज्याची आहे?',
             options: ['महाराष्ट्र', 'तामिळनाडू', 'गुजरात', 'आंध्र प्रदेश'],
             correct: 2,
+            subject: 'भूगोल',
           },
           {
             q: 'कर्कवृत्त भारतातील किती राज्यांतून जाते?',
             options: ['६', '७', '८', '९'],
             correct: 2,
+            subject: 'भूगोल',
           },
           {
             q: 'भारतातील सर्वात मोठे वाळवंट कोणते?',
             options: ['थर', 'कच्छचे रण', 'दख्खन', 'राजस्थान'],
             correct: 0,
+            subject: 'भूगोल',
           },
         ],
       },
@@ -460,31 +542,37 @@ const LABELS = {
         id: 'gk-quiz-1',
         title: 'सामान्य ज्ञान — जलद क्विझ',
         examTag: 'बँकिंग / सर्व परीक्षा',
+        timeLimitMinutes: 10,
         questions: [
           {
             q: 'भारतीय रिझर्व्ह बँक (RBI) ची स्थापना कोणत्या वर्षी झाली?',
             options: ['१९३५', '१९४७', '१९५०', '१९६९'],
             correct: 0,
+            subject: 'सामान्य ज्ञान',
           },
           {
             q: 'भारताचे पहिले राष्ट्रपती कोण होते?',
             options: ['जवाहरलाल नेहरू', 'डॉ. राजेंद्र प्रसाद', 'डॉ. एस. राधाकृष्णन', 'झाकीर हुसेन'],
             correct: 1,
+            subject: 'सामान्य ज्ञान',
           },
           {
             q: 'SEBI भारतात कोणत्या क्षेत्राचे नियमन करते?',
             options: ['बँकिंग', 'विमा', 'रोखे बाजार (Securities Market)', 'दूरसंचार'],
             correct: 2,
+            subject: 'सामान्य ज्ञान',
           },
           {
             q: 'NITI आयोगाने यापूर्वीच्या कोणत्या संस्थेची जागा घेतली?',
             options: ['वित्त आयोग', 'नियोजन आयोग', 'विधि आयोग', 'निवडणूक आयोग'],
             correct: 1,
+            subject: 'सामान्य ज्ञान',
           },
           {
             q: 'संयुक्त राष्ट्रांचे मुख्यालय कोठे आहे?',
             options: ['जिनिव्हा', 'पॅरिस', 'लंडन', 'न्यूयॉर्क'],
             correct: 3,
+            subject: 'सामान्य ज्ञान',
           },
         ],
       },
@@ -685,6 +773,21 @@ export default function StudentDashboard({
   const [activeQuizId, setActiveQuizId] = useState(null);
   const [quizAnswers, setQuizAnswers] = useState({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
+  const [remainingSeconds, setRemainingSeconds] = useState(null);
+  const [quizTotalSeconds, setQuizTotalSeconds] = useState(null);
+  const [showDetailedReview, setShowDetailedReview] = useState(false);
+  const [autoSubmitted, setAutoSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (activeQuizId === null || quizSubmitted || remainingSeconds === null) return undefined;
+    if (remainingSeconds <= 0) {
+      setQuizSubmitted(true);
+      setAutoSubmitted(true);
+      return undefined;
+    }
+    const timerId = setTimeout(() => setRemainingSeconds((s) => s - 1), 1000);
+    return () => clearTimeout(timerId);
+  }, [activeQuizId, quizSubmitted, remainingSeconds]);
 
   const navItems = [
     { id: 'dashboard', label: t.navDashboard, icon: LayoutDashboard },
@@ -1331,12 +1434,23 @@ export default function StudentDashboard({
                           </span>
                         </div>
                         <h3 className="font-serif text-base font-bold">{quiz.title}</h3>
+                        {quiz.timeLimitMinutes && (
+                          <div style={{ color: mutedText }} className="flex items-center gap-1 font-bold">
+                            <Clock className="w-3.5 h-3.5" />
+                            {formatClock(quiz.timeLimitMinutes * 60)}
+                          </div>
+                        )}
                         <button
                           type="button"
                           onClick={() => {
                             setActiveQuizId(quiz.id);
                             setQuizAnswers({});
                             setQuizSubmitted(false);
+                            setAutoSubmitted(false);
+                            setShowDetailedReview(false);
+                            const secs = quiz.timeLimitMinutes ? quiz.timeLimitMinutes * 60 : null;
+                            setRemainingSeconds(secs);
+                            setQuizTotalSeconds(secs);
                           }}
                           className="px-4 py-1.5 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] font-bold"
                         >
@@ -1354,89 +1468,270 @@ export default function StudentDashboard({
                     (acc, q, qi) => acc + (quizAnswers[qi] === q.correct ? 1 : 0),
                     0
                   );
+                  const subjectStats = {};
+                  quiz.questions.forEach((q, qi) => {
+                    const subj = q.subject || t.subjectWord;
+                    if (!subjectStats[subj]) {
+                      subjectStats[subj] = { total: 0, correct: 0, incorrect: 0, unattempted: 0 };
+                    }
+                    subjectStats[subj].total += 1;
+                    const ans = quizAnswers[qi];
+                    if (ans === undefined) subjectStats[subj].unattempted += 1;
+                    else if (ans === q.correct) subjectStats[subj].correct += 1;
+                    else subjectStats[subj].incorrect += 1;
+                  });
+                  const subjectRows = Object.entries(subjectStats);
+                  const unattemptedTotal = subjectRows.reduce((a, [, s]) => a + s.unattempted, 0);
+                  const incorrectTotal = subjectRows.reduce((a, [, s]) => a + s.incorrect, 0);
+                  const timeTakenSeconds =
+                    quizTotalSeconds != null && remainingSeconds != null
+                      ? quizTotalSeconds - remainingSeconds
+                      : null;
+                  const reviewVisible = !quizSubmitted || quiz.questions.length <= 20 || showDetailedReview;
+                  const showPalette = quiz.questions.length > 8;
+
+                  const closeQuiz = () => {
+                    setActiveQuizId(null);
+                    setRemainingSeconds(null);
+                    setQuizTotalSeconds(null);
+                    setAutoSubmitted(false);
+                    setShowDetailedReview(false);
+                  };
+
                   return (
                     <div style={panelStyle} className="rounded-3xl border p-6 space-y-5 text-xs shadow-sm">
-                      <div className="flex items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
                         <h2 className="font-serif text-xl font-bold">{quiz.title}</h2>
-                        <button
-                          type="button"
-                          onClick={() => setActiveQuizId(null)}
-                          style={innerRowStyle}
-                          className="px-3 py-1 rounded-full border font-bold shrink-0"
-                        >
-                          {t.backToQuizzesBtn}
-                        </button>
+                        <div className="flex items-center gap-3">
+                          {!quizSubmitted && remainingSeconds !== null && (
+                            <div
+                              style={subStyle}
+                              className="flex items-center gap-1.5 px-3 py-1 rounded-full border font-bold"
+                            >
+                              <Clock className="w-3.5 h-3.5" />
+                              {t.timeLeftLabel}: {formatClock(remainingSeconds)}
+                            </div>
+                          )}
+                          <button
+                            type="button"
+                            onClick={closeQuiz}
+                            style={innerRowStyle}
+                            className="px-3 py-1 rounded-full border font-bold shrink-0"
+                          >
+                            {t.backToQuizzesBtn}
+                          </button>
+                        </div>
                       </div>
 
-                      {quizSubmitted && (
+                      {autoSubmitted && quizSubmitted && (
                         <div
-                          style={subStyle}
-                          className="p-4 rounded-2xl border-2 border-[#C69B42] font-bold text-sm"
+                          style={{
+                            backgroundColor: darkMode ? 'rgba(239,68,68,0.15)' : '#FEF2F2',
+                            borderColor: '#EF4444',
+                          }}
+                          className="p-3 rounded-2xl border font-bold"
                         >
-                          {t.scoreLabel}: {score} / {quiz.questions.length}
+                          {t.autoSubmittedMsg}
                         </div>
                       )}
 
-                      <div className="space-y-4">
-                        {quiz.questions.map((q, qi) => {
-                          const selected = quizAnswers[qi];
-                          return (
-                            <div key={qi} style={subStyle} className="p-4 rounded-2xl border space-y-2.5">
-                              <div className="font-bold">
-                                {qi + 1}. {q.q}
-                              </div>
-                              <div className="space-y-1.5">
-                                {q.options.map((opt, oi) => {
-                                  const isCorrect = oi === q.correct;
-                                  const isSelected = oi === selected;
-                                  let optStyle = innerRowStyle;
-                                  if (quizSubmitted && isCorrect) {
-                                    optStyle = {
-                                      backgroundColor: darkMode ? 'rgba(16,185,129,0.18)' : '#ECFDF5',
-                                      borderColor: '#10B981',
-                                      color: innerRowStyle.color,
-                                    };
-                                  } else if (quizSubmitted && isSelected) {
-                                    optStyle = {
-                                      backgroundColor: darkMode ? 'rgba(239,68,68,0.15)' : '#FEF2F2',
-                                      borderColor: '#EF4444',
-                                      color: innerRowStyle.color,
-                                    };
-                                  } else if (!quizSubmitted && isSelected) {
-                                    optStyle = { ...innerRowStyle, borderColor: '#C69B42' };
+                      {!quizSubmitted && showPalette && (
+                        <div style={subStyle} className="p-3 rounded-2xl border space-y-2">
+                          <div style={{ color: mutedText }} className="flex items-center gap-1.5 font-bold">
+                            <Grid3x3 className="w-3.5 h-3.5" />
+                            {t.jumpToLabel}
+                          </div>
+                          <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto">
+                            {quiz.questions.map((_, qi) => {
+                              const answered = quizAnswers[qi] !== undefined;
+                              return (
+                                <button
+                                  key={qi}
+                                  type="button"
+                                  title={answered ? t.answeredWord : t.notAnsweredWord}
+                                  onClick={() =>
+                                    document
+                                      .getElementById(`quiz-q-${qi}`)
+                                      ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
                                   }
-                                  return (
-                                    <button
-                                      type="button"
-                                      key={oi}
-                                      disabled={quizSubmitted}
-                                      onClick={() => setQuizAnswers((prev) => ({ ...prev, [qi]: oi }))}
-                                      style={optStyle}
-                                      className={`w-full text-left p-2.5 rounded-xl border font-semibold flex items-center justify-between gap-2 ${
-                                        quizSubmitted ? '' : 'hover:border-[#C69B42] transition'
-                                      }`}
-                                    >
-                                      <span>{opt}</span>
-                                      {quizSubmitted && isCorrect && (
-                                        <span className="flex items-center gap-1 text-[10px] font-bold shrink-0">
-                                          <CheckCircle2 className="w-3.5 h-3.5" style={{ color: '#10B981' }} />
-                                          {t.correctAnswerTag}
-                                        </span>
-                                      )}
-                                      {quizSubmitted && isSelected && !isCorrect && (
-                                        <span className="flex items-center gap-1 text-[10px] font-bold shrink-0">
-                                          <XCircle className="w-3.5 h-3.5" style={{ color: '#EF4444' }} />
-                                          {t.yourAnswerTag}
-                                        </span>
-                                      )}
-                                    </button>
-                                  );
-                                })}
+                                  style={
+                                    answered
+                                      ? { backgroundColor: '#3D3019', color: '#FFF8E9', borderColor: '#3D3019' }
+                                      : innerRowStyle
+                                  }
+                                  className="w-7 h-7 rounded-lg border text-[10px] font-bold flex items-center justify-center"
+                                >
+                                  {qi + 1}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+
+                      {quizSubmitted && (
+                        <div style={subStyle} className="p-4 rounded-2xl border-2 border-[#C69B42] space-y-3">
+                          <div className="flex items-center gap-1.5 font-serif text-sm font-bold">
+                            <BarChart3 className="w-4 h-4" />
+                            {t.performanceMatrixHeading}
+                          </div>
+                          <div className="grid sm:grid-cols-3 gap-2">
+                            <div style={innerRowStyle} className="p-2.5 rounded-xl border">
+                              <div style={{ color: mutedText }} className="font-bold">
+                                {t.overallScoreLabel}
+                              </div>
+                              <div className="font-serif text-base font-bold">
+                                {score} / {quiz.questions.length}
                               </div>
                             </div>
-                          );
-                        })}
-                      </div>
+                            <div style={innerRowStyle} className="p-2.5 rounded-xl border">
+                              <div style={{ color: mutedText }} className="font-bold">
+                                {t.accuracyWord}
+                              </div>
+                              <div className="font-serif text-base font-bold">
+                                {Math.round((score / quiz.questions.length) * 100)}%
+                              </div>
+                            </div>
+                            {timeTakenSeconds !== null && (
+                              <div style={innerRowStyle} className="p-2.5 rounded-xl border">
+                                <div style={{ color: mutedText }} className="font-bold">
+                                  {t.timeTakenLabel}
+                                </div>
+                                <div className="font-serif text-base font-bold">
+                                  {formatClock(timeTakenSeconds)}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                          <div className="overflow-x-auto">
+                            <table className="w-full text-[11px] border-collapse">
+                              <thead>
+                                <tr style={{ color: mutedText }} className="text-left">
+                                  <th className="py-1.5 pr-2 font-bold">{t.subjectWord}</th>
+                                  <th className="py-1.5 px-2 font-bold text-center">{t.totalWord}</th>
+                                  <th className="py-1.5 px-2 font-bold text-center">{t.correctWord}</th>
+                                  <th className="py-1.5 px-2 font-bold text-center">{t.incorrectWord}</th>
+                                  <th className="py-1.5 px-2 font-bold text-center">{t.unattemptedWord}</th>
+                                  <th className="py-1.5 pl-2 font-bold text-center">{t.accuracyWord}</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {subjectRows.map(([subj, s]) => (
+                                  <tr key={subj} style={{ borderTop: `1px solid ${dividerColor}` }}>
+                                    <td className="py-1.5 pr-2 font-bold">{subj}</td>
+                                    <td className="py-1.5 px-2 text-center">{s.total}</td>
+                                    <td className="py-1.5 px-2 text-center" style={{ color: '#10B981' }}>
+                                      {s.correct}
+                                    </td>
+                                    <td className="py-1.5 px-2 text-center" style={{ color: '#EF4444' }}>
+                                      {s.incorrect}
+                                    </td>
+                                    <td className="py-1.5 px-2 text-center">{s.unattempted}</td>
+                                    <td className="py-1.5 pl-2 text-center font-bold">
+                                      {Math.round((s.correct / s.total) * 100)}%
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                              <tfoot>
+                                <tr style={{ borderTop: `2px solid ${dividerColor}` }} className="font-bold">
+                                  <td className="py-1.5 pr-2">{t.totalWord}</td>
+                                  <td className="py-1.5 px-2 text-center">{quiz.questions.length}</td>
+                                  <td className="py-1.5 px-2 text-center" style={{ color: '#10B981' }}>
+                                    {score}
+                                  </td>
+                                  <td className="py-1.5 px-2 text-center" style={{ color: '#EF4444' }}>
+                                    {incorrectTotal}
+                                  </td>
+                                  <td className="py-1.5 px-2 text-center">{unattemptedTotal}</td>
+                                  <td className="py-1.5 pl-2 text-center">
+                                    {Math.round((score / quiz.questions.length) * 100)}%
+                                  </td>
+                                </tr>
+                              </tfoot>
+                            </table>
+                          </div>
+                        </div>
+                      )}
+
+                      {quizSubmitted && quiz.questions.length > 20 && (
+                        <button
+                          type="button"
+                          onClick={() => setShowDetailedReview((v) => !v)}
+                          style={innerRowStyle}
+                          className="px-4 py-1.5 rounded-full border font-bold"
+                        >
+                          {showDetailedReview ? t.hideReviewBtn : t.showReviewBtn}
+                        </button>
+                      )}
+
+                      {reviewVisible && (
+                        <div className="space-y-4">
+                          {quiz.questions.map((q, qi) => {
+                            const selected = quizAnswers[qi];
+                            return (
+                              <div
+                                key={qi}
+                                id={`quiz-q-${qi}`}
+                                style={subStyle}
+                                className="p-4 rounded-2xl border space-y-2.5 scroll-mt-24"
+                              >
+                                <div className="font-bold">
+                                  {qi + 1}. {q.q}
+                                </div>
+                                <div className="space-y-1.5">
+                                  {q.options.map((opt, oi) => {
+                                    const isCorrect = oi === q.correct;
+                                    const isSelected = oi === selected;
+                                    let optStyle = innerRowStyle;
+                                    if (quizSubmitted && isCorrect) {
+                                      optStyle = {
+                                        backgroundColor: darkMode ? 'rgba(16,185,129,0.18)' : '#ECFDF5',
+                                        borderColor: '#10B981',
+                                        color: innerRowStyle.color,
+                                      };
+                                    } else if (quizSubmitted && isSelected) {
+                                      optStyle = {
+                                        backgroundColor: darkMode ? 'rgba(239,68,68,0.15)' : '#FEF2F2',
+                                        borderColor: '#EF4444',
+                                        color: innerRowStyle.color,
+                                      };
+                                    } else if (!quizSubmitted && isSelected) {
+                                      optStyle = { ...innerRowStyle, borderColor: '#C69B42' };
+                                    }
+                                    return (
+                                      <button
+                                        type="button"
+                                        key={oi}
+                                        disabled={quizSubmitted}
+                                        onClick={() => setQuizAnswers((prev) => ({ ...prev, [qi]: oi }))}
+                                        style={optStyle}
+                                        className={`w-full text-left p-2.5 rounded-xl border font-semibold flex items-center justify-between gap-2 ${
+                                          quizSubmitted ? '' : 'hover:border-[#C69B42] transition'
+                                        }`}
+                                      >
+                                        <span>{opt}</span>
+                                        {quizSubmitted && isCorrect && (
+                                          <span className="flex items-center gap-1 text-[10px] font-bold shrink-0">
+                                            <CheckCircle2 className="w-3.5 h-3.5" style={{ color: '#10B981' }} />
+                                            {t.correctAnswerTag}
+                                          </span>
+                                        )}
+                                        {quizSubmitted && isSelected && !isCorrect && (
+                                          <span className="flex items-center gap-1 text-[10px] font-bold shrink-0">
+                                            <XCircle className="w-3.5 h-3.5" style={{ color: '#EF4444' }} />
+                                            {t.yourAnswerTag}
+                                          </span>
+                                        )}
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
 
                       {!quizSubmitted ? (
                         <button
@@ -1452,6 +1747,9 @@ export default function StudentDashboard({
                           onClick={() => {
                             setQuizAnswers({});
                             setQuizSubmitted(false);
+                            setAutoSubmitted(false);
+                            setShowDetailedReview(false);
+                            setRemainingSeconds(quizTotalSeconds);
                           }}
                           className="px-5 py-2 rounded-full bg-[#3D3019] text-[#FFF8E9] font-bold"
                         >
