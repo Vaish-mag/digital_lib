@@ -24,6 +24,7 @@ import {
   Grid3x3,
 } from 'lucide-react';
 import { upscPrelimsQuestions } from './data/upscPrelimsQuestions';
+import { sscQuestions } from './data/sscQuestions';
 
 const ncertChapters = (code, count, chapterWord = 'Chapter') =>
   Array.from({ length: count }, (_, i) => ({
@@ -225,6 +226,13 @@ const LABELS = {
         examTag: 'UPSC Civil Services',
         timeLimitMinutes: 120,
         questions: upscPrelimsQuestions,
+      },
+      {
+        id: 'ssc-mock-1',
+        title: 'SSC CGL / CHSL — Full Length Mock Test',
+        examTag: 'SSC',
+        timeLimitMinutes: 120,
+        questions: sscQuestions,
       },
     ],
     attendanceHeading: 'Attendance Record',
