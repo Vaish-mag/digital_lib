@@ -89,30 +89,48 @@ const LABELS = {
       },
     ],
     freeResourcesHeading: 'Free Official Resources',
-    freeResourcesSub: 'Authorized government & NCERT sources for extra study material (opens in a new tab)',
+    freeResourcesSub: 'Items marked "PDF" open the document directly; others go to the official portal (opens in a new tab)',
     resourceGroups: [
       {
         category: 'NCERT & Core Study Material',
         links: [
-          { name: 'NCERT Textbooks (All Classes)', url: 'https://ncert.nic.in/textbook.php' },
-          { name: 'ePathshala (NCERT Digital Library)', url: 'https://epathshala.nic.in/' },
-          { name: 'NIOS Study Material', url: 'https://www.nios.ac.in/online-course-material.aspx' },
+          {
+            name: 'NCERT Class 10 Polity — Ch.1 Power-Sharing',
+            previewUrl: 'https://ncert.nic.in/textbook/pdf/jess401.pdf',
+          },
+          {
+            name: 'NCERT Class 10 Economics — Ch.1 Development',
+            previewUrl: 'https://ncert.nic.in/textbook/pdf/jess201.pdf',
+          },
+          {
+            name: 'NCERT Class 10 History — Ch.1 Nationalism in Europe',
+            previewUrl: 'https://ncert.nic.in/textbook/pdf/jess301.pdf',
+          },
+          { name: 'NCERT Textbooks (All Classes & Subjects)', url: 'https://ncert.nic.in/textbook.php' },
           { name: 'National Digital Library of India', url: 'https://ndl.iitkgp.ac.in/' },
         ],
       },
       {
         category: 'Current Affairs & Govt. Publications',
         links: [
+          {
+            name: 'Economic Survey — Full Report',
+            previewUrl: 'https://www.indiabudget.gov.in/economicsurvey/doc/echapter.pdf',
+          },
           { name: 'PIB — Press Information Bureau', url: 'https://pib.gov.in/' },
           { name: 'Yojana Magazine', url: 'https://yojana.gov.in/' },
           { name: 'Kurukshetra Magazine', url: 'https://kurukshetra.gov.in/' },
-          { name: 'Union Budget & Economic Survey', url: 'https://www.indiabudget.gov.in/' },
         ],
       },
       {
         category: 'UPSC / Civil Services',
         links: [
-          { name: 'UPSC Official (Syllabus & Papers)', url: 'https://upsc.gov.in/' },
+          {
+            name: 'UPSC CSE Prelims 2025 — GS Paper I (PYQ)',
+            previewUrl:
+              'https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-I-26052025.pdf',
+          },
+          { name: 'UPSC Official (Syllabus & All Papers)', url: 'https://upsc.gov.in/' },
           { name: 'India Code (Constitution & Laws)', url: 'https://www.indiacode.nic.in/' },
           { name: 'PRS Legislative Research', url: 'https://prsindia.org/' },
         ],
@@ -124,7 +142,7 @@ const LABELS = {
       {
         category: 'SSC, Banking & Railways',
         links: [
-          { name: 'SSC Official', url: 'https://ssc.nic.in/' },
+          { name: 'SSC Official (Previous Papers)', url: 'https://ssc.nic.in/' },
           { name: 'IBPS (Banking)', url: 'https://www.ibps.in/' },
           { name: 'RBI Recruitment', url: 'https://opportunities.rbi.org.in/' },
           { name: 'RRB (Railways)', url: 'https://www.rrbapply.gov.in/' },
@@ -202,30 +220,48 @@ const LABELS = {
       },
     ],
     freeResourcesHeading: 'मोफत अधिकृत संसाधने',
-    freeResourcesSub: 'अतिरिक्त अभ्यासासाठी अधिकृत सरकारी व NCERT स्रोत (नवीन टॅबमध्ये उघडेल)',
+    freeResourcesSub: '"PDF" असलेल्या वस्तू थेट उघडतात; इतर अधिकृत संकेतस्थळावर जातात (नवीन टॅबमध्ये)',
     resourceGroups: [
       {
         category: 'NCERT व मुख्य अभ्यास साहित्य',
         links: [
-          { name: 'NCERT पाठ्यपुस्तके (सर्व इयत्ता)', url: 'https://ncert.nic.in/textbook.php' },
-          { name: 'ePathshala (NCERT डिजिटल ग्रंथालय)', url: 'https://epathshala.nic.in/' },
-          { name: 'NIOS अभ्यास साहित्य', url: 'https://www.nios.ac.in/online-course-material.aspx' },
+          {
+            name: 'NCERT इयत्ता १० राज्यशास्त्र — प्रकरण १ सत्तेची वाटणी',
+            previewUrl: 'https://ncert.nic.in/textbook/pdf/jess401.pdf',
+          },
+          {
+            name: 'NCERT इयत्ता १० अर्थशास्त्र — प्रकरण १ विकास',
+            previewUrl: 'https://ncert.nic.in/textbook/pdf/jess201.pdf',
+          },
+          {
+            name: 'NCERT इयत्ता १० इतिहास — प्रकरण १ राष्ट्रवाद',
+            previewUrl: 'https://ncert.nic.in/textbook/pdf/jess301.pdf',
+          },
+          { name: 'NCERT पाठ्यपुस्तके (सर्व इयत्ता व विषय)', url: 'https://ncert.nic.in/textbook.php' },
           { name: 'राष्ट्रीय डिजिटल ग्रंथालय (NDLI)', url: 'https://ndl.iitkgp.ac.in/' },
         ],
       },
       {
         category: 'चालू घडामोडी व सरकारी प्रकाशने',
         links: [
+          {
+            name: 'आर्थिक पाहणी अहवाल — संपूर्ण अहवाल',
+            previewUrl: 'https://www.indiabudget.gov.in/economicsurvey/doc/echapter.pdf',
+          },
           { name: 'PIB — प्रेस माहिती ब्यूरो', url: 'https://pib.gov.in/' },
           { name: 'योजना मासिक', url: 'https://yojana.gov.in/' },
           { name: 'कुरुक्षेत्र मासिक', url: 'https://kurukshetra.gov.in/' },
-          { name: 'केंद्रीय अर्थसंकल्प व आर्थिक पाहणी', url: 'https://www.indiabudget.gov.in/' },
         ],
       },
       {
         category: 'UPSC / नागरी सेवा',
         links: [
-          { name: 'UPSC अधिकृत संकेतस्थळ (अभ्यासक्रम व पेपर)', url: 'https://upsc.gov.in/' },
+          {
+            name: 'UPSC CSE पूर्व २०२५ — GS पेपर १ (मागील प्रश्नपत्रिका)',
+            previewUrl:
+              'https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-I-26052025.pdf',
+          },
+          { name: 'UPSC अधिकृत संकेतस्थळ (अभ्यासक्रम व सर्व पेपर)', url: 'https://upsc.gov.in/' },
           { name: 'India Code (राज्यघटना व कायदे)', url: 'https://www.indiacode.nic.in/' },
           { name: 'PRS Legislative Research', url: 'https://prsindia.org/' },
         ],
@@ -237,7 +273,7 @@ const LABELS = {
       {
         category: 'SSC, बँकिंग व रेल्वे',
         links: [
-          { name: 'SSC अधिकृत संकेतस्थळ', url: 'https://ssc.nic.in/' },
+          { name: 'SSC अधिकृत संकेतस्थळ (मागील प्रश्नपत्रिका)', url: 'https://ssc.nic.in/' },
           { name: 'IBPS (बँकिंग)', url: 'https://www.ibps.in/' },
           { name: 'RBI भरती', url: 'https://opportunities.rbi.org.in/' },
           { name: 'RRB (रेल्वे)', url: 'https://www.rrbapply.gov.in/' },
@@ -333,15 +369,25 @@ export default function StudentDashboard({
             <div className="space-y-1.5">
               {group.links.map((link) => (
                 <a
-                  key={link.url}
-                  href={link.url}
+                  key={link.previewUrl || link.url}
+                  href={link.previewUrl || link.url}
                   target="_blank"
                   rel="noreferrer"
                   style={innerRowStyle}
                   className="flex items-center justify-between gap-2 p-2 rounded-xl border font-bold hover:border-blue-700 transition"
                 >
                   <span className="truncate">{link.name}</span>
-                  <ExternalLink style={{ color: accentText }} className="w-3.5 h-3.5 shrink-0" />
+                  {link.previewUrl ? (
+                    <span
+                      style={{ backgroundColor: accentText, color: darkMode ? '#0f172a' : '#ffffff' }}
+                      className="px-2 py-0.5 rounded-full text-[10px] shrink-0 flex items-center gap-1"
+                    >
+                      <FileText className="w-3 h-3" />
+                      PDF
+                    </span>
+                  ) : (
+                    <ExternalLink style={{ color: accentText }} className="w-3.5 h-3.5 shrink-0" />
+                  )}
                 </a>
               ))}
             </div>
