@@ -336,31 +336,41 @@ const LABELS = {
           { title: 'Economics — Understanding Economic Development', files: ncertChapters('jess2', 5) },
           { title: 'History — India & the Contemporary World II', files: ncertChapters('jess3', 5) },
           { title: 'Political Science — Democratic Politics II', files: ncertChapters('jess4', 5) },
+          { title: 'Science (Physics, Chemistry & Biology)', files: ncertChapters('jesc1', 13) },
+          { title: 'Mathematics', files: ncertChapters('jemh1', 14) },
         ],
       },
       {
-        category: 'UPSC Civil Services Exam 2025 — Previous Year Papers (Full Set)',
+        category: 'UPSC Civil Services Exam — Question Bank by Year',
         sets: [
           {
-            title: 'Preliminary Examination',
+            title: 'Preliminary 2026',
             files: [
-              {
-                name: 'General Studies Paper I',
-                url: 'https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-I-26052025.pdf',
-              },
-              {
-                name: 'General Studies Paper II (CSAT)',
-                url: 'https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-II-26052025-1.pdf',
-              },
+              { name: 'General Studies Paper I', url: 'https://www.upsc.gov.in/uploads/2026/07/QP_CSP_2026_GENERAL_STUDIES_PAPER-I_25052026.pdf' },
+              { name: 'General Studies Paper II (CSAT)', url: 'https://www.upsc.gov.in/uploads/2026/07/QP_CSP_2026_GENERAL_STUDIES_PAPER-II_25052026.pdf' },
             ],
           },
           {
-            title: 'Main Examination',
+            title: 'Main 2025',
             files: [
               { name: 'General Studies Paper I', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-1-1.pdf' },
               { name: 'General Studies Paper II', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-1-1.pdf' },
               { name: 'General Studies Paper III', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-1-1.pdf' },
               { name: 'General Studies Paper IV', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iv-1-1.pdf' },
+            ],
+          },
+          {
+            title: 'Preliminary 2025',
+            files: [
+              { name: 'General Studies Paper I', url: 'https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-I-26052025.pdf' },
+              { name: 'General Studies Paper II (CSAT)', url: 'https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-II-26052025-1.pdf' },
+            ],
+          },
+          {
+            title: 'Preliminary 2024',
+            files: [
+              { name: 'General Studies Paper I', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-4-1.pdf' },
+              { name: 'General Studies Paper II (CSAT)', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-4-1.pdf' },
             ],
           },
         ],
@@ -693,31 +703,41 @@ const LABELS = {
           { title: 'अर्थशास्त्र — आर्थिक विकास को समझना', files: ncertChapters('jess2', 5, 'अध्याय') },
           { title: 'इतिहास — भारत एवं समकालीन विश्व II', files: ncertChapters('jess3', 5, 'अध्याय') },
           { title: 'राजनीति विज्ञान — लोकतांत्रिक राजनीति II', files: ncertChapters('jess4', 5, 'अध्याय') },
+          { title: 'विज्ञान (भौतिकी, रसायन व जीवविज्ञान)', files: ncertChapters('jesc1', 13, 'अध्याय') },
+          { title: 'गणित', files: ncertChapters('jemh1', 14, 'अध्याय') },
         ],
       },
       {
-        category: 'UPSC नागरिक सेवा परीक्षा 2025 — पिछले प्रश्नपत्र (संपूर्ण सेट)',
+        category: 'UPSC नागरिक सेवा परीक्षा — वर्षवार प्रश्न बैंक',
         sets: [
           {
-            title: 'प्रारंभिक परीक्षा (Preliminary)',
+            title: 'प्रारंभिक 2026',
             files: [
-              {
-                name: 'सामान्य अध्ययन पेपर 1',
-                url: 'https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-I-26052025.pdf',
-              },
-              {
-                name: 'सामान्य अध्ययन पेपर 2 (CSAT)',
-                url: 'https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-II-26052025-1.pdf',
-              },
+              { name: 'सामान्य अध्ययन पेपर 1', url: 'https://www.upsc.gov.in/uploads/2026/07/QP_CSP_2026_GENERAL_STUDIES_PAPER-I_25052026.pdf' },
+              { name: 'सामान्य अध्ययन पेपर 2 (CSAT)', url: 'https://www.upsc.gov.in/uploads/2026/07/QP_CSP_2026_GENERAL_STUDIES_PAPER-II_25052026.pdf' },
             ],
           },
           {
-            title: 'मुख्य परीक्षा (Main)',
+            title: 'मुख्य 2025',
             files: [
               { name: 'सामान्य अध्ययन पेपर 1', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-1-1.pdf' },
               { name: 'सामान्य अध्ययन पेपर 2', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-1-1.pdf' },
               { name: 'सामान्य अध्ययन पेपर 3', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-1-1.pdf' },
               { name: 'सामान्य अध्ययन पेपर 4', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iv-1-1.pdf' },
+            ],
+          },
+          {
+            title: 'प्रारंभिक 2025',
+            files: [
+              { name: 'सामान्य अध्ययन पेपर 1', url: 'https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-I-26052025.pdf' },
+              { name: 'सामान्य अध्ययन पेपर 2 (CSAT)', url: 'https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-II-26052025-1.pdf' },
+            ],
+          },
+          {
+            title: 'प्रारंभिक 2024',
+            files: [
+              { name: 'सामान्य अध्ययन पेपर 1', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-4-1.pdf' },
+              { name: 'सामान्य अध्ययन पेपर 2 (CSAT)', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-4-1.pdf' },
             ],
           },
         ],
