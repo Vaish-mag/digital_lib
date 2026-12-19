@@ -72,15 +72,15 @@ const formatClock = (totalSeconds) => {
 };
 
 const EXAM_TAG_GRADIENTS = [
-  { match: /upsc/i, className: 'bg-gradient-to-r from-[#4338ca] to-[#6d28d9]' },
-  { match: /ssc|रेल्वे|railway/i, className: 'bg-gradient-to-r from-[#0d9488] to-[#0891b2]' },
-  { match: /bank|बँकिंग/i, className: 'bg-gradient-to-r from-[#d97706] to-[#b45309]' },
-  { match: /mpsc/i, className: 'bg-gradient-to-r from-[#9c4a32] to-[#c2410c]' },
-  { match: /insurance/i, className: 'bg-gradient-to-r from-[#be185d] to-[#9d174d]' },
+  { match: /upsc/i, className: 'bg-gradient-to-r from-[#0A7E46] to-[#0A7E46]' },
+  { match: /ssc|रेल्वे|railway/i, className: 'bg-gradient-to-r from-[#0A7E46] to-[#16B364]' },
+  { match: /bank|बँकिंग/i, className: 'bg-gradient-to-r from-[#0A7E46] to-[#0A7E46]' },
+  { match: /mpsc/i, className: 'bg-gradient-to-r from-[#0A7E46] to-[#0A7E46]' },
+  { match: /insurance/i, className: 'bg-gradient-to-r from-[#0A7E46] to-[#07120C]' },
 ];
 const examTagClass = (tag = '') =>
   EXAM_TAG_GRADIENTS.find((g) => g.match.test(tag))?.className ||
-  'bg-gradient-to-r from-[#1f3a2e] to-[#2f5744]';
+  'bg-gradient-to-r from-[#0E1913] to-[#1E3328]';
 
 const LABELS = {
   en: {
@@ -997,33 +997,33 @@ export default function StudentDashboard({
       : 100;
 
   const pageStyle = darkMode
-    ? { backgroundColor: '#1B150B', color: '#F6EBD5' }
-    : { backgroundColor: '#F6EBD5', color: '#3D3019' };
+    ? { backgroundColor: '#0A130E', color: '#F7FAF9' }
+    : { backgroundColor: '#F7FAF9', color: '#0C1A12' };
 
   const panelStyle = darkMode
-    ? { backgroundColor: '#251D10', color: '#F6EBD5', borderColor: '#4D412A' }
-    : { backgroundColor: '#FFF8E9', color: '#3D3019', borderColor: '#D9C8A5' };
+    ? { backgroundColor: '#0E1913', color: '#F7FAF9', borderColor: '#1E3328' }
+    : { backgroundColor: '#FFFFFF', color: '#0C1A12', borderColor: '#CDD9D4' };
 
   const subStyle = darkMode
-    ? { backgroundColor: '#1B150B', color: '#F6EBD5', borderColor: '#4D412A' }
-    : { backgroundColor: '#F6EBD5', color: '#3D3019', borderColor: '#D9C8A5' };
+    ? { backgroundColor: '#0A130E', color: '#F7FAF9', borderColor: '#1E3328' }
+    : { backgroundColor: '#F7FAF9', color: '#0C1A12', borderColor: '#CDD9D4' };
 
   const innerRowStyle = darkMode
-    ? { backgroundColor: '#251D10', color: '#F6EBD5', borderColor: '#4D412A' }
-    : { backgroundColor: '#FFF8E9', color: '#3D3019', borderColor: '#D9C8A5' };
+    ? { backgroundColor: '#0E1913', color: '#F7FAF9', borderColor: '#1E3328' }
+    : { backgroundColor: '#FFFFFF', color: '#0C1A12', borderColor: '#CDD9D4' };
 
-  const mutedText = darkMode ? '#D9C8A5' : '#5D5137';
-  const accentText = darkMode ? '#C69B42' : '#66603A';
-  const dividerColor = darkMode ? '#4D412A' : '#D9C8A5';
+  const mutedText = darkMode ? '#CDD9D4' : '#5B6B63';
+  const accentText = darkMode ? '#16B364' : '#0A7E46';
+  const dividerColor = darkMode ? '#1E3328' : '#CDD9D4';
 
   const emeraldBadgeStyle = darkMode
-    ? { backgroundColor: 'rgba(102, 96, 58, 0.25)', color: '#E8C574', border: '1px solid #C69B42' }
-    : { backgroundColor: '#F6EBD5', color: '#3D3019', border: '1px solid #66603A' };
+    ? { backgroundColor: 'rgba(102, 96, 58, 0.25)', color: '#6EE7B7', border: '1px solid #16B364' }
+    : { backgroundColor: '#F7FAF9', color: '#0C1A12', border: '1px solid #0A7E46' };
 
   const bookSetsBlock = t.resourceBookSets && (
     <div style={panelStyle} className="rounded-3xl border p-6 space-y-5 text-xs shadow-sm">
       <div className="flex items-center gap-2.5">
-        <div className="w-9 h-9 rounded-2xl bg-[#3D3019] text-[#C69B42] flex items-center justify-center shrink-0 border border-[#C69B42]/70">
+        <div className="w-9 h-9 rounded-2xl bg-[#0C1A12] text-[#16B364] flex items-center justify-center shrink-0 border border-[#16B364]/70">
           <FileText className="w-4 h-4" />
         </div>
         <div>
@@ -1050,7 +1050,7 @@ export default function StudentDashboard({
                       target="_blank"
                       rel="noreferrer"
                       style={innerRowStyle}
-                      className="flex items-center gap-1 px-2 py-1 rounded-lg border font-bold hover:border-[#C69B42] transition"
+                      className="flex items-center gap-1 px-2 py-1 rounded-lg border font-bold hover:border-[#16B364] transition"
                     >
                       <FileText style={{ color: accentText }} className="w-3 h-3 shrink-0" />
                       <span className="truncate">{file.name}</span>
@@ -1068,7 +1068,7 @@ export default function StudentDashboard({
   const externalResourcesBlock = t.resourceGroups && (
     <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs shadow-sm">
       <div className="flex items-center gap-2.5">
-        <div className="w-9 h-9 rounded-2xl bg-[#3D3019] text-[#C69B42] flex items-center justify-center shrink-0 border border-[#C69B42]/70">
+        <div className="w-9 h-9 rounded-2xl bg-[#0C1A12] text-[#16B364] flex items-center justify-center shrink-0 border border-[#16B364]/70">
           <ExternalLink className="w-4 h-4" />
         </div>
         <div>
@@ -1092,7 +1092,7 @@ export default function StudentDashboard({
                   target="_blank"
                   rel="noreferrer"
                   style={innerRowStyle}
-                  className="flex items-center justify-between gap-2 p-2 rounded-xl border font-bold hover:border-[#C69B42] transition"
+                  className="flex items-center justify-between gap-2 p-2 rounded-xl border font-bold hover:border-[#16B364] transition"
                 >
                   <span className="truncate">{link.name}</span>
                   <ExternalLink style={{ color: accentText }} className="w-3.5 h-3.5 shrink-0" />
@@ -1108,7 +1108,7 @@ export default function StudentDashboard({
   const examSectorsBlock = t.examSectors && (
     <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs shadow-sm">
       <div className="flex items-center gap-2.5">
-        <div className="w-9 h-9 rounded-2xl bg-[#3D3019] text-[#C69B42] flex items-center justify-center shrink-0 border border-[#C69B42]/70">
+        <div className="w-9 h-9 rounded-2xl bg-[#0C1A12] text-[#16B364] flex items-center justify-center shrink-0 border border-[#16B364]/70">
           <CalendarCheck className="w-4 h-4" />
         </div>
         <div>
@@ -1132,7 +1132,7 @@ export default function StudentDashboard({
                   target="_blank"
                   rel="noreferrer"
                   style={innerRowStyle}
-                  className="flex items-center justify-between gap-2 p-2 rounded-xl border font-bold hover:border-[#C69B42] transition"
+                  className="flex items-center justify-between gap-2 p-2 rounded-xl border font-bold hover:border-[#16B364] transition"
                 >
                   <span className="truncate">{link.name}</span>
                   <ExternalLink style={{ color: accentText }} className="w-3.5 h-3.5 shrink-0" />
@@ -1175,7 +1175,7 @@ export default function StudentDashboard({
         className="sticky top-0 z-30 border-b px-4 sm:px-[2%] py-2.5 flex items-center justify-between gap-3 shadow-xs backdrop-blur-md"
       >
         <div className="flex items-center gap-2.5 shrink-0">
-          <div className="w-9 h-9 rounded-2xl bg-[#3D3019] text-[#C69B42] flex items-center justify-center font-extrabold border border-[#C69B42]/70">
+          <div className="w-9 h-9 rounded-2xl bg-[#0C1A12] text-[#16B364] flex items-center justify-center font-extrabold border border-[#16B364]/70">
             <BookOpen className="w-4 h-4" />
           </div>
           <span style={{ color: accentText }} className="font-serif text-sm font-bold">
@@ -1197,8 +1197,8 @@ export default function StudentDashboard({
                 }}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-bold transition ${
                   isActive
-                    ? 'bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] text-white shadow-sm'
-                    : 'hover:bg-[#3D3019]/10'
+                    ? 'bg-gradient-to-r from-[#0A7E46] to-[#0E1913] text-white shadow-sm'
+                    : 'hover:bg-[#0C1A12]/10'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -1212,7 +1212,7 @@ export default function StudentDashboard({
           <button
             type="button"
             onClick={() => setLang(lang === 'en' ? 'mr' : 'en')}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#e5b94e] to-[#C69B42] hover:brightness-110 text-[#2A200F] font-extrabold transition shadow-sm"
+            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#16B364] to-[#16B364] hover:brightness-110 text-[#07120C] font-extrabold transition shadow-sm"
           >
             <Globe className="w-3.5 h-3.5" />
             <span>{lang === 'en' ? 'मराठी' : 'ENG'}</span>
@@ -1222,20 +1222,20 @@ export default function StudentDashboard({
             type="button"
             onClick={() => setDarkMode(!darkMode)}
             style={{ borderColor: dividerColor }}
-            className="p-2 rounded-full border hover:border-[#C69B42] transition"
+            className="p-2 rounded-full border hover:border-[#16B364] transition"
             title="Toggle Theme"
           >
             {darkMode ? (
-              <Sun className="w-3.5 h-3.5 text-[#C69B42]" />
+              <Sun className="w-3.5 h-3.5 text-[#16B364]" />
             ) : (
-              <Moon className="w-3.5 h-3.5 text-[#3D3019]" />
+              <Moon className="w-3.5 h-3.5 text-[#0C1A12]" />
             )}
           </button>
 
           <button
             type="button"
             onClick={onLogout}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#c14545] to-[#7F1D1D] hover:brightness-110 text-[#FFF8E9] font-bold transition shadow-sm"
+            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#c14545] to-[#7F1D1D] hover:brightness-110 text-[#FFFFFF] font-bold transition shadow-sm"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>{t.logout}</span>
@@ -1250,11 +1250,11 @@ export default function StudentDashboard({
           className="w-full lg:w-72 border-b lg:border-b-0 lg:border-r p-4 flex flex-col justify-between shrink-0"
         >
           <div className="space-y-4">
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-[#9c4a32] via-[#7a3824] to-[#1f3a2e] text-[#FFF8E9] border border-[#C69B42]/60 shadow-md">
-              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#f0d394]">
+            <div className="p-4 rounded-2xl bg-gradient-to-br from-[#0A7E46] via-[#07120C] to-[#0E1913] text-[#FFFFFF] border border-[#16B364]/60 shadow-md">
+              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#6EE7B7]">
                 {t.portalTag}
               </div>
-              <div className="font-serif text-base font-bold mt-1 text-[#FFF8E9]">{user.name}</div>
+              <div className="font-serif text-base font-bold mt-1 text-[#FFFFFF]">{user.name}</div>
             </div>
 
             <nav className="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0 text-xs khadi-scrollbar">
@@ -1271,11 +1271,11 @@ export default function StudentDashboard({
                     }}
                     className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl font-bold whitespace-nowrap transition ${
                       isActive
-                        ? 'bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] text-[#FFF8E9] shadow-sm'
-                        : 'hover:bg-[#3D3019]/10'
+                        ? 'bg-gradient-to-r from-[#0A7E46] to-[#0E1913] text-[#FFFFFF] shadow-sm'
+                        : 'hover:bg-[#0C1A12]/10'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#C69B42]' : ''}`} />
+                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#16B364]' : ''}`} />
                     <span>{item.label}</span>
                   </button>
                 );
@@ -1307,7 +1307,7 @@ export default function StudentDashboard({
               <button
                 type="button"
                 onClick={openCurrentAffairsCertificates}
-                className="px-4 py-2 rounded-full bg-gradient-to-r from-[#e5b94e] to-[#C69B42] hover:brightness-110 text-[#2A200F] font-extrabold flex items-center gap-1.5 transition shadow-sm"
+                className="px-4 py-2 rounded-full bg-gradient-to-r from-[#16B364] to-[#16B364] hover:brightness-110 text-[#07120C] font-extrabold flex items-center gap-1.5 transition shadow-sm"
               >
                 <Award className="w-3.5 h-3.5" />
                 <span>
@@ -1428,7 +1428,7 @@ export default function StudentDashboard({
                       </span>
                     </div>
                     <h3 className="font-serif text-base font-bold flex items-center gap-2">
-                      <PlayCircle className="w-4 h-4 text-[#C69B42] shrink-0" />
+                      <PlayCircle className="w-4 h-4 text-[#16B364] shrink-0" />
                       <span>{vid.title}</span>
                     </h3>
                     <div className="pt-1 flex items-center justify-between gap-2">
@@ -1443,7 +1443,7 @@ export default function StudentDashboard({
                           recordActivity(user.id, { type: 'video', title: vid.title, detail: vid.examTag || '' });
                           bumpDashboard();
                         }}
-                        className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] font-bold shrink-0 shadow-sm"
+                        className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#0A7E46] to-[#0E1913] hover:brightness-110 text-[#FFFFFF] font-bold shrink-0 shadow-sm"
                       >
                         {t.watchBtn}
                       </a>
@@ -1462,7 +1462,7 @@ export default function StudentDashboard({
                   onClick={() => setCaSubTab('affairs')}
                   style={caSubTab === 'affairs' ? undefined : panelStyle}
                   className={`px-4 py-2 rounded-full font-bold border ${
-                    caSubTab === 'affairs' ? 'bg-[#3D3019] text-[#FFF8E9] border-[#3D3019]' : ''
+                    caSubTab === 'affairs' ? 'bg-[#0C1A12] text-[#FFFFFF] border-[#0C1A12]' : ''
                   }`}
                 >
                   {t.caTabAffairs}
@@ -1472,7 +1472,7 @@ export default function StudentDashboard({
                   onClick={() => setCaSubTab('certificates')}
                   style={caSubTab === 'certificates' ? undefined : panelStyle}
                   className={`px-4 py-2 rounded-full font-bold border flex items-center gap-1.5 ${
-                    caSubTab === 'certificates' ? 'bg-[#C69B42] text-[#2A200F] border-[#C69B42]' : ''
+                    caSubTab === 'certificates' ? 'bg-[#16B364] text-[#07120C] border-[#16B364]' : ''
                   }`}
                 >
                   <Award className="w-4 h-4" />
@@ -1504,7 +1504,7 @@ export default function StudentDashboard({
               ) : (
                 <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 shadow-sm">
                   <h2 className="font-serif text-xl font-bold flex items-center gap-2">
-                    <Award className="w-5 h-5 text-[#C69B42]" />
+                    <Award className="w-5 h-5 text-[#16B364]" />
                     <span>{t.myCertsHeading}</span>
                   </h2>
 
@@ -1518,7 +1518,7 @@ export default function StudentDashboard({
                         <div
                           key={cert.id}
                           style={subStyle}
-                          className="p-4 rounded-2xl border-2 border-[#C69B42] space-y-2"
+                          className="p-4 rounded-2xl border-2 border-[#16B364] space-y-2"
                         >
                           <div className="flex items-center justify-between font-bold">
                             <span style={{ color: accentText }}>
@@ -1534,7 +1534,7 @@ export default function StudentDashboard({
                           <button
                             type="button"
                             onClick={() => setSelectedCert(cert)}
-                            className="mt-1 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] font-bold shadow-sm"
+                            className="mt-1 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0A7E46] to-[#0E1913] hover:brightness-110 text-[#FFFFFF] font-bold shadow-sm"
                           >
                             {t.viewCertBtn}
                           </button>
@@ -1565,11 +1565,11 @@ export default function StudentDashboard({
                     key={book.id}
                     style={panelStyle}
                     className={`rounded-3xl border overflow-hidden flex flex-col justify-between shadow-sm ${
-                      isSelected ? 'border-[#C69B42] border-2' : ''
+                      isSelected ? 'border-[#16B364] border-2' : ''
                     }`}
                   >
                     <div>
-                      <div className="h-44 bg-[#2A200F] relative overflow-hidden">
+                      <div className="h-44 bg-[#07120C] relative overflow-hidden">
                         <img
                           src={book.coverImage}
                           alt={book.title}
@@ -1610,7 +1610,7 @@ export default function StudentDashboard({
                                   });
                                   bumpDashboard();
                                 }}
-                                className="px-3 py-1 rounded-full bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] font-bold shrink-0 shadow-sm"
+                                className="px-3 py-1 rounded-full bg-gradient-to-r from-[#0A7E46] to-[#0E1913] hover:brightness-110 text-[#FFFFFF] font-bold shrink-0 shadow-sm"
                               >
                                 {t.viewFileBtn}
                               </button>
@@ -1657,7 +1657,7 @@ export default function StudentDashboard({
                           </div>
                         )}
                         {quiz.secureMode && (
-                          <div style={{ color: '#C69B42' }} className="flex items-center gap-1 font-bold">
+                          <div style={{ color: '#16B364' }} className="flex items-center gap-1 font-bold">
                             <Lock className="w-3.5 h-3.5" />
                             {t.secureModeLabel}
                           </div>
@@ -1681,7 +1681,7 @@ export default function StudentDashboard({
                               document.documentElement.requestFullscreen().catch(() => {});
                             }
                           }}
-                          className="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] font-bold shadow-sm"
+                          className="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0A7E46] to-[#0E1913] hover:brightness-110 text-[#FFFFFF] font-bold shadow-sm"
                         >
                           {t.startQuizBtn}
                         </button>
@@ -1743,7 +1743,7 @@ export default function StudentDashboard({
                         <div className="flex items-center gap-3">
                           {activeQuizSecure && !quizSubmitted && (
                             <div
-                              style={{ borderColor: '#C69B42', color: '#C69B42' }}
+                              style={{ borderColor: '#16B364', color: '#16B364' }}
                               className="flex items-center gap-1.5 px-3 py-1 rounded-full border font-bold"
                               title={`${t.violationsLabel}: ${secureViolationCount}/3`}
                             >
@@ -1836,7 +1836,7 @@ export default function StudentDashboard({
                                   }
                                   style={
                                     answered
-                                      ? { backgroundColor: '#3D3019', color: '#FFF8E9', borderColor: '#3D3019' }
+                                      ? { backgroundColor: '#0C1A12', color: '#FFFFFF', borderColor: '#0C1A12' }
                                       : innerRowStyle
                                   }
                                   className="w-7 h-7 rounded-lg border text-[10px] font-bold flex items-center justify-center"
@@ -1850,7 +1850,7 @@ export default function StudentDashboard({
                       )}
 
                       {quizSubmitted && (
-                        <div style={subStyle} className="p-4 rounded-2xl border-2 border-[#C69B42] space-y-3">
+                        <div style={subStyle} className="p-4 rounded-2xl border-2 border-[#16B364] space-y-3">
                           <div className="flex items-center gap-1.5 font-serif text-sm font-bold">
                             <BarChart3 className="w-4 h-4" />
                             {t.performanceMatrixHeading}
@@ -1977,7 +1977,7 @@ export default function StudentDashboard({
                                         color: innerRowStyle.color,
                                       };
                                     } else if (!quizSubmitted && isSelected) {
-                                      optStyle = { ...innerRowStyle, borderColor: '#C69B42' };
+                                      optStyle = { ...innerRowStyle, borderColor: '#16B364' };
                                     }
                                     return (
                                       <button
@@ -1987,7 +1987,7 @@ export default function StudentDashboard({
                                         onClick={() => setQuizAnswers((prev) => ({ ...prev, [qi]: oi }))}
                                         style={optStyle}
                                         className={`w-full text-left p-2.5 rounded-xl border font-semibold flex items-center justify-between gap-2 ${
-                                          quizSubmitted ? '' : 'hover:border-[#C69B42] transition'
+                                          quizSubmitted ? '' : 'hover:border-[#16B364] transition'
                                         }`}
                                       >
                                         <span>{opt}</span>
@@ -2017,7 +2017,7 @@ export default function StudentDashboard({
                         <button
                           type="button"
                           onClick={() => setQuizSubmitted(true)}
-                          className="px-5 py-2 rounded-full bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] font-bold shadow-sm"
+                          className="px-5 py-2 rounded-full bg-gradient-to-r from-[#0A7E46] to-[#0E1913] hover:brightness-110 text-[#FFFFFF] font-bold shadow-sm"
                         >
                           {t.submitQuizBtn}
                         </button>
@@ -2037,7 +2037,7 @@ export default function StudentDashboard({
                               document.documentElement.requestFullscreen().catch(() => {});
                             }
                           }}
-                          className="px-5 py-2 rounded-full bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] font-bold shadow-sm"
+                          className="px-5 py-2 rounded-full bg-gradient-to-r from-[#0A7E46] to-[#0E1913] hover:brightness-110 text-[#FFFFFF] font-bold shadow-sm"
                         >
                           {t.retakeQuizBtn}
                         </button>
@@ -2086,7 +2086,7 @@ export default function StudentDashboard({
                                   recordActivity(user.id, { type: 'note', title: qb.title, detail: f.name });
                                   bumpDashboard();
                                 }}
-                                className="px-3 py-1 rounded-full bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] font-bold shadow-sm"
+                                className="px-3 py-1 rounded-full bg-gradient-to-r from-[#0A7E46] to-[#0E1913] hover:brightness-110 text-[#FFFFFF] font-bold shadow-sm"
                               >
                                 {t.viewFileBtn}
                               </button>
@@ -2126,8 +2126,8 @@ export default function StudentDashboard({
                     <span
                       className={`px-3 py-1 rounded-full font-extrabold text-[11px] ${
                         rec.status === 'Present'
-                          ? 'bg-[#4F5832] text-[#FFF8E9]'
-                          : 'bg-[#991B1B] text-[#FFF8E9]'
+                          ? 'bg-[#0A7E46] text-[#FFFFFF]'
+                          : 'bg-[#991B1B] text-[#FFFFFF]'
                       }`}
                     >
                       {rec.status === 'Present' ? t.presentWord : t.absentWord}
@@ -2164,8 +2164,8 @@ export default function StudentDashboard({
                     <span
                       className={`px-3 py-1 rounded-full font-extrabold text-[11px] ${
                         rec.status === 'Present'
-                          ? 'bg-[#4F5832] text-[#FFF8E9]'
-                          : 'bg-[#991B1B] text-[#FFF8E9]'
+                          ? 'bg-[#0A7E46] text-[#FFFFFF]'
+                          : 'bg-[#991B1B] text-[#FFFFFF]'
                       }`}
                     >
                       {rec.status === 'Present' ? t.presentWord : t.absentWord}
@@ -2187,7 +2187,7 @@ export default function StudentDashboard({
           <div
             onClick={(e) => e.stopPropagation()}
             style={panelStyle}
-            className="max-w-4xl w-full rounded-3xl border-2 border-[#C69B42] p-5 sm:p-6 space-y-4 text-xs shadow-2xl"
+            className="max-w-4xl w-full rounded-3xl border-2 border-[#16B364] p-5 sm:p-6 space-y-4 text-xs shadow-2xl"
           >
             <div
               style={{ borderColor: dividerColor }}
@@ -2211,7 +2211,7 @@ export default function StudentDashboard({
 
             {previewFile.previewUrl ? (
               isImageFile(previewFile) ? (
-                <div className="p-3 rounded-2xl border border-[#D9C8A5] bg-[#3D3019]/5 flex justify-center">
+                <div className="p-3 rounded-2xl border border-[#CDD9D4] bg-[#0C1A12]/5 flex justify-center">
                   <img
                     src={previewFile.previewUrl}
                     alt={previewFile.name}
@@ -2219,7 +2219,7 @@ export default function StudentDashboard({
                   />
                 </div>
               ) : (
-                <div className="rounded-2xl border-2 border-[#D9C8A5] overflow-hidden bg-[#2A200F]">
+                <div className="rounded-2xl border-2 border-[#CDD9D4] overflow-hidden bg-[#07120C]">
                   <iframe
                     src={getCleanStudyEmbedUrl(previewFile.previewUrl)}
                     title={previewFile.name}
@@ -2237,7 +2237,7 @@ export default function StudentDashboard({
               <button
                 type="button"
                 onClick={() => setPreviewFile(null)}
-                className="px-5 py-2 rounded-full bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] font-bold shadow-sm"
+                className="px-5 py-2 rounded-full bg-gradient-to-r from-[#0A7E46] to-[#0E1913] hover:brightness-110 text-[#FFFFFF] font-bold shadow-sm"
               >
                 {t.closeBtn}
               </button>
@@ -2255,9 +2255,9 @@ export default function StudentDashboard({
           <div
             onClick={(e) => e.stopPropagation()}
             style={panelStyle}
-            className="max-w-lg w-full rounded-3xl border-4 border-[#C69B42] p-6 space-y-4 text-center shadow-2xl"
+            className="max-w-lg w-full rounded-3xl border-4 border-[#16B364] p-6 space-y-4 text-center shadow-2xl"
           >
-            <div className="w-12 h-12 rounded-full bg-[#C69B42]/20 text-[#3D3019] dark:text-[#C69B42] mx-auto flex items-center justify-center border border-[#C69B42]/50">
+            <div className="w-12 h-12 rounded-full bg-[#16B364]/20 text-[#0C1A12] dark:text-[#16B364] mx-auto flex items-center justify-center border border-[#16B364]/50">
               <Award className="w-7 h-7" />
             </div>
             <div
@@ -2282,7 +2282,7 @@ export default function StudentDashboard({
             <button
               type="button"
               onClick={() => setSelectedCert(null)}
-              className="px-5 py-2 rounded-full bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] text-xs font-bold shadow-sm"
+              className="px-5 py-2 rounded-full bg-gradient-to-r from-[#0A7E46] to-[#0E1913] hover:brightness-110 text-[#FFFFFF] text-xs font-bold shadow-sm"
             >
               {t.closeBtn}
             </button>

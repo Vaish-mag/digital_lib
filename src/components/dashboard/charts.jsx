@@ -4,7 +4,7 @@ import React from 'react';
 // The project has no chart library installed; these keep the bundle light
 // and match the site's existing hand-built visual style.
 
-export function MiniBarChart({ data, height = 120, barColor = '#9C4A32', mutedText = '#5D5137' }) {
+export function MiniBarChart({ data, height = 120, barColor = '#0A7E46', mutedText = '#5B6B63' }) {
   if (!data || data.length === 0) return null;
   const max = Math.max(1, ...data.map((d) => d.value));
   const barWidth = 100 / data.length;
@@ -42,7 +42,7 @@ export function MiniBarChart({ data, height = 120, barColor = '#9C4A32', mutedTe
   );
 }
 
-export function MiniLineChart({ data, height = 120, lineColor = '#1F3A2E', mutedText = '#5D5137' }) {
+export function MiniLineChart({ data, height = 120, lineColor = '#0E1913', mutedText = '#5B6B63' }) {
   if (!data || data.length === 0) return null;
   const max = Math.max(1, ...data.map((d) => d.value));
   const min = Math.min(0, ...data.map((d) => d.value));
@@ -95,7 +95,7 @@ export function MiniDonut({ correct, incorrect, unattempted = 0, size = 96 }) {
   const segments = [
     { value: correct, color: '#2F8A5B' },
     { value: incorrect, color: '#C14545' },
-    { value: unattempted, color: '#D9C8A5' },
+    { value: unattempted, color: '#CDD9D4' },
   ];
 
   let offset = 0;
@@ -122,10 +122,10 @@ export function MiniDonut({ correct, incorrect, unattempted = 0, size = 96 }) {
           return circle;
         })}
       </g>
-      <text x="48" y="44" textAnchor="middle" fontSize="16" fontWeight="bold" fill="#3D3019">
+      <text x="48" y="44" textAnchor="middle" fontSize="16" fontWeight="bold" fill="#0C1A12">
         {total ? Math.round((correct / safeTotal) * 100) : 0}%
       </text>
-      <text x="48" y="58" textAnchor="middle" fontSize="7" fill="#5D5137">
+      <text x="48" y="58" textAnchor="middle" fontSize="7" fill="#5B6B63">
         Accuracy
       </text>
     </svg>
