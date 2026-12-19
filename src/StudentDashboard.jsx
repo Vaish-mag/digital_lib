@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   LayoutDashboard,
   BookOpen,
@@ -28,6 +28,33 @@ import {
 import { upscPrelimsQuestions } from './data/upscPrelimsQuestions';
 import { sscQuestions } from './data/sscQuestions';
 import { bankingQuestions } from './data/bankingQuestions';
+import './styles/student-dashboard.css';
+import {
+  recordQuizAttempt,
+  recordActivity,
+  getActivities,
+  getAchievements,
+  getLearningStreak,
+  getTodayGoals,
+  toggleGoal,
+  addCustomGoal,
+  getProfileOverrides,
+  saveProfileOverrides,
+  getAttendanceStats,
+  getQuizStats,
+} from './services/dashboardService';
+import WelcomeHeader from './components/dashboard/WelcomeHeader';
+import StudentProfileCard from './components/dashboard/StudentProfileCard';
+import QuickStats from './components/dashboard/QuickStats';
+import LearningProgress from './components/dashboard/LearningProgress';
+import RecentBooks from './components/dashboard/RecentBooks';
+import QuizAnalytics from './components/dashboard/QuizAnalytics';
+import AttendanceAnalytics from './components/dashboard/AttendanceAnalytics';
+import StudyPlanner from './components/dashboard/StudyPlanner';
+import RecentActivity from './components/dashboard/RecentActivity';
+import Achievements from './components/dashboard/Achievements';
+import UpcomingExams from './components/dashboard/UpcomingExams';
+import AIStudyAssistant from './components/dashboard/AIStudyAssistant';
 
 const ncertChapters = (code, count, chapterWord = 'Chapter') =>
   Array.from({ length: count }, (_, i) => ({
@@ -808,6 +835,12 @@ export default function StudentDashboard({
   const [activeQuizId, setActiveQuizId] = useState(null);
   const [quizAnswers, setQuizAnswers] = useState({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
+  const [attemptRecordedForQuiz, setAttemptRecordedForQuiz] = useState(null);
+  const [dashboardVersion, setDashboardVersion] = useState(0);
+  const [profileOverrides, setProfileOverrides] = useState(() => getProfileOverrides(user.id));
+  const [todayGoals, setTodayGoals] = useState(() => getTodayGoals(user.id));
+  const effectiveUser = { ...user, ...profileOverrides };
+  const bumpDashboard = () => setDashboardVersion((v) => v + 1);
   const [remainingSeconds, setRemainingSeconds] = useState(null);
   const [quizTotalSeconds, setQuizTotalSeconds] = useState(null);
   const [showDetailedReview, setShowDetailedReview] = useState(false);
@@ -826,6 +859,46 @@ export default function StudentDashboard({
     const timerId = setTimeout(() => setRemainingSeconds((s) => s - 1), 1000);
     return () => clearTimeout(timerId);
   }, [activeQuizId, quizSubmitted, remainingSeconds]);
+
+  useEffect(() => {
+    if (!quizSubmitted || !activeQuizId) return;
+    if (attemptRecordedForQuiz === activeQuizId) return;
+    const quiz = t.quizzes.find((q) => q.id === activeQuizId);
+    if (!quiz) return;
+
+    const score = quiz.questions.reduce(
+      (acc, q, qi) => acc + (quizAnswers[qi] === q.correct ? 1 : 0),
+      0
+    );
+    const subjectStats = {};
+    quiz.questions.forEach((q, qi) => {
+      const subj = q.subject || 'General';
+      if (!subjectStats[subj]) subjectStats[subj] = { subject: subj, total: 0, correct: 0, incorrect: 0 };
+      subjectStats[subj].total += 1;
+      const ans = quizAnswers[qi];
+      if (ans === q.correct) subjectStats[subj].correct += 1;
+      else if (ans !== undefined) subjectStats[subj].incorrect += 1;
+    });
+    const timeTakenSeconds =
+      quizTotalSeconds != null && remainingSeconds != null ? quizTotalSeconds - remainingSeconds : null;
+
+    recordQuizAttempt(user.id, {
+      quizId: quiz.id,
+      title: quiz.title,
+      examTag: quiz.examTag,
+      score,
+      total: quiz.questions.length,
+      subjectRows: Object.values(subjectStats),
+      timeTakenSeconds,
+    });
+    recordActivity(user.id, {
+      type: 'quiz',
+      title: `Attempted "${quiz.title}"`,
+      detail: `Scored ${score}/${quiz.questions.length} (${Math.round((score / quiz.questions.length) * 100)}%)`,
+    });
+    setAttemptRecordedForQuiz(activeQuizId);
+    bumpDashboard();
+  }, [quizSubmitted, activeQuizId, quizAnswers, quizTotalSeconds, remainingSeconds, t.quizzes, user.id, attemptRecordedForQuiz]);
 
   useEffect(() => {
     if (!activeQuizId || !activeQuizSecure || quizSubmitted) return undefined;
@@ -1233,93 +1306,99 @@ export default function StudentDashboard({
             </div>
           </div>
 
-          {activeNav === 'dashboard' && (
-            <div className="space-y-6">
-              <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                {[
-                  { label: t.statEbooks, val: ebooks.length, tab: 'ebooks' },
-                  { label: t.statQbs, val: questionBanks.length, tab: 'question-banks' },
-                  { label: t.statVideos, val: videos.length, tab: 'courses' },
-                  { label: t.statCerts, val: certificates.length, tab: 'certificates' },
-                ].map((stat) => (
-                  <button
-                    key={stat.label}
-                    type="button"
-                    onClick={() => {
-                      if (stat.tab === 'certificates') openCurrentAffairsCertificates();
-                      else setActiveNav(stat.tab);
+          {activeNav === 'dashboard' && (() => {
+            const theme = { darkMode, panelStyle, subStyle, innerRowStyle, mutedText, accentText, dividerColor };
+            const attendanceStatsPreview = getAttendanceStats(attendanceRecords);
+            const quizStatsPreview = getQuizStats(user.id, 'all');
+            const allActivities = getActivities(user.id, 300);
+            const bookActivities = allActivities.filter((a) => a.type === 'book');
+            const materialActivities = allActivities
+              .filter((a) => ['book', 'video', 'note'].includes(a.type))
+              .slice(0, 8);
+            const timelineActivities = allActivities.slice(0, 10);
+            const achievements = getAchievements(user.id);
+            const streak = getLearningStreak(user.id);
+            const booksAccessedCount = new Set(bookActivities.map((a) => a.title)).size;
+
+            return (
+              <div className="space-y-6">
+                <WelcomeHeader user={effectiveUser} lang={lang} theme={theme} streak={streak} />
+
+                <div className="grid lg:grid-cols-3 gap-6">
+                  <div className="lg:col-span-1">
+                    <StudentProfileCard
+                      user={effectiveUser}
+                      lang={lang}
+                      theme={theme}
+                      onUpdateProfile={(updates) => {
+                        setProfileOverrides(saveProfileOverrides(user.id, updates));
+                        recordActivity(user.id, { type: 'profile', title: 'Updated profile information' });
+                        bumpDashboard();
+                      }}
+                    />
+                  </div>
+                  <div className="lg:col-span-2">
+                    <QuickStats
+                      lang={lang}
+                      theme={theme}
+                      stats={{
+                        booksAccessed: booksAccessedCount,
+                        quizAttempted: quizStatsPreview.totalAttempted,
+                        averageScore: quizStatsPreview.averageScore,
+                        attendancePercentage: attendanceStatsPreview.percentage,
+                        certificates: certificates.length,
+                      }}
+                      onNavigate={(tab) => {
+                        if (tab === 'certificates') openCurrentAffairsCertificates();
+                        else setActiveNav(tab);
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <div className="grid lg:grid-cols-2 gap-6">
+                  <LearningProgress
+                    ebooks={ebooks}
+                    bookActivities={bookActivities}
+                    lang={lang}
+                    theme={theme}
+                    onOpenBook={(bk) => {
+                      setSelectedBook(bk);
+                      setActiveNav('ebooks');
                     }}
-                    style={panelStyle}
-                    className="rounded-3xl border p-5 text-left hover:border-[#C69B42] transition shadow-sm"
-                  >
-                    <div style={{ color: mutedText }} className="text-xs font-bold">
-                      {stat.label}
-                    </div>
-                    <div style={{ color: accentText }} className="font-serif text-2xl font-bold mt-1">
-                      {stat.val}
-                    </div>
-                  </button>
-                ))}
-              </div>
-
-              <div className="grid lg:grid-cols-2 gap-6">
-                <div style={panelStyle} className="rounded-3xl border p-5 space-y-3 shadow-sm">
-                  <h2 className="font-serif text-lg font-bold">{t.recentEbooksTitle}</h2>
-                  {ebooks.map((bk) => (
-                    <div
-                      key={bk.id}
-                      style={subStyle}
-                      className="p-3.5 rounded-2xl border flex items-center justify-between gap-3 text-xs"
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <img
-                          src={bk.coverImage}
-                          alt={bk.title}
-                          className="w-12 h-14 object-cover rounded-xl shrink-0 border border-[#D9C8A5]"
-                        />
-                        <div className="truncate">
-                          <div className="font-bold truncate">{bk.title}</div>
-                          <div style={{ color: mutedText }} className="font-medium">
-                            {bk.files?.length || 0} {t.filesAttached}
-                          </div>
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSelectedBook(bk);
-                          setActiveNav('ebooks');
-                        }}
-                        className="px-3.5 py-1.5 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] font-bold shrink-0"
-                      >
-                        {t.openBtn}
-                      </button>
-                    </div>
-                  ))}
+                  />
+                  <UpcomingExams lang={lang} theme={theme} selectedExam={effectiveUser.selectedExam} />
                 </div>
 
-                <div style={panelStyle} className="rounded-3xl border p-5 space-y-3 shadow-sm">
-                  <h2 className="font-serif text-lg font-bold">{t.caCertTitle}</h2>
-                  {t.caItems.slice(0, 2).map((ca) => (
-                    <div key={ca.id} style={subStyle} className="p-3.5 rounded-2xl border text-xs space-y-1">
-                      <div style={{ color: accentText }} className="flex justify-between font-bold">
-                        <span>{ca.tag}</span>
-                        <span>{ca.date}</span>
-                      </div>
-                      <div className="font-bold">{ca.title}</div>
-                    </div>
-                  ))}
-                  <button
-                    type="button"
-                    onClick={openCurrentAffairsCertificates}
-                    className="w-full py-2.5 rounded-2xl bg-[#C69B42] hover:bg-[#B58932] text-[#2A200F] font-extrabold text-xs transition"
-                  >
-                    {t.viewCertsInCa} ({certificates.length})
-                  </button>
+                <QuizAnalytics studentId={user.id} lang={lang} theme={theme} refreshKey={dashboardVersion} />
+
+                <div className="grid lg:grid-cols-2 gap-6">
+                  <AttendanceAnalytics attendanceRecords={attendanceRecords} lang={lang} theme={theme} />
+                  <StudyPlanner
+                    goals={todayGoals}
+                    streak={streak}
+                    lang={lang}
+                    theme={theme}
+                    onToggle={(goalId) => {
+                      setTodayGoals(toggleGoal(user.id, goalId));
+                      bumpDashboard();
+                    }}
+                    onAddGoal={(label) => {
+                      setTodayGoals(addCustomGoal(user.id, label));
+                      bumpDashboard();
+                    }}
+                  />
                 </div>
+
+                <div className="grid lg:grid-cols-2 gap-6">
+                  <RecentBooks materials={materialActivities} lang={lang} theme={theme} />
+                  <RecentActivity activities={timelineActivities} lang={lang} theme={theme} />
+                </div>
+
+                <Achievements achievements={achievements} lang={lang} theme={theme} />
               </div>
-            </div>
-          )}
+            );
+          })()}
 
           {activeNav === 'courses' && (
             <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 shadow-sm">
@@ -1347,6 +1426,10 @@ export default function StudentDashboard({
                         href={vid.url}
                         target="_blank"
                         rel="noreferrer"
+                        onClick={() => {
+                          recordActivity(user.id, { type: 'video', title: vid.title, detail: vid.examTag || '' });
+                          bumpDashboard();
+                        }}
                         className="px-3.5 py-1.5 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] font-bold shrink-0"
                       >
                         {t.watchBtn}
@@ -1501,7 +1584,15 @@ export default function StudentDashboard({
                               </div>
                               <button
                                 type="button"
-                                onClick={() => setPreviewFile({ ...file, bookTitle: book.title })}
+                                onClick={() => {
+                                  setPreviewFile({ ...file, bookTitle: book.title });
+                                  recordActivity(user.id, {
+                                    type: 'book',
+                                    title: book.title,
+                                    detail: file.name,
+                                  });
+                                  bumpDashboard();
+                                }}
                                 className="px-3 py-1 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] font-bold shrink-0"
                               >
                                 {t.viewFileBtn}
@@ -1558,6 +1649,7 @@ export default function StudentDashboard({
                             setActiveQuizId(quiz.id);
                             setQuizAnswers({});
                             setQuizSubmitted(false);
+                            setAttemptRecordedForQuiz(null);
                             setAutoSubmitReason(null);
                             setShowDetailedReview(false);
                             const secs = quiz.timeLimitMinutes ? quiz.timeLimitMinutes * 60 : null;
@@ -1916,6 +2008,7 @@ export default function StudentDashboard({
                           onClick={() => {
                             setQuizAnswers({});
                             setQuizSubmitted(false);
+                            setAttemptRecordedForQuiz(null);
                             setAutoSubmitReason(null);
                             setShowDetailedReview(false);
                             setRemainingSeconds(quizTotalSeconds);
@@ -1967,7 +2060,11 @@ export default function StudentDashboard({
                             {f.previewUrl && (
                               <button
                                 type="button"
-                                onClick={() => setPreviewFile({ ...f, bookTitle: qb.title })}
+                                onClick={() => {
+                                  setPreviewFile({ ...f, bookTitle: qb.title });
+                                  recordActivity(user.id, { type: 'note', title: qb.title, detail: f.name });
+                                  bumpDashboard();
+                                }}
                                 className="px-3 py-1 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] font-bold"
                               >
                                 {t.viewFileBtn}
@@ -2171,6 +2268,15 @@ export default function StudentDashboard({
           </div>
         </div>
       )}
+
+      <AIStudyAssistant
+        lang={lang}
+        theme={{ darkMode, panelStyle, subStyle, innerRowStyle, mutedText, accentText, dividerColor }}
+        onAskQuestion={() => {
+          recordActivity(user.id, { type: 'ai', title: 'Asked the AI Study Companion a question' });
+          bumpDashboard();
+        }}
+      />
     </div>
   );
 }

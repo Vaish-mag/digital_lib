@@ -1,0 +1,81 @@
+/* EduBharat Student Dashboard — extended palette.
+   Built on top of the site's existing khadi ivory/brown/gold identity
+   (unchanged elsewhere), adding two richer editorial accents used only by
+   the new dashboard sections: a deep terracotta for primary highlights and
+   a forest green for secondary/positive highlights. */
+
+:root {
+  --edb-terracotta: #9c4a32;
+  --edb-terracotta-dark: #7a3824;
+  --edb-forest: #1f3a2e;
+  --edb-forest-light: #2f5744;
+  --edb-gold: #c69b42;
+  --edb-gold-light: #e8c574;
+  --edb-positive: #2f8a5b;
+  --edb-warning: #d99a2b;
+  --edb-danger: #c14545;
+}
+
+.edb-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(198, 155, 66, 0.2);
+  overflow: hidden;
+}
+
+.edb-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--edb-terracotta), var(--edb-gold));
+  transition: width 0.4s ease;
+}
+
+.edb-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.edb-achievement-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.edb-achievement-card:hover {
+  transform: translateY(-2px);
+}
+
+.edb-chat-bubble-user {
+  background: var(--edb-terracotta);
+  color: #fff8e9;
+}
+
+.edb-chat-bubble-bot {
+  background: var(--edb-forest);
+  color: #f6ebd5;
+}
+
+.edb-fab {
+  box-shadow: 0 10px 25px -8px rgba(31, 58, 46, 0.55);
+  transition: transform 0.15s ease;
+}
+
+.edb-fab:hover {
+  transform: scale(1.06);
+}
+
+@keyframes edb-typing-dot {
+  0%, 60%, 100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.edb-typing-dot {
+  animation: edb-typing-dot 1.1s infinite ease-in-out;
+}

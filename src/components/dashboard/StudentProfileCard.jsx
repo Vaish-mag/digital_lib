@@ -1,0 +1,203 @@
+import React, { useState } from 'react';
+import { User, Mail, BookOpen, CalendarDays, Pencil, Camera, Settings, X } from 'lucide-react';
+
+const AVATAR_COLORS = ['#9C4A32', '#1F3A2E', '#C69B42', '#66603A', '#5D5137', '#2F8A5B'];
+
+export default function StudentProfileCard({ user, lang, theme, onUpdateProfile }) {
+  const { panelStyle, subStyle, innerRowStyle, mutedText, dividerColor, darkMode } = theme;
+  const [editing, setEditing] = useState(false);
+  const [form, setForm] = useState({
+    name: user?.name || '',
+    email: user?.email || '',
+    selectedExam: user?.selectedExam || '',
+    avatarColor: user?.avatarColor || AVATAR_COLORS[0],
+  });
+
+  const initials = (user?.name || '?')
+    .split(' ')
+    .map((p) => p[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
+
+  const t = {
+    viewProfile: lang === 'mr' ? 'प्रोफाइल पहा' : 'View Profile',
+    editProfile: lang === 'mr' ? 'प्रोफाइल संपादित करा' : 'Edit Profile',
+    changePic: lang === 'mr' ? 'चित्र बदला' : 'Change Picture',
+    manageExams: lang === 'mr' ? 'परीक्षा अद्ययावत करा' : 'Update Exam',
+    settings: lang === 'mr' ? 'सेटिंग्ज' : 'Settings',
+    save: lang === 'mr' ? 'जतन करा' : 'Save Changes',
+    cancel: lang === 'mr' ? 'रद्द करा' : 'Cancel',
+    completeProfile: lang === 'mr' ? 'प्रोफाइल पूर्ण करा' : 'Complete your profile',
+  };
+
+  const handleSave = () => {
+    onUpdateProfile(form);
+    setEditing(false);
+  };
+
+  return (
+    <div style={panelStyle} className="rounded-3xl border p-5 space-y-4 shadow-sm text-xs">
+      <div className="flex items-center gap-4">
+        <div
+          style={{ backgroundColor: user?.avatarColor || AVATAR_COLORS[0] }}
+          className="w-16 h-16 rounded-2xl flex items-center justify-center text-[#FFF8E9] font-serif text-xl font-bold shrink-0"
+        >
+          {initials}
+        </div>
+        <div className="min-w-0">
+          <div className="font-serif text-lg font-bold truncate">{user?.name || t.completeProfile}</div>
+          <div style={{ color: mutedText }} className="font-bold">
+            {lang === 'mr' ? 'विद्यार्थी ओळख क्रमांक' : 'Student ID'}: {user?.id || '—'}
+          </div>
+        </div>
+      </div>
+
+      <div style={subStyle} className="rounded-2xl border divide-y" >
+        <div className="flex items-center gap-2 p-3" style={{ borderColor: dividerColor }}>
+          <Mail className="w-3.5 h-3.5 shrink-0" style={{ color: mutedText }} />
+          <span className="truncate">{user?.email || t.completeProfile}</span>
+        </div>
+        <div className="flex items-center gap-2 p-3" style={{ borderColor: dividerColor }}>
+          <BookOpen className="w-3.5 h-3.5 shrink-0" style={{ color: mutedText }} />
+          <span className="truncate">{user?.selectedExam || t.completeProfile}</span>
+        </div>
+        <div className="flex items-center gap-2 p-3" style={{ borderColor: dividerColor }}>
+          <CalendarDays className="w-3.5 h-3.5 shrink-0" style={{ color: mutedText }} />
+          <span>
+            {lang === 'mr' ? 'सदस्य' : 'Member since'}:{' '}
+            {user?.registeredAt
+              ? new Date(user.registeredAt).toLocaleDateString(lang === 'mr' ? 'mr-IN' : 'en-IN', {
+                  day: '2-digit',
+                  month: 'short',
+                  year: 'numeric',
+                })
+              : '—'}
+          </span>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => setEditing(true)}
+          style={innerRowStyle}
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-bold"
+        >
+          <Pencil className="w-3.5 h-3.5" />
+          {t.editProfile}
+        </button>
+        <button
+          type="button"
+          onClick={() => setEditing(true)}
+          style={innerRowStyle}
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-bold"
+        >
+          <Camera className="w-3.5 h-3.5" />
+          {t.changePic}
+        </button>
+        <button
+          type="button"
+          onClick={() => setEditing(true)}
+          style={innerRowStyle}
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-bold"
+        >
+          <Settings className="w-3.5 h-3.5" />
+          {t.manageExams}
+        </button>
+      </div>
+
+      {editing && (
+        <div
+          onClick={() => setEditing(false)}
+          className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={panelStyle}
+            className="w-full max-w-sm rounded-3xl border-2 p-5 space-y-4"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="font-serif text-base font-bold flex items-center gap-2">
+                <User className="w-4 h-4" />
+                {t.editProfile}
+              </h3>
+              <button type="button" onClick={() => setEditing(false)}>
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="space-y-3">
+              <div>
+                <label className="font-bold block mb-1">{lang === 'mr' ? 'पूर्ण नाव' : 'Full Name'}</label>
+                <input
+                  value={form.name}
+                  onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                  style={innerRowStyle}
+                  className="w-full p-2 rounded-xl border"
+                />
+              </div>
+              <div>
+                <label className="font-bold block mb-1">{lang === 'mr' ? 'ईमेल' : 'Email'}</label>
+                <input
+                  type="email"
+                  value={form.email}
+                  onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+                  style={innerRowStyle}
+                  className="w-full p-2 rounded-xl border"
+                />
+              </div>
+              <div>
+                <label className="font-bold block mb-1">
+                  {lang === 'mr' ? 'निवडलेली परीक्षा' : 'Selected Examination'}
+                </label>
+                <input
+                  value={form.selectedExam}
+                  onChange={(e) => setForm((f) => ({ ...f, selectedExam: e.target.value }))}
+                  style={innerRowStyle}
+                  className="w-full p-2 rounded-xl border"
+                />
+              </div>
+              <div>
+                <label className="font-bold block mb-2">{t.changePic}</label>
+                <div className="flex gap-2">
+                  {AVATAR_COLORS.map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      onClick={() => setForm((f) => ({ ...f, avatarColor: c }))}
+                      style={{
+                        backgroundColor: c,
+                        outline: form.avatarColor === c ? `2px solid ${darkMode ? '#F6EBD5' : '#3D3019'}` : 'none',
+                        outlineOffset: '2px',
+                      }}
+                      className="w-7 h-7 rounded-full shrink-0"
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex gap-2 pt-1">
+              <button
+                type="button"
+                onClick={handleSave}
+                className="flex-1 py-2 rounded-xl bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] font-bold"
+              >
+                {t.save}
+              </button>
+              <button
+                type="button"
+                onClick={() => setEditing(false)}
+                style={innerRowStyle}
+                className="flex-1 py-2 rounded-xl border font-bold"
+              >
+                {t.cancel}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

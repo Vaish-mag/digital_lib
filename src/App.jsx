@@ -91,7 +91,13 @@ export default function App() {
   const [lang, setLang] = useState('en');
   const [darkMode, setDarkMode] = useState(false);
   const [activeRole, setActiveRole] = useState(null); // null | 'student' | 'teacher' | 'admin'
-  const [currentUser, setCurrentUser] = useState({ name: 'Aarav Kulkarni', id: 'STU101' });
+  const [currentUser, setCurrentUser] = useState({
+    name: 'Aarav Kulkarni',
+    id: 'STU101',
+    email: 'aarav.kulkarni@example.com',
+    selectedExam: 'MPSC Rajyaseva (State Services)',
+    registeredAt: '2026-10-01',
+  });
 
   const [ebooks, setEbooks] = useState(INITIAL_BOOKS);
   const [questionBanks, setQuestionBanks] = useState(INITIAL_QBS);
@@ -170,7 +176,13 @@ export default function App() {
 
   const handleDemoLogin = (role) => {
     if (role === 'student') {
-      setCurrentUser({ name: 'Aarav Kulkarni', id: 'STU101' });
+      setCurrentUser({
+        name: 'Aarav Kulkarni',
+        id: 'STU101',
+        email: 'aarav.kulkarni@example.com',
+        selectedExam: 'MPSC Rajyaseva (State Services)',
+        registeredAt: '2026-10-01',
+      });
     } else if (role === 'teacher') {
       setCurrentUser({ name: 'Prof. Snehal Deshmukh', id: 'TCH201' });
     } else if (role === 'admin') {
@@ -183,6 +195,9 @@ export default function App() {
     setCurrentUser({
       name: record.fullName || 'New Aspirant',
       id: record.id || 'STU102',
+      email: record.email || '',
+      selectedExam: record.selectedExam || '',
+      registeredAt: new Date().toISOString().slice(0, 10),
     });
     setActiveRole('student');
   };
