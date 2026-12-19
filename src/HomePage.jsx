@@ -91,6 +91,17 @@ const UI_TEXT = {
     exploreExams: 'Explore All 11 Categories',
     readNewsBtn: 'Latest Current Affairs',
     interactiveHint: 'Move your cursor across the banner to experience the warm archival glow',
+    trustFree: 'Free NCERT & Balbharati resources',
+    trustBilingual: 'English + मराठी content',
+    trustUpdated: 'Current affairs updated daily',
+    previewLive: 'Platform live',
+    previewExamName: 'UPSC Civil Services',
+    previewExamStage: 'Prelims + Mains',
+    previewCheck1: 'NCERT & Balbharati notes mapped',
+    previewCheck2: 'Bilingual quiz generated',
+    previewCheck3: 'Attendance & analytics synced',
+    previewCheck4: 'Certificate on completion',
+    previewStatChip: 'Exam Wings Covered',
     aboutEyebrow: 'STUDY ECOSYSTEM',
     aboutTitle: 'Three Pillars of Institutional Preparation',
     watchTitle: '90% Watch-Time Milestone',
@@ -173,6 +184,17 @@ const UI_TEXT = {
     exploreExams: 'सर्व ११ परीक्षा विभाग पहा',
     readNewsBtn: 'ताज्या चालू घडामोडी',
     interactiveHint: 'पार्श्वभूमीवरील उबदार प्रकाश तरंग अनुभवण्यासाठी कर्सर फिरवा',
+    trustFree: 'मोफत NCERT व बालभारती साहित्य',
+    trustBilingual: 'इंग्रजी + मराठी आशय',
+    trustUpdated: 'रोज अद्ययावत चालू घडामोडी',
+    previewLive: 'मंच कार्यरत',
+    previewExamName: 'UPSC नागरी सेवा',
+    previewExamStage: 'पूर्व + मुख्य परीक्षा',
+    previewCheck1: 'NCERT व बालभारती नोट्स जोडल्या',
+    previewCheck2: 'द्विभाषिक प्रश्नसंच तयार',
+    previewCheck3: 'हजेरी व विश्लेषण सिंक्रोनाइझ्ड',
+    previewCheck4: 'पूर्ण झाल्यावर प्रमाणपत्र',
+    previewStatChip: 'परीक्षा विभाग समाविष्ट',
     aboutEyebrow: 'अभ्यास व्यवस्था',
     aboutTitle: 'परीक्षा तयारीचे ३ प्रमुख आधारस्तंभ',
     watchTitle: '९०% व्हिडिओ पूर्णता (Watch-Time)',
@@ -358,6 +380,11 @@ export default function HomePage({
     exploreGroup?.exams?.[0] ||
     null;
 
+  const totalExamsCovered = useMemo(
+    () => EXAM_CARDS_DATA.reduce((sum, cat) => sum + (cat.exams?.length || 0), 0),
+    []
+  );
+
   const sharedCategoriesForActiveExam = useMemo(() => {
     if (!activeExamInSidebar) return [];
     return getCategoriesForExam(activeExamInSidebar.id);
@@ -484,58 +511,117 @@ export default function HomePage({
             className="pointer-events-none absolute -bottom-24 right-1/4 w-80 h-80 rounded-full bg-[#0A7E46]/25 blur-3xl animate-soft-float"
           />
 
-          <div className="relative z-10 max-w-5xl text-left space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#16B364]/20 border border-[#16B364]/60 text-[#86EFAC] text-xs font-bold tracking-wide">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>{t.heroBadge}</span>
+          <div className="relative z-10 grid lg:grid-cols-[1.15fr_0.85fr] gap-10 xl:gap-14 items-center">
+            <div className="max-w-xl text-left space-y-4">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#16B364]/20 border border-[#16B364]/60 text-[#86EFAC] text-xs font-bold tracking-wide">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>{t.heroBadge}</span>
+              </div>
+
+              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-[#FFFFFF]">
+                {t.heroTitle}
+              </h1>
+
+              <p className="text-sm sm:text-base text-[#F7FAF9]/90 max-w-xl leading-relaxed">
+                {t.heroSubtitle}
+              </p>
+
+              <div className="pt-2 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => openRegistration('')}
+                  className="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#16B364] to-[#16B364] hover:brightness-110 text-[#07120C] font-extrabold text-sm shadow-lg shadow-black/20 flex items-center gap-2 transition transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
+                >
+                  <span>{t.startFree}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+
+                <a
+                  href="#courses"
+                  className="px-5 py-3 rounded-2xl bg-[#FFFFFF]/12 hover:bg-[#FFFFFF]/22 border border-[#CDD9D4]/50 text-[#FFFFFF] font-semibold text-sm transition"
+                >
+                  {t.exploreExams}
+                </a>
+
+                <button
+                  type="button"
+                  onClick={onNavigateNews}
+                  className="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#0A7E46]/70 to-[#16B364]/70 hover:brightness-110 border border-[#6EE7B7]/45 text-[#FFFFFF] font-semibold text-sm inline-flex items-center gap-2 transition"
+                >
+                  <Newspaper className="w-4 h-4 text-[#6EE7B7]" />
+                  <span>{t.readNewsBtn}</span>
+                </button>
+              </div>
+
+              <div className="pt-3 flex flex-col sm:flex-row sm:flex-wrap gap-x-5 gap-y-1.5">
+                <span className="text-xs text-[#F7FAF9]/80 flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#16B364] shrink-0" />
+                  {t.trustFree}
+                </span>
+                <span className="text-xs text-[#F7FAF9]/80 flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#16B364] shrink-0" />
+                  {t.trustBilingual}
+                </span>
+                <span className="text-xs text-[#F7FAF9]/80 flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#16B364] shrink-0" />
+                  {t.trustUpdated}
+                </span>
+              </div>
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-[#FFFFFF]">
-              {t.heroTitle}
-            </h1>
+            {/* Live platform preview card — landearly-style floating card */}
+            <div className="relative hidden lg:block">
+              <div className="rounded-3xl bg-[#FFFFFF] text-[#0C1A12] shadow-2xl p-5 pb-10 space-y-4 rotate-1 transition hover:rotate-0">
+                <div className="flex items-center justify-between">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#0A7E46]">
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#16B364] opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0A7E46]" />
+                    </span>
+                    {t.previewLive}
+                  </div>
+                  <BookMarked className="w-4 h-4 text-[#CDD9D4]" />
+                </div>
 
-            <p className="text-sm sm:text-base text-[#F7FAF9]/90 max-w-4xl leading-relaxed">
-              {t.heroSubtitle}
-            </p>
+                <div className="rounded-2xl border border-[#CDD9D4] p-3.5 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0A7E46] to-[#0E1913] flex items-center justify-center shrink-0">
+                    <Landmark className="w-5 h-5 text-white" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="font-serif font-bold text-sm truncate">{t.previewExamName}</div>
+                    <div className="text-[11px] text-[#5B6B63]">{t.previewExamStage}</div>
+                  </div>
+                  <div className="shrink-0 w-9 h-9 rounded-full border-2 border-[#16B364] flex items-center justify-center text-[11px] font-extrabold text-[#0A7E46]">
+                    92
+                  </div>
+                </div>
 
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => openRegistration('')}
-                className="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#16B364] to-[#16B364] hover:brightness-110 text-[#07120C] font-extrabold text-sm shadow-lg shadow-black/20 flex items-center gap-2 transition transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
-              >
-                <span>{t.startFree}</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
+                <div className="space-y-2 pt-1">
+                  {[t.previewCheck1, t.previewCheck2, t.previewCheck3].map((label, i) => (
+                    <div key={i} className="flex items-center gap-2 text-[12px] font-medium">
+                      <CheckCircle2 className="w-4 h-4 text-[#0A7E46] shrink-0" />
+                      <span>{label}</span>
+                    </div>
+                  ))}
+                  <div className="flex items-center gap-2 text-[12px] font-medium text-[#5B6B63]">
+                    <span className="w-4 h-4 rounded-full border-2 border-[#CDD9D4] shrink-0" />
+                    <span>{t.previewCheck4}</span>
+                  </div>
+                </div>
+              </div>
 
-              <a
-                href="#courses"
-                className="px-5 py-3 rounded-2xl bg-[#FFFFFF]/12 hover:bg-[#FFFFFF]/22 border border-[#CDD9D4]/50 text-[#FFFFFF] font-semibold text-sm transition"
-              >
-                {t.exploreExams}
-              </a>
-
-              <button
-                type="button"
-                onClick={onNavigateNews}
-                className="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#0A7E46]/70 to-[#16B364]/70 hover:brightness-110 border border-[#6EE7B7]/45 text-[#FFFFFF] font-semibold text-sm inline-flex items-center gap-2 transition"
-              >
-                <Newspaper className="w-4 h-4 text-[#6EE7B7]" />
-                <span>{t.readNewsBtn}</span>
-              </button>
+              <div className="absolute -bottom-5 -left-5 rounded-2xl bg-[#16B364] text-[#07120C] px-4 py-3 shadow-lg font-extrabold text-xs -rotate-2">
+                <div className="text-lg leading-none">{totalExamsCovered}+</div>
+                <div className="text-[10px] font-bold mt-0.5">{t.previewStatChip}</div>
+              </div>
             </div>
-
-            <p className="text-[11px] text-[#86EFAC]/90 pt-1 flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#16B364]" />
-              <span>{t.interactiveHint}</span>
-            </p>
           </div>
         </div>
       </section>
 
       {/* 4) About Section — 3 Rounded Institutional Pillars */}
-      <section id="about" className="khadi-container py-8 sm:py-10">
-        <div className="mb-6">
+      <section id="about" className="khadi-container py-14 sm:py-20">
+        <div className="mb-9">
           <span className={`text-xs font-extrabold uppercase tracking-wider ${accentText}`}>
             {t.aboutEyebrow}
           </span>
@@ -630,8 +716,8 @@ export default function HomePage({
       </section>
 
       {/* 5) Expanded 11 Examination Categories Section */}
-      <section id="courses" className="khadi-container py-8 sm:py-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5">
+      <section id="courses" className="khadi-container py-14 sm:py-20">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
           <div className="space-y-1 max-w-3xl">
             <span className={`text-xs font-extrabold uppercase tracking-wider ${accentText}`}>
               {t.coursesEyebrow}
@@ -1187,8 +1273,8 @@ export default function HomePage({
       )}
 
       {/* 6) Digital Books & Question Banks */}
-      <section id="library" className="khadi-container py-8 sm:py-10">
-        <div className="mb-6">
+      <section id="library" className="khadi-container py-14 sm:py-20">
+        <div className="mb-9">
           <span className={`text-xs font-extrabold uppercase tracking-wider ${accentText}`}>
             {t.libraryEyebrow}
           </span>
@@ -1333,7 +1419,7 @@ export default function HomePage({
       )}
 
       {/* 7) Quick Exam Apply & Test Series Side-by-Side + Notification Centre */}
-      <section id="apply-test" className="khadi-container py-8 sm:py-10 space-y-6">
+      <section id="apply-test" className="khadi-container py-14 sm:py-20 space-y-6">
         <div className="grid md:grid-cols-2 gap-6 items-stretch">
           <div className={`h-full rounded-3xl border p-6 flex flex-col justify-between space-y-4 shadow-sm ${cardSurface}`}>
             <div className="space-y-3">
