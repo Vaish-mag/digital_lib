@@ -123,8 +123,8 @@ export default function TeacherDashboard({
         className="w-full lg:w-72 border-b lg:border-b-0 lg:border-r p-4 flex flex-col justify-between shrink-0"
       >
         <div className="space-y-4">
-          <div className="p-4 rounded-2xl bg-gradient-to-br from-[#3D3820] via-[#4F5832] to-[#3D3019] text-[#FFF8E9] border border-[#C69B42]/60 shadow-sm">
-            <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#C69B42]">
+          <div className="p-4 rounded-2xl bg-gradient-to-br from-[#0d9488] via-[#0891b2] to-[#155e75] text-[#FFF8E9] shadow-md">
+            <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#a5f3fc]">
               Teacher Portal
             </div>
             <div className="font-serif text-base font-bold mt-0.5">{user.name}</div>
@@ -145,7 +145,7 @@ export default function TeacherDashboard({
                   }}
                   className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl font-bold whitespace-nowrap transition ${
                     isActive
-                      ? 'bg-[#66603A] text-[#FFF8E9] border border-[#C69B42]/60 shadow-xs'
+                      ? 'bg-gradient-to-r from-[#0d9488] to-[#155e75] text-[#FFF8E9] shadow-sm'
                       : 'hover:bg-[#3D3019]/10'
                   }`}
                 >
@@ -161,7 +161,7 @@ export default function TeacherDashboard({
           <button
             type="button"
             onClick={() => setLang(lang === 'en' ? 'mr' : 'en')}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#C69B42] hover:bg-[#B58932] text-[#2A200F] font-extrabold transition"
+            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#e5b94e] to-[#C69B42] hover:brightness-110 text-[#2A200F] font-extrabold transition shadow-sm"
           >
             <Globe className="w-3.5 h-3.5" />
             <span>{lang === 'en' ? 'मराठी' : 'ENG'}</span>
@@ -177,7 +177,7 @@ export default function TeacherDashboard({
           <button
             type="button"
             onClick={onLogout}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#7F1D1D] hover:bg-[#991B1B] text-[#FFF8E9] font-bold transition"
+            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#c14545] to-[#7F1D1D] hover:brightness-110 text-[#FFF8E9] font-bold transition shadow-sm"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Exit</span>
@@ -195,7 +195,7 @@ export default function TeacherDashboard({
             </p>
           </div>
           {savedMsg && (
-            <span className="px-3.5 py-1.5 rounded-full bg-[#4F5832] text-[#FFF8E9] border border-[#C69B42]/50 font-bold flex items-center gap-1.5">
+            <span className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#2f8a5b] to-[#1f3a2e] text-[#FFF8E9] font-bold shadow-sm flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-[#C69B42]" />
               <span>{savedMsg}</span>
             </span>
@@ -204,17 +204,17 @@ export default function TeacherDashboard({
 
         {activeNav === 'overview' && (
           <div className="grid sm:grid-cols-3 gap-4">
-            <div style={panelStyle} className="rounded-3xl border p-5 shadow-sm">
+            <div style={panelStyle} className="rounded-3xl border border-l-4 border-l-[#6d28d9] p-5 shadow-sm">
               <div className="opacity-80 font-bold">Total Lectures</div>
-              <div className="font-serif text-2xl font-bold mt-1 text-[#66603A] dark:text-[#C69B42]">{videos.length}</div>
+              <div className="font-serif text-2xl font-bold mt-1 text-[#6d28d9]">{videos.length}</div>
             </div>
-            <div style={panelStyle} className="rounded-3xl border p-5 shadow-sm">
+            <div style={panelStyle} className="rounded-3xl border border-l-4 border-l-[#d97706] p-5 shadow-sm">
               <div className="opacity-80 font-bold">Question Banks</div>
-              <div className="font-serif text-2xl font-bold mt-1 text-[#66603A] dark:text-[#C69B42]">{questionBanks.length}</div>
+              <div className="font-serif text-2xl font-bold mt-1 text-[#d97706]">{questionBanks.length}</div>
             </div>
-            <div style={panelStyle} className="rounded-3xl border p-5 shadow-sm">
+            <div style={panelStyle} className="rounded-3xl border border-l-4 border-l-[#0d9488] p-5 shadow-sm">
               <div className="opacity-80 font-bold">Attendance Entries</div>
-              <div className="font-serif text-2xl font-bold mt-1 text-[#66603A] dark:text-[#C69B42]">{attendanceRecords.length}</div>
+              <div className="font-serif text-2xl font-bold mt-1 text-[#0d9488]">{attendanceRecords.length}</div>
             </div>
           </div>
         )}
@@ -255,7 +255,7 @@ export default function TeacherDashboard({
                 <option value="Absent">Absent</option>
               </select>
             </div>
-            <button type="submit" className="px-5 py-2.5 rounded-full bg-[#66603A] hover:bg-[#524D2E] text-[#FFF8E9] font-extrabold transition">
+            <button type="submit" className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0d9488] to-[#155e75] hover:brightness-110 text-[#FFF8E9] font-extrabold transition shadow-sm">
               Save Attendance
             </button>
           </form>
@@ -296,7 +296,7 @@ export default function TeacherDashboard({
                 className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#C69B42]"
               />
             </div>
-            <button type="submit" className="px-5 py-2.5 rounded-full bg-[#66603A] hover:bg-[#524D2E] text-[#FFF8E9] font-extrabold transition">
+            <button type="submit" className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0d9488] to-[#155e75] hover:brightness-110 text-[#FFF8E9] font-extrabold transition shadow-sm">
               Publish Lecture
             </button>
           </form>
@@ -336,7 +336,7 @@ export default function TeacherDashboard({
                 className="w-full px-3.5 py-2 rounded-2xl border outline-none focus:border-[#C69B42]"
               />
             </div>
-            <button type="submit" className="px-5 py-2.5 rounded-full bg-[#66603A] hover:bg-[#524D2E] text-[#FFF8E9] font-extrabold transition">
+            <button type="submit" className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0d9488] to-[#155e75] hover:brightness-110 text-[#FFF8E9] font-extrabold transition shadow-sm">
               Upload Question Bank
             </button>
           </form>

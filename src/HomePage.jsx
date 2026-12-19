@@ -57,6 +57,22 @@ const CATEGORY_ICONS = {
   Siren,
 };
 
+const CATEGORY_GRADIENTS = {
+  UPSC: 'from-[#4338ca] to-[#6d28d9]',
+  SSC: 'from-[#0d9488] to-[#0891b2]',
+  BANKING: 'from-[#d97706] to-[#b45309]',
+  INSURANCE: 'from-[#be185d] to-[#9d174d]',
+  RAILWAYS: 'from-[#9c4a32] to-[#c2410c]',
+  DEFENCE: 'from-[#1f3a2e] to-[#2f5744]',
+  TEACHING: 'from-[#0891b2] to-[#155e75]',
+  JUDICIARY: 'from-[#6d28d9] to-[#4338ca]',
+  'STATE PSC': 'from-[#c2410c] to-[#9c4a32]',
+  'PSU / ENGG': 'from-[#0f766e] to-[#115e59]',
+  'STATE POLICE': 'from-[#b91c1c] to-[#7f1d1d]',
+  MPSC: 'from-[#9c4a32] to-[#7a3824]',
+};
+const categoryGradient = (badge = '') => CATEGORY_GRADIENTS[badge] || 'from-[#9c4a32] to-[#1f3a2e]';
+
 const UI_TEXT = {
   en: {
     home: 'Home',
@@ -231,7 +247,7 @@ const DIGITAL_BOOKS = [
     titleMr: 'भारतीय राज्यघटना व NCERT नागरिकशास्त्र',
     edition: 'NCERT Std 6–12 + Reference',
     editionMr: 'NCERT इ. ६ ते १२ + संदर्भ',
-    spineColor: 'from-[#3D3019] to-[#5C4927]',
+    spineColor: 'from-[#4338ca] to-[#6d28d9]',
     accent: 'text-[#E8C574]',
     yearlyPapers: ['UPSC Prelims 2024 & 2025 Polity Set', 'MPSC Rajyaseva 2024 & 2025 Polity Set'],
     allPyqs: ['10-Year UPSC & MPSC Polity PYQ Bank (2015–2025)', 'SSC & RRB Polity Topic-wise PYQs'],
@@ -243,7 +259,7 @@ const DIGITAL_BOOKS = [
     titleMr: 'इतिहास व महाराष्ट्र बालभारती',
     edition: 'NCERT + Balbharati Std 4–12',
     editionMr: 'NCERT + बालभारती इ. ४ ते १२',
-    spineColor: 'from-[#6B4226] to-[#3D2616]',
+    spineColor: 'from-[#9c4a32] to-[#c2410c]',
     accent: 'text-[#F3D79B]',
     yearlyPapers: ['MPSC Group B & C History 2024–2025', 'UPSC Modern India & Art 2024–2025'],
     allPyqs: ['Maharashtra & Modern India 12-Year PYQs', 'Maratha & Social Reformers MCQ Bank'],
@@ -255,7 +271,7 @@ const DIGITAL_BOOKS = [
     titleMr: 'भूगोल व पर्यावरण शास्त्र',
     edition: 'NCERT Std 6–12 + MH Geography',
     editionMr: 'NCERT इ. ६ ते १२ + महाराष्ट्र भूगोल',
-    spineColor: 'from-[#4F5832] to-[#32381E]',
+    spineColor: 'from-[#1f3a2e] to-[#0d9488]',
     accent: 'text-[#E5DBA8]',
     yearlyPapers: ['Talathi & ZP Geography 2024–2025', 'UPSC & MPSC Environment 2024–2025'],
     allPyqs: ['Rivers, Soils, Monsoon & Biosphere PYQs', 'Maharashtra Districts & Physiography Bank'],
@@ -267,7 +283,7 @@ const DIGITAL_BOOKS = [
     titleMr: 'विज्ञान, गणित व बौद्धिक चाचणी QB',
     edition: 'NCERT Std 6–10 + Speed QB',
     editionMr: 'NCERT इ. ६ ते १० + सराव प्रश्नसंच',
-    spineColor: 'from-[#66603A] to-[#3D381F]',
+    spineColor: 'from-[#d97706] to-[#b45309]',
     accent: 'text-[#F6EBD5]',
     yearlyPapers: ['SSC CGL, CHSL & RRB NTPC 2024–2025', 'Police Bharti & Combine Science 2024–2025'],
     allPyqs: ['Arithmetic, Reasoning & General Science PYQs', 'Banking DI, Puzzles & Quantitative Bank'],
@@ -456,16 +472,16 @@ export default function HomePage({
           className="relative rounded-3xl border border-[#C69B42]/60 px-6 sm:px-10 py-10 sm:py-12 text-[#FFF8E9] overflow-hidden shadow-md"
           style={{
             backgroundColor: '#3D3019',
-            backgroundImage: `radial-gradient(circle at ${heroGlow.x}% ${heroGlow.y}%, rgba(198, 155, 66, 0.28), transparent 44%), linear-gradient(135deg, #2A200F 0%, #3D3019 52%, #59522F 100%)`,
+            backgroundImage: `radial-gradient(circle at ${heroGlow.x}% ${heroGlow.y}%, rgba(214, 143, 79, 0.35), transparent 44%), linear-gradient(135deg, #7a3824 0%, #3D3019 48%, #1f3a2e 100%)`,
           }}
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-20 left-1/4 w-72 h-72 rounded-full bg-[#C69B42]/15 blur-3xl animate-soft-float"
+            className="pointer-events-none absolute -top-20 left-1/4 w-72 h-72 rounded-full bg-[#e5b94e]/20 blur-3xl animate-soft-float"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 right-1/4 w-80 h-80 rounded-full bg-[#66603A]/25 blur-3xl animate-soft-float"
+            className="pointer-events-none absolute -bottom-24 right-1/4 w-80 h-80 rounded-full bg-[#2f8a5b]/25 blur-3xl animate-soft-float"
           />
 
           <div className="relative z-10 max-w-5xl text-left space-y-4">
@@ -486,7 +502,7 @@ export default function HomePage({
               <button
                 type="button"
                 onClick={() => openRegistration('')}
-                className="px-6 py-3 rounded-2xl bg-[#C69B42] hover:bg-[#D5AB53] text-[#2A200F] font-extrabold text-sm shadow-lg shadow-black/20 flex items-center gap-2 transition transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF8E9]"
+                className="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#e5b94e] to-[#C69B42] hover:brightness-110 text-[#2A200F] font-extrabold text-sm shadow-lg shadow-black/20 flex items-center gap-2 transition transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF8E9]"
               >
                 <span>{t.startFree}</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -502,7 +518,7 @@ export default function HomePage({
               <button
                 type="button"
                 onClick={onNavigateNews}
-                className="px-5 py-3 rounded-2xl bg-[#66603A]/60 hover:bg-[#66603A]/85 border border-[#C69B42]/45 text-[#FFF8E9] font-semibold text-sm inline-flex items-center gap-2 transition"
+                className="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#0d9488]/70 to-[#0891b2]/70 hover:brightness-110 border border-[#5eead4]/45 text-[#FFF8E9] font-semibold text-sm inline-flex items-center gap-2 transition"
               >
                 <Newspaper className="w-4 h-4 text-[#E8C574]" />
                 <span>{t.readNewsBtn}</span>
@@ -530,7 +546,7 @@ export default function HomePage({
           <div
             className={`rounded-3xl border overflow-hidden flex flex-col shadow-sm transition hover:-translate-y-1 hover:shadow-md ${cardSurface}`}
           >
-            <div className="h-32 bg-gradient-to-r from-[#4A522C] via-[#66603A] to-[#3D3019] flex items-center justify-center border-b border-[#D9C8A5]/40">
+            <div className="h-32 bg-gradient-to-r from-[#9c4a32] via-[#b4592f] to-[#7a3824] flex items-center justify-center border-b border-[#D9C8A5]/40">
               <svg viewBox="0 0 220 100" className="w-44 h-24" aria-hidden="true">
                 <circle cx="110" cy="50" r="34" fill="none" stroke="rgba(255,248,233,0.22)" strokeWidth="7" />
                 <circle
@@ -563,7 +579,7 @@ export default function HomePage({
           <div
             className={`rounded-3xl border overflow-hidden flex flex-col shadow-sm transition hover:-translate-y-1 hover:shadow-md ${cardSurface}`}
           >
-            <div className="h-32 bg-gradient-to-r from-[#2E2412] via-[#3D3019] to-[#564425] flex items-center justify-center border-b border-[#D9C8A5]/40">
+            <div className="h-32 bg-gradient-to-r from-[#1f3a2e] via-[#2f5744] to-[#1f3a2e] flex items-center justify-center border-b border-[#D9C8A5]/40">
               <svg viewBox="0 0 220 100" className="w-44 h-24" aria-hidden="true">
                 <rect
                   x="45"
@@ -592,7 +608,7 @@ export default function HomePage({
           <div
             className={`rounded-3xl border overflow-hidden flex flex-col shadow-sm transition hover:-translate-y-1 hover:shadow-md ${cardSurface}`}
           >
-            <div className="h-32 bg-gradient-to-r from-[#6B4A24] via-[#7E5B2D] to-[#4A3519] flex items-center justify-center border-b border-[#D9C8A5]/40">
+            <div className="h-32 bg-gradient-to-r from-[#b45309] via-[#d97706] to-[#92400e] flex items-center justify-center border-b border-[#D9C8A5]/40">
               <svg viewBox="0 0 220 100" className="w-44 h-24" aria-hidden="true">
                 <rect x="52" y="20" width="50" height="60" rx="8" fill="#FFF8E9" />
                 <rect x="118" y="20" width="50" height="60" rx="8" fill="#F6EBD5" />
@@ -658,7 +674,7 @@ export default function HomePage({
             onClick={() => setActiveCategoryTab('all')}
             className={`px-3.5 py-2 rounded-full text-xs font-bold border whitespace-nowrap transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C69B42] ${
               activeCategoryTab === 'all'
-                ? 'bg-[#3D3019] text-[#FFF8E9] border-[#3D3019] shadow-xs'
+                ? 'bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] text-[#FFF8E9] border-transparent shadow-sm'
                 : `${cardSurface} hover:border-[#C69B42]`
             }`}
           >
@@ -674,7 +690,7 @@ export default function HomePage({
                 onClick={() => setActiveCategoryTab(cat.id)}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border whitespace-nowrap transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C69B42] ${
                   isSelected
-                    ? 'bg-[#C69B42] text-[#2A200F] border-[#C69B42] shadow-xs'
+                    ? `bg-gradient-to-r ${categoryGradient(cat.badge)} text-white border-transparent shadow-sm`
                     : `${cardSurface} hover:border-[#C69B42]`
                 }`}
               >
@@ -683,7 +699,7 @@ export default function HomePage({
                 <span
                   className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${
                     isSelected
-                      ? 'bg-[#3D3019] text-[#FFF8E9]'
+                      ? 'bg-white/25 text-white'
                       : 'bg-[#F6EBD5] dark:bg-[#1B150B] text-[#66603A] dark:text-[#C69B42]'
                   }`}
                 >
@@ -705,7 +721,7 @@ export default function HomePage({
                   setExamSearchQuery('');
                   setActiveCategoryTab('all');
                 }}
-                className="px-4 py-2 rounded-full bg-[#3D3019] text-[#FFF8E9] text-xs font-bold"
+                className="px-4 py-2 rounded-full bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] text-[#FFF8E9] text-xs font-bold shadow-sm"
               >
                 {t.resetFilters}
               </button>
@@ -762,7 +778,7 @@ export default function HomePage({
                     <button
                       type="button"
                       onClick={() => handleOpenExamFromSearch(ex)}
-                      className="w-full py-2.5 rounded-2xl bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] text-xs font-bold flex items-center justify-center gap-1.5 transition"
+                      className="w-full py-2.5 rounded-2xl bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] shadow-sm text-xs font-bold flex items-center justify-center gap-1.5 transition"
                     >
                       <span>{t.viewDetailsBtn}</span>
                       <ArrowUpRight className="w-4 h-4 text-[#C69B42]" />
@@ -779,7 +795,9 @@ export default function HomePage({
               className={`rounded-3xl border p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 ${cardSurface}`}
             >
               <div className="flex items-start gap-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-[#3D3019] text-[#C69B42] border border-[#C69B42]/60 flex items-center justify-center shrink-0">
+                <div
+                  className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${categoryGradient(selectedCategoryGroup.badge)} text-white shadow-sm flex items-center justify-center shrink-0`}
+                >
                   {renderCategoryIcon(selectedCategoryGroup.iconName, 'w-6 h-6')}
                 </div>
                 <div className="space-y-1">
@@ -815,7 +833,7 @@ export default function HomePage({
                 <button
                   type="button"
                   onClick={() => handleOpenExplorePopup(selectedCategoryGroup)}
-                  className="px-4 py-2 rounded-full text-xs font-bold bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] inline-flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] shadow-sm inline-flex items-center gap-1.5"
                 >
                   <span>{t.exploreBtn}</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-[#C69B42]" />
@@ -870,7 +888,7 @@ export default function HomePage({
                     <button
                       type="button"
                       onClick={() => handleOpenExplorePopup(selectedCategoryGroup, ex.id)}
-                      className="w-full py-2.5 rounded-2xl bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] text-xs font-bold flex items-center justify-center gap-1.5 transition"
+                      className="w-full py-2.5 rounded-2xl bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] shadow-sm text-xs font-bold flex items-center justify-center gap-1.5 transition"
                     >
                       <span>{t.viewDetailsBtn}</span>
                       <ArrowUpRight className="w-4 h-4 text-[#C69B42]" />
@@ -897,10 +915,14 @@ export default function HomePage({
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <div className="w-9 h-9 rounded-xl bg-[#3D3019] text-[#C69B42] border border-[#C69B42]/50 flex items-center justify-center shrink-0">
+                        <div
+                          className={`w-9 h-9 rounded-xl bg-gradient-to-br ${categoryGradient(grp.badge)} text-white shadow-sm flex items-center justify-center shrink-0`}
+                        >
                           {renderCategoryIcon(grp.iconName, 'w-4 h-4')}
                         </div>
-                        <span className="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#C69B42]/20 text-[#3D3019] dark:text-[#E8C574] border border-[#C69B42]/45">
+                        <span
+                          className={`text-[11px] font-extrabold px-2.5 py-1 rounded-full text-white shadow-sm bg-gradient-to-r ${categoryGradient(grp.badge)}`}
+                        >
                           {lang === 'en' ? grp.badge : grp.badgeMr}
                         </span>
                       </div>
@@ -951,7 +973,7 @@ export default function HomePage({
                     <button
                       type="button"
                       onClick={() => handleOpenExplorePopup(grp)}
-                      className="flex-1 py-2.5 rounded-2xl bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] text-xs font-bold flex items-center justify-center gap-1.5 transition"
+                      className="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] shadow-sm text-xs font-bold flex items-center justify-center gap-1.5 transition"
                     >
                       <span>{t.exploreBtn}</span>
                       <ArrowUpRight className="w-4 h-4 text-[#C69B42]" />
@@ -986,7 +1008,9 @@ export default function HomePage({
             onClick={(e) => e.stopPropagation()}
             className={`max-w-4xl w-full rounded-3xl border-2 border-[#C69B42] overflow-hidden shadow-2xl my-auto max-h-[92vh] flex flex-col ${cardSurface}`}
           >
-            <div className="px-6 py-4 bg-[#3D3019] text-[#FFF8E9] flex items-center justify-between gap-3 shrink-0">
+            <div
+              className={`px-6 py-4 bg-gradient-to-r ${categoryGradient(exploreGroup.badge)} text-[#FFF8E9] flex items-center justify-between gap-3 shrink-0`}
+            >
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#C69B42]">
@@ -1032,7 +1056,7 @@ export default function HomePage({
                         onClick={() => setSelectedExamId(ex.id)}
                         className={`w-full text-left px-3 py-2.5 rounded-2xl text-xs font-bold transition ${
                           active
-                            ? 'bg-[#3D3019] text-[#FFF8E9] border border-[#C69B42]/60 shadow-xs'
+                            ? `bg-gradient-to-r ${categoryGradient(exploreGroup.badge)} text-[#FFF8E9] shadow-sm`
                             : 'hover:bg-[#3D3019]/10 dark:hover:bg-[#3D3019]'
                         }`}
                       >
@@ -1149,7 +1173,7 @@ export default function HomePage({
                         setExploreGroup(null);
                         openRegistration(chosen);
                       }}
-                      className="px-4 py-2 rounded-2xl bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] text-xs font-bold flex items-center gap-1"
+                      className="px-4 py-2 rounded-2xl bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] shadow-sm text-xs font-bold flex items-center gap-1"
                     >
                       <span>{t.registerForExam}</span>
                       <ArrowUpRight className="w-4 h-4 text-[#C69B42]" />
@@ -1200,7 +1224,7 @@ export default function HomePage({
                     setActiveBookQb(book);
                     setQbTab('yearly');
                   }}
-                  className="px-3.5 py-1.5 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] text-xs font-bold flex items-center gap-1 transition"
+                  className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] shadow-sm text-xs font-bold flex items-center gap-1 transition"
                 >
                   <ScrollText className="w-3.5 h-3.5 text-[#C69B42]" />
                   <span>{t.qbOptionsBtn}</span>
@@ -1245,7 +1269,7 @@ export default function HomePage({
                 onClick={() => setQbTab('yearly')}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold border ${
                   qbTab === 'yearly'
-                    ? 'bg-[#3D3019] text-[#FFF8E9] border-[#3D3019]'
+                    ? 'bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] text-[#FFF8E9] border-transparent shadow-sm'
                     : 'border-[#D9C8A5] dark:border-[#4D412A]'
                 }`}
               >
@@ -1256,7 +1280,7 @@ export default function HomePage({
                 onClick={() => setQbTab('pyqs')}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold border ${
                   qbTab === 'pyqs'
-                    ? 'bg-[#3D3019] text-[#FFF8E9] border-[#3D3019]'
+                    ? 'bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] text-[#FFF8E9] border-transparent shadow-sm'
                     : 'border-[#D9C8A5] dark:border-[#4D412A]'
                 }`}
               >
@@ -1267,7 +1291,7 @@ export default function HomePage({
                 onClick={() => setQbTab('ebooks')}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold border ${
                   qbTab === 'ebooks'
-                    ? 'bg-[#3D3019] text-[#FFF8E9] border-[#3D3019]'
+                    ? 'bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] text-[#FFF8E9] border-transparent shadow-sm'
                     : 'border-[#D9C8A5] dark:border-[#4D412A]'
                 }`}
               >
@@ -1465,7 +1489,9 @@ export default function HomePage({
                 }`}
               >
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="font-extrabold px-2.5 py-0.5 rounded-full bg-[#3D3019] text-[#C69B42]">
+                  <span
+                    className={`font-extrabold px-2.5 py-0.5 rounded-full text-white shadow-sm bg-gradient-to-r ${categoryGradient(item.tag)}`}
+                  >
                     {item.tag}
                   </span>
                   <span className={`font-bold ${mutedText}`}>{t.liveBadge}</span>
@@ -1548,7 +1574,7 @@ export default function HomePage({
               <button
                 type="button"
                 onClick={() => triggerDemoRole('student')}
-                className="w-full py-2.5 px-4 rounded-2xl bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] font-bold flex items-center justify-between transition"
+                className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] shadow-sm font-bold flex items-center justify-between transition"
               >
                 <span className="flex items-center gap-2">
                   <GraduationCap className="w-4 h-4 text-[#C69B42]" />
@@ -1560,7 +1586,7 @@ export default function HomePage({
               <button
                 type="button"
                 onClick={() => triggerDemoRole('teacher')}
-                className="w-full py-2.5 px-4 rounded-2xl bg-[#66603A] hover:bg-[#524D2E] text-[#FFF8E9] font-bold flex items-center justify-between transition"
+                className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#0d9488] to-[#0891b2] hover:brightness-110 text-[#FFF8E9] shadow-sm font-bold flex items-center justify-between transition"
               >
                 <span className="flex items-center gap-2">
                   <UserCheck className="w-4 h-4 text-[#F3D79B]" />
@@ -1572,7 +1598,7 @@ export default function HomePage({
               <button
                 type="button"
                 onClick={() => triggerDemoRole('admin')}
-                className="w-full py-2.5 px-4 rounded-2xl bg-[#2A200F] hover:bg-[#3D3019] text-[#C69B42] border border-[#C69B42]/50 font-bold flex items-center justify-between transition"
+                className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#6d28d9] to-[#4338ca] hover:brightness-110 text-[#FFF8E9] shadow-sm font-bold flex items-center justify-between transition"
               >
                 <span className="flex items-center gap-2">
                   <Shield className="w-4 h-4" />

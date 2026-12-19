@@ -71,6 +71,17 @@ const formatClock = (totalSeconds) => {
   return h > 0 ? `${pad(h)}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
 };
 
+const EXAM_TAG_GRADIENTS = [
+  { match: /upsc/i, className: 'bg-gradient-to-r from-[#4338ca] to-[#6d28d9]' },
+  { match: /ssc|रेल्वे|railway/i, className: 'bg-gradient-to-r from-[#0d9488] to-[#0891b2]' },
+  { match: /bank|बँकिंग/i, className: 'bg-gradient-to-r from-[#d97706] to-[#b45309]' },
+  { match: /mpsc/i, className: 'bg-gradient-to-r from-[#9c4a32] to-[#c2410c]' },
+  { match: /insurance/i, className: 'bg-gradient-to-r from-[#be185d] to-[#9d174d]' },
+];
+const examTagClass = (tag = '') =>
+  EXAM_TAG_GRADIENTS.find((g) => g.match.test(tag))?.className ||
+  'bg-gradient-to-r from-[#1f3a2e] to-[#2f5744]';
+
 const LABELS = {
   en: {
     portalTag: 'Student Portal',
@@ -1186,7 +1197,7 @@ export default function StudentDashboard({
                 }}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-bold transition ${
                   isActive
-                    ? 'bg-[#3D3019] text-[#FFF8E9] border border-[#C69B42]/50'
+                    ? 'bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] text-white shadow-sm'
                     : 'hover:bg-[#3D3019]/10'
                 }`}
               >
@@ -1201,7 +1212,7 @@ export default function StudentDashboard({
           <button
             type="button"
             onClick={() => setLang(lang === 'en' ? 'mr' : 'en')}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#C69B42] hover:bg-[#B58932] text-[#2A200F] font-extrabold transition"
+            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#e5b94e] to-[#C69B42] hover:brightness-110 text-[#2A200F] font-extrabold transition shadow-sm"
           >
             <Globe className="w-3.5 h-3.5" />
             <span>{lang === 'en' ? 'मराठी' : 'ENG'}</span>
@@ -1224,7 +1235,7 @@ export default function StudentDashboard({
           <button
             type="button"
             onClick={onLogout}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#7F1D1D] hover:bg-[#991B1B] text-[#FFF8E9] font-bold transition"
+            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#c14545] to-[#7F1D1D] hover:brightness-110 text-[#FFF8E9] font-bold transition shadow-sm"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>{t.logout}</span>
@@ -1239,8 +1250,8 @@ export default function StudentDashboard({
           className="w-full lg:w-72 border-b lg:border-b-0 lg:border-r p-4 flex flex-col justify-between shrink-0"
         >
           <div className="space-y-4">
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-[#2A200F] via-[#3D3019] to-[#59522F] text-[#FFF8E9] border border-[#C69B42]/60 shadow-sm">
-              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#C69B42]">
+            <div className="p-4 rounded-2xl bg-gradient-to-br from-[#9c4a32] via-[#7a3824] to-[#1f3a2e] text-[#FFF8E9] border border-[#C69B42]/60 shadow-md">
+              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#f0d394]">
                 {t.portalTag}
               </div>
               <div className="font-serif text-base font-bold mt-1 text-[#FFF8E9]">{user.name}</div>
@@ -1260,7 +1271,7 @@ export default function StudentDashboard({
                     }}
                     className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl font-bold whitespace-nowrap transition ${
                       isActive
-                        ? 'bg-[#3D3019] text-[#FFF8E9] border border-[#C69B42]/60 shadow-xs'
+                        ? 'bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] text-[#FFF8E9] shadow-sm'
                         : 'hover:bg-[#3D3019]/10'
                     }`}
                   >
@@ -1296,7 +1307,7 @@ export default function StudentDashboard({
               <button
                 type="button"
                 onClick={openCurrentAffairsCertificates}
-                className="px-4 py-2 rounded-full bg-[#C69B42] hover:bg-[#B58932] text-[#2A200F] font-extrabold flex items-center gap-1.5 transition"
+                className="px-4 py-2 rounded-full bg-gradient-to-r from-[#e5b94e] to-[#C69B42] hover:brightness-110 text-[#2A200F] font-extrabold flex items-center gap-1.5 transition shadow-sm"
               >
                 <Award className="w-3.5 h-3.5" />
                 <span>
@@ -1407,7 +1418,9 @@ export default function StudentDashboard({
                 {videos.map((vid) => (
                   <div key={vid.id} style={subStyle} className="p-4 rounded-2xl border space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#3D3019] text-[#C69B42] font-bold text-[11px]">
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-white font-bold text-[11px] shadow-sm ${examTagClass(vid.examTag)}`}
+                      >
                         {vid.examTag || 'General'}
                       </span>
                       <span style={{ color: mutedText }} className="font-bold">
@@ -1430,7 +1443,7 @@ export default function StudentDashboard({
                           recordActivity(user.id, { type: 'video', title: vid.title, detail: vid.examTag || '' });
                           bumpDashboard();
                         }}
-                        className="px-3.5 py-1.5 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] font-bold shrink-0"
+                        className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] font-bold shrink-0 shadow-sm"
                       >
                         {t.watchBtn}
                       </a>
@@ -1474,7 +1487,9 @@ export default function StudentDashboard({
                   {t.caItems.map((item) => (
                     <div key={item.id} style={panelStyle} className="rounded-3xl border p-5 space-y-2 shadow-sm">
                       <div className="flex items-center justify-between font-bold">
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#3D3019] text-[#C69B42] text-[11px]">
+                        <span
+                          className={`px-2.5 py-0.5 rounded-full text-white text-[11px] font-bold shadow-sm ${examTagClass(item.tag)}`}
+                        >
                           {item.tag}
                         </span>
                         <span style={{ color: mutedText }}>{item.date}</span>
@@ -1519,7 +1534,7 @@ export default function StudentDashboard({
                           <button
                             type="button"
                             onClick={() => setSelectedCert(cert)}
-                            className="mt-1 px-4 py-1.5 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] font-bold"
+                            className="mt-1 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] font-bold shadow-sm"
                           >
                             {t.viewCertBtn}
                           </button>
@@ -1560,7 +1575,9 @@ export default function StudentDashboard({
                           alt={book.title}
                           className="w-full h-full object-cover"
                         />
-                        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#3D3019]/95 text-[#C69B42] border border-[#C69B42]/50 text-[10px] font-extrabold">
+                        <span
+                          className={`absolute top-3 left-3 px-2.5 py-1 rounded-full text-white text-[10px] font-extrabold shadow-md ${examTagClass(book.category)}`}
+                        >
                           {book.category || 'E-Book'}
                         </span>
                       </div>
@@ -1593,7 +1610,7 @@ export default function StudentDashboard({
                                   });
                                   bumpDashboard();
                                 }}
-                                className="px-3 py-1 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] font-bold shrink-0"
+                                className="px-3 py-1 rounded-full bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] font-bold shrink-0 shadow-sm"
                               >
                                 {t.viewFileBtn}
                               </button>
@@ -1623,7 +1640,9 @@ export default function StudentDashboard({
                     {t.quizzes.map((quiz) => (
                       <div key={quiz.id} style={subStyle} className="p-4 rounded-2xl border space-y-2.5">
                         <div className="flex items-center justify-between">
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#66603A] text-[#FFF8E9] font-bold text-[11px]">
+                          <span
+                            className={`px-2.5 py-0.5 rounded-full text-white font-bold text-[11px] shadow-sm ${examTagClass(quiz.examTag)}`}
+                          >
                             {quiz.examTag}
                           </span>
                           <span style={{ color: mutedText }} className="font-bold">
@@ -1662,7 +1681,7 @@ export default function StudentDashboard({
                               document.documentElement.requestFullscreen().catch(() => {});
                             }
                           }}
-                          className="px-4 py-1.5 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] font-bold"
+                          className="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] font-bold shadow-sm"
                         >
                           {t.startQuizBtn}
                         </button>
@@ -1998,7 +2017,7 @@ export default function StudentDashboard({
                         <button
                           type="button"
                           onClick={() => setQuizSubmitted(true)}
-                          className="px-5 py-2 rounded-full bg-[#3D3019] text-[#FFF8E9] font-bold"
+                          className="px-5 py-2 rounded-full bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] font-bold shadow-sm"
                         >
                           {t.submitQuizBtn}
                         </button>
@@ -2018,7 +2037,7 @@ export default function StudentDashboard({
                               document.documentElement.requestFullscreen().catch(() => {});
                             }
                           }}
-                          className="px-5 py-2 rounded-full bg-[#3D3019] text-[#FFF8E9] font-bold"
+                          className="px-5 py-2 rounded-full bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] font-bold shadow-sm"
                         >
                           {t.retakeQuizBtn}
                         </button>
@@ -2037,7 +2056,9 @@ export default function StudentDashboard({
                 {questionBanks.map((qb) => (
                   <div key={qb.id} style={subStyle} className="p-4 rounded-2xl border space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#66603A] text-[#FFF8E9] font-bold text-[11px]">
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-white font-bold text-[11px] shadow-sm ${examTagClass(qb.examTag)}`}
+                      >
                         {qb.examTag || 'Question Bank'}
                       </span>
                       <span style={{ color: mutedText }} className="font-bold">
@@ -2065,7 +2086,7 @@ export default function StudentDashboard({
                                   recordActivity(user.id, { type: 'note', title: qb.title, detail: f.name });
                                   bumpDashboard();
                                 }}
-                                className="px-3 py-1 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] font-bold"
+                                className="px-3 py-1 rounded-full bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] font-bold shadow-sm"
                               >
                                 {t.viewFileBtn}
                               </button>
@@ -2216,7 +2237,7 @@ export default function StudentDashboard({
               <button
                 type="button"
                 onClick={() => setPreviewFile(null)}
-                className="px-5 py-2 rounded-full bg-[#3D3019] text-[#FFF8E9] font-bold"
+                className="px-5 py-2 rounded-full bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] font-bold shadow-sm"
               >
                 {t.closeBtn}
               </button>
@@ -2261,7 +2282,7 @@ export default function StudentDashboard({
             <button
               type="button"
               onClick={() => setSelectedCert(null)}
-              className="px-5 py-2 rounded-full bg-[#3D3019] text-[#FFF8E9] text-xs font-bold"
+              className="px-5 py-2 rounded-full bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] text-xs font-bold shadow-sm"
             >
               {t.closeBtn}
             </button>

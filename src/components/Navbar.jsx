@@ -79,7 +79,7 @@ export default function Navbar({
       <button
         type="button"
         onClick={() => setNavVisible(true)}
-        className="fixed top-4 right-4 z-50 flex items-center gap-2 px-4 py-2 rounded-full bg-[#3D3019] hover:bg-[#4F3F23] text-[#FFF8E9] text-xs font-bold shadow-xl border border-[#C69B42] backdrop-blur-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C69B42]"
+        className="fixed top-4 right-4 z-50 flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] text-xs font-bold shadow-xl backdrop-blur-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C69B42]"
       >
         <Eye className="w-4 h-4 text-[#C69B42]" />
         <span>{t.showNav}</span>
@@ -110,7 +110,7 @@ export default function Navbar({
           }}
           className="flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C69B42] rounded-full pr-1"
         >
-          <div className="w-9 h-9 rounded-full bg-[#3D3019] text-[#C69B42] flex items-center justify-center border border-[#C69B42]/80 shadow-xs">
+          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#9c4a32] to-[#1f3a2e] text-[#f0d394] flex items-center justify-center shadow-sm">
             <BookOpen className="w-4 h-4" />
           </div>
           <span className="hidden md:inline font-serif font-bold text-sm lg:text-[15px] tracking-tight">
@@ -127,7 +127,7 @@ export default function Navbar({
             href="#home"
             onClick={(e) => handleSectionLink(e, 'home')}
             className={`px-3 py-1.5 rounded-full transition ${
-              activeRoute === 'home' ? 'bg-[#3D3019] text-[#FFF8E9]' : pillHover
+              activeRoute === 'home' ? 'bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] text-[#FFF8E9] shadow-sm' : pillHover
             }`}
           >
             {t.home}
@@ -141,7 +141,7 @@ export default function Navbar({
             }}
             className={`px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 transition ${
               activeRoute === 'news' || activeRoute === 'news-detail'
-                ? 'bg-[#3D3019] text-[#FFF8E9]'
+                ? 'bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] text-[#FFF8E9] shadow-sm'
                 : pillHover
             }`}
           >
@@ -183,7 +183,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => setLang(lang === 'en' ? 'mr' : 'en')}
-            className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-[#C69B42] hover:bg-[#B58932] text-[#2A200F] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3D3019]"
+            className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#e5b94e] to-[#C69B42] hover:brightness-110 text-[#2A200F] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3D3019]"
           >
             <Globe className="w-3.5 h-3.5" />
             <span>{lang === 'en' ? 'मराठी' : 'ENG'}</span>
@@ -235,7 +235,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => onOpenRegister('')}
-            className="hidden sm:inline-flex px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] border border-[#C69B42]/50 transition"
+            className="hidden sm:inline-flex px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] shadow-sm transition"
           >
             {t.register}
           </button>
@@ -286,7 +286,7 @@ export default function Navbar({
               onClick={(e) => handleSectionLink(e, 'home')}
               className={`px-3 py-2 rounded-xl border ${
                 activeRoute === 'home'
-                  ? 'bg-[#3D3019] text-[#FFF8E9] border-[#3D3019]'
+                  ? 'bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] text-[#FFF8E9] border-transparent'
                   : 'border-[#D9C8A5]/70'
               }`}
             >
@@ -301,7 +301,7 @@ export default function Navbar({
               }}
               className={`px-3 py-2 rounded-xl border flex items-center gap-1.5 ${
                 activeRoute === 'news' || activeRoute === 'news-detail'
-                  ? 'bg-[#3D3019] text-[#FFF8E9] border-[#3D3019]'
+                  ? 'bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] text-[#FFF8E9] border-transparent'
                   : 'border-[#D9C8A5]/70'
               }`}
             >
@@ -355,7 +355,7 @@ export default function Navbar({
                 setMobileMenuOpen(false);
                 onOpenRegister('');
               }}
-              className="flex-1 py-2 rounded-xl text-xs font-bold bg-[#3D3019] text-[#FFF8E9]"
+              className="flex-1 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] text-[#FFF8E9]"
             >
               {t.register}
             </button>

@@ -181,7 +181,7 @@ export default function StudentRegistrationForm({
         {/* Header */}
         <div className="flex items-start justify-between gap-3 border-b border-[#D9C8A5] dark:border-[#4D412A] pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#3D3019] text-[#C69B42] border border-[#C69B42]/60 flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#9c4a32] to-[#1f3a2e] text-[#f0d394] shadow-sm flex items-center justify-center shrink-0">
               <UserPlus className="w-5 h-5" />
             </div>
             <div>
@@ -201,9 +201,9 @@ export default function StudentRegistrationForm({
         </div>
 
         {submittedUser ? (
-          <div className="p-6 rounded-2xl border-2 border-[#66603A]/60 bg-[#66603A]/10 space-y-4 text-center">
-            <CheckCircle2 className="w-12 h-12 text-[#4F5832] dark:text-[#C69B42] mx-auto" />
-            <h3 className="font-serif text-lg font-bold text-[#3D3019] dark:text-[#E8C574]">
+          <div className="p-6 rounded-2xl border-2 border-[#2f8a5b]/50 bg-[#2f8a5b]/10 space-y-4 text-center">
+            <CheckCircle2 className="w-12 h-12 text-[#2f8a5b] mx-auto" />
+            <h3 className="font-serif text-lg font-bold text-[#1f3a2e] dark:text-[#E8C574]">
               Registration Verified & Saved!
             </h3>
             <p className="text-xs opacity-85">
@@ -218,7 +218,7 @@ export default function StudentRegistrationForm({
                   setSubmittedUser(null);
                   onClose();
                 }}
-                className="px-5 py-2.5 rounded-2xl bg-[#3D3019] text-[#FFF8E9] text-xs font-bold"
+                className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] text-[#FFF8E9] text-xs font-bold shadow-sm"
               >
                 Done
               </button>
@@ -273,7 +273,7 @@ export default function StudentRegistrationForm({
                       style={active ? undefined : inputStyle}
                       className={`px-3 py-2 rounded-2xl border text-left font-bold transition ${
                         active
-                          ? 'bg-[#3D3019] text-[#FFF8E9] border-[#C69B42]'
+                          ? 'bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] text-[#FFF8E9] border-transparent shadow-sm'
                           : 'hover:border-[#C69B42]'
                       }`}
                     >
@@ -300,7 +300,7 @@ export default function StudentRegistrationForm({
                     }}
                     className={`px-3 py-1 rounded-full text-[11px] font-bold border ${
                       form.idType === 'aadhaar'
-                        ? 'bg-[#C69B42] text-[#2A200F] border-[#C69B42]'
+                        ? 'bg-gradient-to-r from-[#e5b94e] to-[#C69B42] text-[#2A200F] border-transparent shadow-sm'
                         : 'border-[#D9C8A5] dark:border-[#4D412A]'
                     }`}
                   >
@@ -314,7 +314,7 @@ export default function StudentRegistrationForm({
                     }}
                     className={`px-3 py-1 rounded-full text-[11px] font-bold border ${
                       form.idType === 'masked_aadhaar'
-                        ? 'bg-[#C69B42] text-[#2A200F] border-[#C69B42]'
+                        ? 'bg-gradient-to-r from-[#e5b94e] to-[#C69B42] text-[#2A200F] border-transparent shadow-sm'
                         : 'border-[#D9C8A5] dark:border-[#4D412A]'
                     }`}
                   >
@@ -505,7 +505,7 @@ export default function StudentRegistrationForm({
               </button>
               <button
                 type="submit"
-                className="px-6 py-2.5 rounded-2xl bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] border border-[#C69B42]/60 font-extrabold flex items-center gap-2 transition"
+                className="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-[#9c4a32] to-[#1f3a2e] hover:brightness-110 text-[#FFF8E9] font-extrabold flex items-center gap-2 transition shadow-sm"
               >
                 <ShieldCheck className="w-4 h-4 text-[#C69B42]" />
                 <span>Verify & Register</span>
