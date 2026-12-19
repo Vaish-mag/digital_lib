@@ -1260,10 +1260,10 @@ export default function StudentDashboard({
       {/* Top Navbar for Student Dashboard */}
       <header
         style={panelStyle}
-        className="sticky top-0 z-30 border-b px-4 sm:px-[2%] py-2.5 flex items-center justify-between gap-3 shadow-xs backdrop-blur-md"
+        className="sticky top-0 z-30 border-b px-4 sm:px-[2%] py-3 flex items-center justify-between gap-3 shadow-xs backdrop-blur-md"
       >
         <div className="flex items-center gap-2.5 shrink-0">
-          <div className="w-9 h-9 rounded-2xl bg-[#101C2C] text-[#2E5C8A] flex items-center justify-center font-extrabold border border-[#2E5C8A]/70">
+          <div className="w-9 h-9 bg-[#101C2C] text-[#2E5C8A] flex items-center justify-center font-extrabold border border-[#2E5C8A]/70" style={{ borderRadius: '0.9rem 0.9rem 0.9rem 0' }}>
             <BookOpen className="w-4 h-4" />
           </div>
           <span style={{ color: accentText }} className="font-serif text-sm font-bold">
@@ -1271,7 +1271,7 @@ export default function StudentDashboard({
           </span>
         </div>
 
-        <nav className="hidden xl:flex items-center gap-1.5 text-xs">
+        <nav className="hidden xl:flex items-center gap-6 text-xs">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeNav === item.id;
@@ -1283,10 +1283,8 @@ export default function StudentDashboard({
                   setActiveNav(item.id);
                   if (item.id === 'current-affairs') setCaSubTab('affairs');
                 }}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-bold transition ${
-                  isActive
-                    ? 'bg-gradient-to-r from-[#4F7861] to-[#10263F] text-white shadow-sm'
-                    : 'hover:bg-[#101C2C]/10'
+                className={`underline-grow flex items-center gap-1.5 py-1 font-bold transition ${
+                  isActive ? 'text-[#4F7861] dark:text-[#2E5C8A]' : 'opacity-70 hover:opacity-100'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -1296,11 +1294,11 @@ export default function StudentDashboard({
           })}
         </nav>
 
-        <div className="flex items-center gap-2 shrink-0 text-xs">
+        <div className="flex items-center gap-3 shrink-0 text-xs">
           <button
             type="button"
             onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#2E5C8A] to-[#2E5C8A] hover:brightness-110 text-[#081322] font-extrabold transition shadow-sm"
+            className="underline-grow flex items-center gap-1 font-extrabold"
           >
             <Globe className="w-3.5 h-3.5" />
             <span>{lang === 'en' ? 'हिंदी' : 'ENG'}</span>
@@ -1310,7 +1308,7 @@ export default function StudentDashboard({
             type="button"
             onClick={() => setDarkMode(!darkMode)}
             style={{ borderColor: dividerColor }}
-            className="p-2 rounded-full border hover:border-[#2E5C8A] transition"
+            className="p-2 border hover:border-[#2E5C8A] transition"
             title="Toggle Theme"
           >
             {darkMode ? (
@@ -1323,7 +1321,7 @@ export default function StudentDashboard({
           <button
             type="button"
             onClick={onLogout}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#c14545] to-[#7F1D1D] hover:brightness-110 text-[#FFFFFF] font-bold transition shadow-sm"
+            className="underline-grow flex items-center gap-1 font-bold text-[#991B1B]"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>{t.logout}</span>
@@ -1335,17 +1333,20 @@ export default function StudentDashboard({
       <div className="flex-1 flex flex-col lg:flex-row">
         <aside
           style={panelStyle}
-          className="w-full lg:w-72 border-b lg:border-b-0 lg:border-r p-4 flex flex-col justify-between shrink-0"
+          className="w-full lg:w-80 border-b lg:border-b-0 lg:border-r p-6 flex flex-col justify-between shrink-0"
         >
-          <div className="space-y-4">
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-[#4F7861] via-[#081322] to-[#10263F] text-[#FFFFFF] border border-[#2E5C8A]/60 shadow-md">
-              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#8CB4DE]">
+          <div className="space-y-8">
+            <div
+              className="p-5 bg-gradient-to-br from-[#4F7861] via-[#081322] to-[#10263F] text-[#FFFFFF] border border-[#2E5C8A]/60 shadow-md"
+              style={{ borderRadius: '1.75rem 1.75rem 1.75rem 0' }}
+            >
+              <div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#A8C4AE]">
                 {t.portalTag}
               </div>
-              <div className="font-serif text-base font-bold mt-1 text-[#FFFFFF]">{user.name}</div>
+              <div className="font-serif text-lg font-bold mt-1 text-[#FFFFFF]">{user.name}</div>
             </div>
 
-            <nav className="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0 text-xs khadi-scrollbar">
+            <nav className="flex lg:flex-col gap-1 overflow-x-auto pb-1 lg:pb-0 text-xs khadi-scrollbar">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeNav === item.id;
@@ -1357,13 +1358,13 @@ export default function StudentDashboard({
                       setActiveNav(item.id);
                       if (item.id === 'current-affairs') setCaSubTab('affairs');
                     }}
-                    className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl font-bold whitespace-nowrap transition ${
+                    className={`flex items-center gap-3 px-3 py-3 font-bold whitespace-nowrap transition border-l-2 ${
                       isActive
-                        ? 'bg-gradient-to-r from-[#4F7861] to-[#10263F] text-[#FFFFFF] shadow-sm'
-                        : 'hover:bg-[#101C2C]/10'
+                        ? 'border-l-[#2E5C8A] text-[#2E5C8A]'
+                        : 'border-l-transparent opacity-70 hover:opacity-100 hover:border-l-[#4F7861]'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#2E5C8A]' : ''}`} />
+                    <Icon className="w-4 h-4 shrink-0" />
                     <span>{item.label}</span>
                   </button>
                 );
@@ -1372,20 +1373,17 @@ export default function StudentDashboard({
           </div>
         </aside>
 
-        <main className="flex-1 p-4 sm:p-[2%] space-y-6">
+        <main className="flex-1 p-6 sm:p-10 space-y-8">
           {/* Welcome Card with Name & Student ID */}
-          <div
-            style={panelStyle}
-            className="rounded-3xl border p-5 flex flex-wrap items-center justify-between gap-4 shadow-sm"
-          >
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b" style={{ borderColor: dividerColor }}>
             <div className="space-y-1">
               <div
                 style={{ color: accentText }}
-                className="text-xs font-extrabold uppercase tracking-wider"
+                className="text-xs font-extrabold uppercase tracking-[0.2em]"
               >
                 {t.welcome}
               </div>
-              <h1 className="font-serif text-xl sm:text-2xl font-bold">{user.name}</h1>
+              <h1 className="font-serif text-2xl sm:text-3xl font-bold">{user.name}</h1>
               <p style={{ color: mutedText }} className="text-xs font-semibold">
                 {t.studentIdPrefix}: {user.id} • {t.subtitle}
               </p>
@@ -1395,7 +1393,7 @@ export default function StudentDashboard({
               <button
                 type="button"
                 onClick={openCurrentAffairsCertificates}
-                className="px-4 py-2 rounded-full bg-gradient-to-r from-[#2E5C8A] to-[#2E5C8A] hover:brightness-110 text-[#081322] font-extrabold flex items-center gap-1.5 transition shadow-sm"
+                className="px-4 py-2.5 bg-[#2E5C8A] hover:bg-[#101C2C] text-[#FFFFFF] font-extrabold flex items-center gap-1.5 transition"
               >
                 <Award className="w-3.5 h-3.5" />
                 <span>
