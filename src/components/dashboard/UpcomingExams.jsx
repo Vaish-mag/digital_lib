@@ -18,11 +18,11 @@ export default function UpcomingExams({ lang, theme, selectedExam }) {
     <div style={panelStyle} className="rounded-3xl border p-5 space-y-3 shadow-sm text-xs">
       <h2 className="font-serif text-lg font-bold flex items-center gap-2">
         <CalendarClock className="w-4 h-4" style={{ color: 'var(--edb-terracotta)' }} />
-        {lang === 'mr' ? 'आगामी परीक्षा स्मरणपत्रे' : 'Upcoming Examination Reminders'}
+        {lang === 'hi' ? 'आगामी परीक्षा अनुस्मारक' : 'Upcoming Examination Reminders'}
       </h2>
       <p style={{ color: mutedText }} className="font-medium -mt-2">
-        {lang === 'mr'
-          ? 'उदाहरणादाखल तारखा — अधिकृत वेळापत्रकासाठी संबंधित परीक्षा मंडळाची वेबसाइट तपासा.'
+        {lang === 'hi'
+          ? 'उदाहरणात्मक तिथियां — पुष्टि किए गए कार्यक्रम के लिए संबंधित परीक्षा बोर्ड की वेबसाइट देखें।'
           : 'Illustrative dates — check the official exam body website for confirmed schedules.'}
       </p>
 
@@ -42,7 +42,7 @@ export default function UpcomingExams({ lang, theme, selectedExam }) {
             </div>
             <div className="text-right shrink-0">
               <div className="font-serif font-bold">
-                {new Date(item.date).toLocaleDateString(lang === 'mr' ? 'mr-IN' : 'en-IN', {
+                {new Date(item.date).toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', {
                   day: '2-digit',
                   month: 'short',
                   year: 'numeric',

@@ -4,10 +4,10 @@ import { getQuizStats } from '../../services/dashboardService';
 import { MiniBarChart, MiniLineChart, MiniDonut } from './charts';
 
 const RANGES = [
-  { key: '7d', labelEn: 'Last 7 days', labelMr: 'मागील ७ दिवस' },
-  { key: '30d', labelEn: 'Last 30 days', labelMr: 'मागील ३० दिवस' },
-  { key: '3m', labelEn: 'Last 3 months', labelMr: 'मागील ३ महिने' },
-  { key: 'all', labelEn: 'All time', labelMr: 'सर्व कालावधी' },
+  { key: '7d', labelEn: 'Last 7 days', labelHi: 'पिछले 7 दिन' },
+  { key: '30d', labelEn: 'Last 30 days', labelHi: 'पिछले 30 दिन' },
+  { key: '3m', labelEn: 'Last 3 months', labelHi: 'पिछले 3 महीने' },
+  { key: 'all', labelEn: 'All time', labelHi: 'सभी समय' },
 ];
 
 export default function QuizAnalytics({ studentId, lang, theme, refreshKey }) {
@@ -19,19 +19,19 @@ export default function QuizAnalytics({ studentId, lang, theme, refreshKey }) {
   const stats = useMemo(() => getQuizStats(studentId, range), [studentId, range, refreshKey]);
 
   const t = {
-    heading: lang === 'mr' ? 'क्विझ कामगिरी विश्लेषण' : 'Quiz & Examination Performance',
-    attempted: lang === 'mr' ? 'एकूण प्रयत्न' : 'Quizzes Attempted',
-    avg: lang === 'mr' ? 'सरासरी गुण' : 'Average Score',
-    highest: lang === 'mr' ? 'सर्वोच्च गुण' : 'Highest Score',
-    accuracy: lang === 'mr' ? 'एकूण अचूकता' : 'Overall Accuracy',
-    perfOverTime: lang === 'mr' ? 'कामगिरी कालांतराने' : 'Performance Over Time',
-    subjectWise: lang === 'mr' ? 'विषयनिहाय अचूकता' : 'Subject-wise Accuracy',
-    correctSplit: lang === 'mr' ? 'बरोबर वि चूक' : 'Correct vs Incorrect',
-    weekly: lang === 'mr' ? 'साप्ताहिक सहभाग' : 'Weekly Quiz Participation',
-    recent: lang === 'mr' ? 'अलीकडील प्रयत्न' : 'Recent Quiz Attempts',
-    noData: lang === 'mr' ? 'अद्याप कोणतीही क्विझ दिलेली नाही.' : 'No quizzes attempted yet in this range.',
-    viewResult: lang === 'mr' ? 'निकाल पहा' : 'View Result',
-    weakAreas: lang === 'mr' ? 'कमकुवत क्षेत्रे' : 'Weak Areas & Improvement',
+    heading: lang === 'hi' ? 'क्विज़ प्रदर्शन विश्लेषण' : 'Quiz & Examination Performance',
+    attempted: lang === 'hi' ? 'कुल प्रयास' : 'Quizzes Attempted',
+    avg: lang === 'hi' ? 'औसत स्कोर' : 'Average Score',
+    highest: lang === 'hi' ? 'सर्वोच्च स्कोर' : 'Highest Score',
+    accuracy: lang === 'hi' ? 'कुल सटीकता' : 'Overall Accuracy',
+    perfOverTime: lang === 'hi' ? 'समय के साथ प्रदर्शन' : 'Performance Over Time',
+    subjectWise: lang === 'hi' ? 'विषयवार सटीकता' : 'Subject-wise Accuracy',
+    correctSplit: lang === 'hi' ? 'सही बनाम गलत' : 'Correct vs Incorrect',
+    weekly: lang === 'hi' ? 'साप्ताहिक भागीदारी' : 'Weekly Quiz Participation',
+    recent: lang === 'hi' ? 'हाल के प्रयास' : 'Recent Quiz Attempts',
+    noData: lang === 'hi' ? 'इस अवधि में अभी तक कोई क्विज़ नहीं दी गई है।' : 'No quizzes attempted yet in this range.',
+    viewResult: lang === 'hi' ? 'परिणाम देखें' : 'View Result',
+    weakAreas: lang === 'hi' ? 'कमज़ोर क्षेत्र' : 'Weak Areas & Improvement',
   };
 
   return (
@@ -50,7 +50,7 @@ export default function QuizAnalytics({ studentId, lang, theme, refreshKey }) {
               style={range === r.key ? { backgroundColor: 'var(--edb-terracotta)', color: '#FFF8E9' } : innerRowStyle}
               className="px-3 py-1 rounded-full border font-bold text-[11px]"
             >
-              {lang === 'mr' ? r.labelMr : r.labelEn}
+              {lang === 'hi' ? r.labelHi : r.labelEn}
             </button>
           ))}
         </div>
@@ -112,8 +112,8 @@ export default function QuizAnalytics({ studentId, lang, theme, refreshKey }) {
               <div className="font-bold">{t.weakAreas}</div>
               {stats.weakSubjects.map((s) => (
                 <p key={s.subject} style={{ color: mutedText }} className="font-medium">
-                  {lang === 'mr'
-                    ? `${s.subject} मधील तुमची अचूकता सध्या ${s.accuracy}% आहे. संबंधित विषय पुन्हा वाचा.`
+                  {lang === 'hi'
+                    ? `${s.subject} में आपकी सटीकता अभी ${s.accuracy}% है। इस विषय को दोबारा पढ़ें।`
                     : `Your accuracy in ${s.subject} is currently ${s.accuracy}%. Consider revising this topic.`}
                 </p>
               ))}
@@ -135,7 +135,7 @@ export default function QuizAnalytics({ studentId, lang, theme, refreshKey }) {
                       <div className="font-bold truncate">{a.title}</div>
                       <div style={{ color: mutedText }} className="font-medium">
                         {a.examTag} ·{' '}
-                        {new Date(a.submittedAt).toLocaleDateString(lang === 'mr' ? 'mr-IN' : 'en-IN', {
+                        {new Date(a.submittedAt).toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', {
                           day: '2-digit',
                           month: 'short',
                         })}{' '}
@@ -154,10 +154,10 @@ export default function QuizAnalytics({ studentId, lang, theme, refreshKey }) {
                       <table className="w-full text-[11px] border-collapse">
                         <thead>
                           <tr style={{ color: mutedText }} className="text-left">
-                            <th className="py-1 pr-2 font-bold">{lang === 'mr' ? 'विषय' : 'Subject'}</th>
-                            <th className="py-1 px-2 font-bold text-center">{lang === 'mr' ? 'एकूण' : 'Total'}</th>
-                            <th className="py-1 px-2 font-bold text-center">{lang === 'mr' ? 'बरोबर' : 'Correct'}</th>
-                            <th className="py-1 pl-2 font-bold text-center">{lang === 'mr' ? 'चूक' : 'Incorrect'}</th>
+                            <th className="py-1 pr-2 font-bold">{lang === 'hi' ? 'विषय' : 'Subject'}</th>
+                            <th className="py-1 px-2 font-bold text-center">{lang === 'hi' ? 'कुल' : 'Total'}</th>
+                            <th className="py-1 px-2 font-bold text-center">{lang === 'hi' ? 'सही' : 'Correct'}</th>
+                            <th className="py-1 pl-2 font-bold text-center">{lang === 'hi' ? 'गलत' : 'Incorrect'}</th>
                           </tr>
                         </thead>
                         <tbody>

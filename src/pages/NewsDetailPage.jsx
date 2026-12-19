@@ -35,22 +35,22 @@ const DETAIL_TEXT = {
     noDesc:
       'Summary preview is not supplied by the feed for this item. Please visit the original publisher link below to read the full report.',
   },
-  mr: {
-    backNews: 'सर्व बातम्यांकडे परत जा',
-    backHome: 'मुख्यपृष्ठ',
-    readOriginal: 'मूळ बातमी वाचा (Read Original Article)',
-    publishedOn: 'प्रसिद्धी दिनांक',
+  hi: {
+    backNews: 'सभी समाचार पर वापस जाएं',
+    backHome: 'मुख्य पृष्ठ',
+    readOriginal: 'मूल समाचार पढ़ें (Read Original Article)',
+    publishedOn: 'प्रकाशन तिथि',
     sourceLabel: 'प्रकाशक / स्रोत',
-    authorLabel: 'लेखक / कक्ष',
+    authorLabel: 'लेखक / डेस्क',
     copyrightNote:
-      'एज्युभारत परीक्षेच्या तयारीसाठी अधिकृत शीर्षक आणि संक्षिप्त सारांश दाखवते. संपूर्ण लेख मूळ प्रकाशकाच्या संकेतस्थळावर वाचण्यासाठी खालील लिंक वापरा.',
-    relatedHeading: 'इतर चालू घडामोडी बातम्या',
-    notFoundTitle: 'बातमी उपलब्ध नाही',
+      'एजुभारत परीक्षा की तैयारी के लिए सत्यापित शीर्षक और संक्षिप्त सारांश दिखाता है। पूरा लेख मूल प्रकाशक की वेबसाइट पर पढ़ने के लिए नीचे दिए गए लिंक का उपयोग करें।',
+    relatedHeading: 'अन्य करेंट अफेयर्स समाचार',
+    notFoundTitle: 'समाचार उपलब्ध नहीं',
     notFoundDesc:
-      'निवडलेल्या बातमीचा तपशील सत्रात उपलब्ध नाही. ताज्या चालू घडामोडी पाहण्यासाठी मुख्य बातम्या विभागात जा.',
-    browseAll: 'सर्व बातम्या पहा',
+      'चुने गए समाचार का विवरण इस सत्र में उपलब्ध नहीं है। ताज़ा करेंट अफेयर्स देखने के लिए मुख्य समाचार विभाग में जाएं।',
+    browseAll: 'सभी समाचार देखें',
     noDesc:
-      'या बातमीचा संक्षिप्त सारांश फीडमध्ये उपलब्ध नाही. संपूर्ण बातमी वाचण्यासाठी खालील मूळ प्रकाशक लिंकवर क्लिक करा.',
+      'इस समाचार का संक्षिप्त सारांश फ़ीड में उपलब्ध नहीं है। पूरा समाचार पढ़ने के लिए नीचे दिए गए मूल प्रकाशक लिंक पर क्लिक करें।',
   },
 };
 
@@ -78,7 +78,7 @@ export default function NewsDetailPage({
   const getCategoryLabel = (catId) => {
     const found = NEWS_CATEGORIES.find((c) => c.id === catId);
     if (!found) return catId || 'Current Affairs';
-    return lang === 'mr' ? found.labelMr : found.label;
+    return lang === 'hi' ? found.labelHi : found.label;
   };
 
   const cardSurface = darkMode
@@ -178,7 +178,7 @@ export default function NewsDetailPage({
                     {getCategoryLabel(article.examCategory)}
                   </span>
                   <span className="px-3 py-1 rounded-full border border-[#D9C8A5] dark:border-[#4D412A]">
-                    {article.language === 'mr' ? 'मराठी' : 'English'}
+                    {article.language === 'hi' ? 'हिंदी' : 'English'}
                   </span>
                 </div>
 

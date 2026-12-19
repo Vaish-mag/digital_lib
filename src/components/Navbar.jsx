@@ -28,19 +28,19 @@ const NAV_LABELS = {
     showNav: 'Show Nav',
     notifications: 'Notification Centre',
   },
-  mr: {
-    brand: 'एज्युभारत डिजिटल ग्रंथालय व LMS',
-    brandShort: 'एज्युभारत',
-    home: 'मुख्यपृष्ठ',
-    news: 'बातम्या',
-    about: 'माहिती',
-    courses: 'अभ्यासक्रम व परीक्षा',
-    library: 'ग्रंथालय',
-    testSeries: 'चाचणी मालिका',
+  hi: {
+    brand: 'एजुभारत डिजिटल पुस्तकालय एवं LMS',
+    brandShort: 'एजुभारत',
+    home: 'मुख्य पृष्ठ',
+    news: 'समाचार',
+    about: 'जानकारी',
+    courses: 'पाठ्यक्रम व परीक्षा',
+    library: 'पुस्तकालय',
+    testSeries: 'टेस्ट सीरीज',
     login: 'लॉगिन',
-    register: 'नोंदणी',
-    hideNav: 'लपवा',
-    showNav: 'नेव्हरबार दाखवा',
+    register: 'पंजीकरण',
+    hideNav: 'छुपाएं',
+    showNav: 'नेवबार दिखाएं',
     notifications: 'सूचना केंद्र',
   },
 };
@@ -182,11 +182,11 @@ export default function Navbar({
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
-            onClick={() => setLang(lang === 'en' ? 'mr' : 'en')}
+            onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
             className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#16B364] to-[#16B364] hover:brightness-110 text-[#07120C] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0C1A12]"
           >
             <Globe className="w-3.5 h-3.5" />
-            <span>{lang === 'en' ? 'मराठी' : 'ENG'}</span>
+            <span>{lang === 'en' ? 'हिंदी' : 'ENG'}</span>
           </button>
 
           <a

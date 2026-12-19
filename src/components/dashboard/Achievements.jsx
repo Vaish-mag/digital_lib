@@ -10,7 +10,7 @@ export default function Achievements({ achievements, lang, theme }) {
       <div className="flex items-center justify-between">
         <h2 className="font-serif text-lg font-bold flex items-center gap-2">
           <Trophy className="w-4 h-4" style={{ color: 'var(--edb-gold)' }} />
-          {lang === 'mr' ? 'यश व सातत्य' : 'Achievements & Learning Streaks'}
+          {lang === 'hi' ? 'उपलब्धियां व निरंतरता' : 'Achievements & Learning Streaks'}
         </h2>
         <span style={{ color: mutedText }} className="font-bold">
           {earnedCount}/{achievements.length}

@@ -21,14 +21,14 @@ export default function StudentProfileCard({ user, lang, theme, onUpdateProfile 
     .toUpperCase();
 
   const t = {
-    viewProfile: lang === 'mr' ? 'प्रोफाइल पहा' : 'View Profile',
-    editProfile: lang === 'mr' ? 'प्रोफाइल संपादित करा' : 'Edit Profile',
-    changePic: lang === 'mr' ? 'चित्र बदला' : 'Change Picture',
-    manageExams: lang === 'mr' ? 'परीक्षा अद्ययावत करा' : 'Update Exam',
-    settings: lang === 'mr' ? 'सेटिंग्ज' : 'Settings',
-    save: lang === 'mr' ? 'जतन करा' : 'Save Changes',
-    cancel: lang === 'mr' ? 'रद्द करा' : 'Cancel',
-    completeProfile: lang === 'mr' ? 'प्रोफाइल पूर्ण करा' : 'Complete your profile',
+    viewProfile: lang === 'hi' ? 'प्रोफाइल देखें' : 'View Profile',
+    editProfile: lang === 'hi' ? 'प्रोफाइल संपादित करें' : 'Edit Profile',
+    changePic: lang === 'hi' ? 'तस्वीर बदलें' : 'Change Picture',
+    manageExams: lang === 'hi' ? 'परीक्षा अपडेट करें' : 'Update Exam',
+    settings: lang === 'hi' ? 'सेटिंग्स' : 'Settings',
+    save: lang === 'hi' ? 'परिवर्तन सहेजें' : 'Save Changes',
+    cancel: lang === 'hi' ? 'रद्द करें' : 'Cancel',
+    completeProfile: lang === 'hi' ? 'अपनी प्रोफाइल पूरी करें' : 'Complete your profile',
   };
 
   const handleSave = () => {
@@ -48,7 +48,7 @@ export default function StudentProfileCard({ user, lang, theme, onUpdateProfile 
         <div className="min-w-0">
           <div className="font-serif text-lg font-bold truncate">{user?.name || t.completeProfile}</div>
           <div style={{ color: mutedText }} className="font-bold">
-            {lang === 'mr' ? 'विद्यार्थी ओळख क्रमांक' : 'Student ID'}: {user?.id || '—'}
+            {lang === 'hi' ? 'छात्र पहचान क्रमांक' : 'Student ID'}: {user?.id || '—'}
           </div>
         </div>
       </div>
@@ -65,9 +65,9 @@ export default function StudentProfileCard({ user, lang, theme, onUpdateProfile 
         <div className="flex items-center gap-2 p-3" style={{ borderColor: dividerColor }}>
           <CalendarDays className="w-3.5 h-3.5 shrink-0" style={{ color: mutedText }} />
           <span>
-            {lang === 'mr' ? 'सदस्य' : 'Member since'}:{' '}
+            {lang === 'hi' ? 'सदस्य' : 'Member since'}:{' '}
             {user?.registeredAt
-              ? new Date(user.registeredAt).toLocaleDateString(lang === 'mr' ? 'mr-IN' : 'en-IN', {
+              ? new Date(user.registeredAt).toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', {
                   day: '2-digit',
                   month: 'short',
                   year: 'numeric',
@@ -129,7 +129,7 @@ export default function StudentProfileCard({ user, lang, theme, onUpdateProfile 
 
             <div className="space-y-3">
               <div>
-                <label className="font-bold block mb-1">{lang === 'mr' ? 'पूर्ण नाव' : 'Full Name'}</label>
+                <label className="font-bold block mb-1">{lang === 'hi' ? 'पूरा नाम' : 'Full Name'}</label>
                 <input
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
@@ -138,7 +138,7 @@ export default function StudentProfileCard({ user, lang, theme, onUpdateProfile 
                 />
               </div>
               <div>
-                <label className="font-bold block mb-1">{lang === 'mr' ? 'ईमेल' : 'Email'}</label>
+                <label className="font-bold block mb-1">{lang === 'hi' ? 'ईमेल' : 'Email'}</label>
                 <input
                   type="email"
                   value={form.email}
@@ -149,7 +149,7 @@ export default function StudentProfileCard({ user, lang, theme, onUpdateProfile 
               </div>
               <div>
                 <label className="font-bold block mb-1">
-                  {lang === 'mr' ? 'निवडलेली परीक्षा' : 'Selected Examination'}
+                  {lang === 'hi' ? 'चयनित परीक्षा' : 'Selected Examination'}
                 </label>
                 <input
                   value={form.selectedExam}

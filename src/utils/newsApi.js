@@ -2,22 +2,22 @@
 // Calls only our secure backend endpoint `/api/news` (never NewsData directly).
 
 export const NEWS_CATEGORIES = [
-  { id: 'all', label: 'All', labelMr: 'सर्व' },
-  { id: 'national', label: 'National', labelMr: 'राष्ट्रीय' },
-  { id: 'international', label: 'International', labelMr: 'आंतरराष्ट्रीय' },
-  { id: 'economy', label: 'Economy', labelMr: 'अर्थव्यवस्था' },
-  { id: 'banking', label: 'Banking', labelMr: 'बँकिंग' },
-  { id: 'science-tech', label: 'Science & Technology', labelMr: 'विज्ञान व तंत्रज्ञान' },
-  { id: 'defence', label: 'Defence', labelMr: 'संरक्षण' },
-  { id: 'environment', label: 'Environment', labelMr: 'पर्यावरण' },
-  { id: 'maharashtra', label: 'Maharashtra', labelMr: 'महाराष्ट्र' },
-  { id: 'education', label: 'Education', labelMr: 'शिक्षण' },
+  { id: 'all', label: 'All', labelHi: 'सभी' },
+  { id: 'national', label: 'National', labelHi: 'राष्ट्रीय' },
+  { id: 'international', label: 'International', labelHi: 'अंतरराष्ट्रीय' },
+  { id: 'economy', label: 'Economy', labelHi: 'अर्थव्यवस्था' },
+  { id: 'banking', label: 'Banking', labelHi: 'बैंकिंग' },
+  { id: 'science-tech', label: 'Science & Technology', labelHi: 'विज्ञान व प्रौद्योगिकी' },
+  { id: 'defence', label: 'Defence', labelHi: 'रक्षा' },
+  { id: 'environment', label: 'Environment', labelHi: 'पर्यावरण' },
+  { id: 'maharashtra', label: 'Maharashtra', labelHi: 'महाराष्ट्र' },
+  { id: 'education', label: 'Education', labelHi: 'शिक्षा' },
 ];
 
 export const NEWS_LANGUAGES = [
   { id: 'all', label: 'All Languages', short: 'All' },
   { id: 'en', label: 'English', short: 'EN' },
-  { id: 'mr', label: 'मराठी', short: 'मराठी' },
+  { id: 'hi', label: 'हिंदी', short: 'हिंदी' },
 ];
 
 const CLIENT_CACHE_TTL_MS = 5 * 60 * 1000;
@@ -39,7 +39,7 @@ export function formatPublishedDate(isoString, uiLang = 'en') {
   const date = new Date(isoString);
   if (Number.isNaN(date.getTime())) return '';
   try {
-    return new Intl.DateTimeFormat(uiLang === 'mr' ? 'mr-IN' : 'en-IN', {
+    return new Intl.DateTimeFormat(uiLang === 'hi' ? 'hi-IN' : 'en-IN', {
       day: '2-digit',
       month: 'short',
       year: 'numeric',

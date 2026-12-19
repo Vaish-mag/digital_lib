@@ -9,9 +9,9 @@ export default function StudyPlanner({ goals, streak, lang, theme, onToggle, onA
   const pct = goals.length ? Math.round((completed / goals.length) * 100) : 0;
 
   const t = {
-    heading: lang === 'mr' ? "आजची अभ्यास उद्दिष्टे" : "Today's Study Goals",
-    add: lang === 'mr' ? 'नवीन उद्दिष्ट जोडा' : 'Add a goal',
-    streak: lang === 'mr' ? 'दिवसांची सलगता' : 'day streak',
+    heading: lang === 'hi' ? "आज के अध्ययन लक्ष्य" : "Today's Study Goals",
+    add: lang === 'hi' ? 'नया लक्ष्य जोड़ें' : 'Add a goal',
+    streak: lang === 'hi' ? 'दिनों की लगातार' : 'day streak',
   };
 
   const handleAdd = () => {

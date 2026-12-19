@@ -10,7 +10,7 @@ const EXCLUDED_NEWS_CATEGORIES = ['entertainment', 'lifestyle', 'food', 'tourism
 
 const JUNK_TITLE_PATTERNS = [
   /\b(bollywood|celebrity|gossip|horoscope|astrology|zodiac|bigg boss|box office|trailer|actress|actor|wedding photos|fashion week|viral video|meme|ipl fantasy|dream11|betting|promo code|sponsored)\b/i,
-  /(राशीभविष्य|मनोरंजन|बॉलीवूड|चित्रपट|मालिका|अभिनेता|अभिनेत्री|बिग बॉस|लग्नसोहळा|व्हायरल व्हिडिओ)/i,
+  /(राशिफल|मनोरंजन|बॉलीवुड|फिल्म समीक्षा|धारावाहिक|अभिनेता|अभिनेत्री|बिग बॉस|शादी समारोह|वायरल वीडियो)/i,
 ];
 
 export const CATEGORY_MAP = {
@@ -106,7 +106,7 @@ function sanitizeHttpUrl(rawUrl) {
 
 function normalizeLanguage(langValue) {
   const s = String(langValue || '').trim().toLowerCase();
-  if (s === 'mr' || s === 'marathi') return 'mr';
+  if (s === 'hi' || s === 'hindi') return 'hi';
   if (s === 'en' || s === 'english') return 'en';
   return s || 'en';
 }
@@ -120,28 +120,28 @@ function inferExamCategory(rawCategories = [], title = '', description = '', req
     .filter(Boolean)
     .map((c) => String(c).toLowerCase());
 
-  if (/\b(maharashtra|mumbai|pune|nagpur|nashik|mpsc|sahyadri|vidarbha|konkan|मराठी|महाराष्ट्र|मुंबई|पुणे)\b/i.test(text)) {
+  if (/\b(maharashtra|mumbai|pune|nagpur|nashik|mpsc|sahyadri|vidarbha|konkan|महाराष्ट्र|मुंबई|पुणे)\b/i.test(text)) {
     return 'maharashtra';
   }
-  if (/\b(rbi|bank|banking|sebi|nabard|repo rate|monetary policy|sbi|ibps|बँक|रिझर्व्ह बँक|पतधोरण)\b/i.test(text)) {
+  if (/\b(rbi|bank|banking|sebi|nabard|repo rate|monetary policy|sbi|ibps|बैंक|रिज़र्व बैंक|मौद्रिक नीति)\b/i.test(text)) {
     return 'banking';
   }
-  if (/\b(defence|army|navy|air force|drdo|missile|tejas|iaf|cds|nda|लष्कर|संरक्षण|नौदल|वायुदल)\b/i.test(text)) {
+  if (/\b(defence|army|navy|air force|drdo|missile|tejas|iaf|cds|nda|सेना|रक्षा|नौसेना|वायुसेना)\b/i.test(text)) {
     return 'defence';
   }
-  if (cats.includes('environment') || /\b(climate|forest|biodiversity|wildlife|carbon|renewable|पर्यावरण|हवामान)\b/i.test(text)) {
+  if (cats.includes('environment') || /\b(climate|forest|biodiversity|wildlife|carbon|renewable|पर्यावरण|जलवायु)\b/i.test(text)) {
     return 'environment';
   }
-  if (cats.includes('science') || cats.includes('technology') || /\b(isro|space|satellite|ai|quantum|research|अवकाश|विज्ञान|तंत्रज्ञान)\b/i.test(text)) {
+  if (cats.includes('science') || cats.includes('technology') || /\b(isro|space|satellite|ai|quantum|research|अंतरिक्ष|विज्ञान|प्रौद्योगिकी)\b/i.test(text)) {
     return 'science-tech';
   }
-  if (cats.includes('education') || /\b(upsc|ssc|exam|ugc|ncert|university|scholarship|परीक्षा|शिक्षण|विद्यापीठ)\b/i.test(text)) {
+  if (cats.includes('education') || /\b(upsc|ssc|exam|ugc|ncert|university|scholarship|परीक्षा|शिक्षा|विश्वविद्यालय)\b/i.test(text)) {
     return 'education';
   }
-  if (cats.includes('business') || /\b(economy|gdp|inflation|budget|gst|export|fiscal|अर्थव्यवस्था|जीडीपी|अर्थसंकल्प)\b/i.test(text)) {
+  if (cats.includes('business') || /\b(economy|gdp|inflation|budget|gst|export|fiscal|अर्थव्यवस्था|जीडीपी|बजट)\b/i.test(text)) {
     return 'economy';
   }
-  if (cats.includes('world') || /\b(un|g20|brics|bilateral|summit|foreign|treaty|आंतरराष्ट्रीय|परराष्ट्र)\b/i.test(text)) {
+  if (cats.includes('world') || /\b(un|g20|brics|bilateral|summit|foreign|treaty|अंतरराष्ट्रीय|विदेश)\b/i.test(text)) {
     return 'international';
   }
   return 'national';
@@ -275,17 +275,17 @@ function getDynamicFallbackArticles({ category = 'all', lang = 'all', q = '' }) 
       source: { name: 'PIB India Reference', url: 'https://www.pib.gov.in/', icon_url: null },
     },
     {
-      id: 'fb-maharashtra-mr-1',
-      title: 'महाराष्ट्र शासन प्रशासनिक सुधारणा, जलसंधारण व पायाभूत सुविधा प्रकल्पांचा आढावा',
+      id: 'fb-maharashtra-hi-1',
+      title: 'महाराष्ट्र सरकार की प्रशासनिक सुधार, जल संरक्षण एवं अवसंरचना परियोजनाओं की समीक्षा',
       meta_description:
-        'MPSC राज्यसेवा व गट-ब/क परीक्षांसाठी उपयुक्त महाराष्ट्रातील महत्त्वाचे धोरणात्मक निर्णय, जिल्हास्तरीय विकास प्रकल्प आणि कृषी उपक्रम.',
+        'MPSC राज्यसेवा और समूह-ब/क परीक्षाओं के लिए उपयोगी महाराष्ट्र के महत्वपूर्ण नीतिगत निर्णय, जिला-स्तरीय विकास परियोजनाएं और कृषि पहलें।',
       url: 'https://maharashtratimes.com/',
       published_at: hoursAgo(4),
-      language: 'mr',
+      language: 'hi',
       category: ['domestic', 'politics'],
       examCategory: 'maharashtra',
       examCategoryLabel: 'Maharashtra',
-      creator: ['एज्युभारत चालू घडामोडी विभाग'],
+      creator: ['एजुभारत करेंट अफेयर्स विभाग'],
       media: {
         image_url:
           'https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=900&q=80',
@@ -347,17 +347,17 @@ function getDynamicFallbackArticles({ category = 'all', lang = 'all', q = '' }) 
       source: { name: 'Ministry of Defence Portal', url: 'https://www.mod.gov.in/', icon_url: null },
     },
     {
-      id: 'fb-env-mr-1',
-      title: 'हवामान बदल, हरित ऊर्जा आणि जैवविविधता संवर्धनावरील राष्ट्रीय व राज्यस्तरीय उपक्रम',
+      id: 'fb-env-hi-1',
+      title: 'जलवायु परिवर्तन, हरित ऊर्जा और जैव विविधता संरक्षण पर राष्ट्रीय एवं राज्यस्तरीय पहलें',
       meta_description:
-        'सौर ऊर्जा प्रकल्प, पश्चिम घाट संवेदनशील क्षेत्र व वनसंवर्धन धोरणांवरील परीक्षाभिमुख चालू घडामोडी.',
+        'सौर ऊर्जा परियोजनाएं, पश्चिमी घाट संवेदनशील क्षेत्र और वन संरक्षण नीतियों से जुड़ी परीक्षोपयोगी करेंट अफेयर्स जानकारी।',
       url: 'https://moef.gov.in/',
       published_at: hoursAgo(15),
-      language: 'mr',
+      language: 'hi',
       category: ['environment'],
       examCategory: 'environment',
       examCategoryLabel: 'Environment',
-      creator: ['पर्यावरण व विज्ञान कक्ष'],
+      creator: ['पर्यावरण एवं विज्ञान प्रकोष्ठ'],
       media: {
         image_url:
           'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=80',
@@ -401,17 +401,17 @@ function getDynamicFallbackArticles({ category = 'all', lang = 'all', q = '' }) 
       source: { name: 'MEA Briefings', url: 'https://www.mea.gov.in/', icon_url: null },
     },
     {
-      id: 'fb-edu-mr-1',
-      title: 'राष्ट्रीय शैक्षणिक धोरण (NEP) अंमलबजावणी व स्पर्धा परीक्षा वेळापत्रक सुधारणा',
+      id: 'fb-edu-hi-1',
+      title: 'राष्ट्रीय शिक्षा नीति (NEP) का क्रियान्वयन और प्रतियोगी परीक्षा कार्यक्रम में सुधार',
       meta_description:
-        'उच्च शिक्षण, डिजिटल ग्रंथालय उपक्रम आणि केंद्रीय-राज्य परीक्षा पद्धतीतील पारदर्शक सुधारणांविषयी सविस्तर माहिती.',
+        'उच्च शिक्षा, डिजिटल पुस्तकालय पहलों और केंद्र-राज्य परीक्षा प्रणाली में पारदर्शी सुधारों की विस्तृत जानकारी।',
       url: 'https://www.education.gov.in/',
       published_at: hoursAgo(24),
-      language: 'mr',
+      language: 'hi',
       category: ['education'],
       examCategory: 'education',
       examCategoryLabel: 'Education',
-      creator: ['शिक्षण व परीक्षा कक्ष'],
+      creator: ['शिक्षा एवं परीक्षा प्रकोष्ठ'],
       media: {
         image_url:
           'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=80',
@@ -419,35 +419,35 @@ function getDynamicFallbackArticles({ category = 'all', lang = 'all', q = '' }) 
       source: { name: 'Ministry of Education', url: 'https://www.education.gov.in/', icon_url: null },
     },
     {
-      id: 'fb-national-mr-1',
-      title: 'संवैधानिक प्रशासन, संसद कामकाज व राष्ट्रीय विकास योजनांचा मासिक आढावा',
+      id: 'fb-national-hi-1',
+      title: 'संवैधानिक प्रशासन, संसद की कार्यवाही और राष्ट्रीय विकास योजनाओं की मासिक समीक्षा',
       meta_description:
-        'UPSC व MPSC मुख्य आणि पूर्व परीक्षांसाठी महत्त्वाच्या केंद्रीय कायदेशीर सुधारणा व प्रशासनिक निर्णय.',
+        'UPSC एवं राज्य PSC मुख्य और प्रारंभिक परीक्षाओं के लिए महत्वपूर्ण केंद्रीय विधायी सुधार और प्रशासनिक निर्णय।',
       url: 'https://www.pib.gov.in/',
       published_at: hoursAgo(26),
-      language: 'mr',
+      language: 'hi',
       category: ['politics', 'top'],
       examCategory: 'national',
       examCategoryLabel: 'National',
-      creator: ['राष्ट्रीय घडामोडी कक्ष'],
+      creator: ['राष्ट्रीय मामले प्रकोष्ठ'],
       media: {
         image_url:
           'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80',
       },
-      source: { name: 'PIB Marathi Reference', url: 'https://www.pib.gov.in/', icon_url: null },
+      source: { name: 'PIB Hindi Reference', url: 'https://www.pib.gov.in/', icon_url: null },
     },
     {
-      id: 'fb-banking-mr-1',
-      title: 'रिझर्व्ह बँकेचे पतधोरण, डिजिटल पेमेंट व वित्तीय समावेशनातील नवे टप्पे',
+      id: 'fb-banking-hi-1',
+      title: 'रिज़र्व बैंक की मौद्रिक नीति, डिजिटल भुगतान और वित्तीय समावेशन में नए चरण',
       meta_description:
-        'IBPS, SBI आणि RBI परीक्षांसाठी रेपो दर, महागाई नियंत्रण आणि बँकिंग सुधारणा विषयक संक्षिप्त माहिती.',
+        'IBPS, SBI और RBI परीक्षाओं के लिए रेपो दर, मुद्रास्फीति नियंत्रण और बैंकिंग सुधारों से जुड़ी संक्षिप्त जानकारी।',
       url: 'https://www.rbi.org.in/',
       published_at: hoursAgo(28),
-      language: 'mr',
+      language: 'hi',
       category: ['business'],
       examCategory: 'banking',
       examCategoryLabel: 'Banking',
-      creator: ['अर्थ व बँकिंग कक्ष'],
+      creator: ['अर्थव्यवस्था एवं बैंकिंग प्रकोष्ठ'],
       media: {
         image_url:
           'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80',
@@ -455,22 +455,22 @@ function getDynamicFallbackArticles({ category = 'all', lang = 'all', q = '' }) 
       source: { name: 'RBI Bulletin Reference', url: 'https://www.rbi.org.in/', icon_url: null },
     },
     {
-      id: 'fb-sci-mr-1',
-      title: 'ISRO उपग्रह प्रक्षेपण मोहिमा आणि स्वदेशी विज्ञान-तंत्रज्ञान प्रगती',
+      id: 'fb-sci-hi-1',
+      title: 'ISRO उपग्रह प्रक्षेपण मिशन और स्वदेशी विज्ञान-प्रौद्योगिकी प्रगति',
       meta_description:
-        'अवकाश संशोधन, कृत्रिम बुद्धिमत्ता (AI) आणि हरित तंत्रज्ञान क्षेत्रातील प्रमुख कामगिरी.',
+        'अंतरिक्ष अनुसंधान, कृत्रिम बुद्धिमत्ता (AI) और हरित प्रौद्योगिकी क्षेत्र में प्रमुख उपलब्धियां।',
       url: 'https://www.isro.gov.in/',
       published_at: hoursAgo(30),
-      language: 'mr',
+      language: 'hi',
       category: ['science', 'technology'],
       examCategory: 'science-tech',
       examCategoryLabel: 'Science & Technology',
-      creator: ['विज्ञान कक्ष'],
+      creator: ['विज्ञान प्रकोष्ठ'],
       media: {
         image_url:
           'https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=900&q=80',
       },
-      source: { name: 'ISRO Marathi Digest', url: 'https://www.isro.gov.in/', icon_url: null },
+      source: { name: 'ISRO Hindi Digest', url: 'https://www.isro.gov.in/', icon_url: null },
     },
   ];
 
@@ -497,10 +497,10 @@ export function buildNewsParams({ category, lang, q, page, size }) {
   const cleanDefaultQ = params.defaultQ;
   delete params.defaultQ;
 
-  if (lang === 'en' || lang === 'mr') {
+  if (lang === 'en' || lang === 'hi') {
     params.language = lang;
   } else {
-    params.language = ['en', 'mr'];
+    params.language = ['en', 'hi'];
   }
 
   const trimmedQ = (q || '').trim();
@@ -526,7 +526,7 @@ export async function fetchExamNews({
   apiKey = process.env.NEWSDATA_API_KEY,
 } = {}) {
   const normalizedCat = CATEGORY_MAP[category] ? category : 'all';
-  const normalizedLang = lang === 'en' || lang === 'mr' ? lang : 'all';
+  const normalizedLang = lang === 'en' || lang === 'hi' ? lang : 'all';
   const normalizedQ = String(q || '').trim().slice(0, MAX_QUERY_LEN);
   const normalizedPage = String(page || '').trim();
   const normalizedSize = Math.min(10, Math.max(1, Number(size) || 10));

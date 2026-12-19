@@ -16,11 +16,11 @@ export default function AIStudyAssistant({ lang, theme, onAskQuestion }) {
 
   const t = {
     title: 'EduBharat AI Study Companion',
-    placeholder: lang === 'mr' ? 'तुमचा प्रश्न टाइप करा...' : 'Type your doubt here...',
-    suggested: lang === 'mr' ? 'सुचवलेले प्रश्न' : 'Suggested questions',
-    clear: lang === 'mr' ? 'संभाषण साफ करा' : 'Clear conversation',
-    empty: lang === 'mr'
-      ? 'अभ्यास करताना शंका असल्यास मला विचारा!'
+    placeholder: lang === 'hi' ? 'अपना प्रश्न यहां टाइप करें...' : 'Type your doubt here...',
+    suggested: lang === 'hi' ? 'सुझाए गए प्रश्न' : 'Suggested questions',
+    clear: lang === 'hi' ? 'बातचीत साफ़ करें' : 'Clear conversation',
+    empty: lang === 'hi'
+      ? 'पढ़ाई के दौरान कोई शंका है? मुझसे नीचे कुछ भी पूछें।'
       : 'Have a doubt while studying? Ask me anything below.',
   };
 

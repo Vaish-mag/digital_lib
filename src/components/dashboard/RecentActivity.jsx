@@ -11,7 +11,7 @@ const TYPE_ICON = {
 };
 
 function formatWhen(iso, lang) {
-  return new Date(iso).toLocaleString(lang === 'mr' ? 'mr-IN' : 'en-IN', {
+  return new Date(iso).toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN', {
     day: '2-digit',
     month: 'short',
     hour: '2-digit',
@@ -26,12 +26,12 @@ export default function RecentActivity({ activities, lang, theme }) {
     <div style={panelStyle} className="rounded-3xl border p-5 space-y-3 shadow-sm text-xs">
       <h2 className="font-serif text-lg font-bold flex items-center gap-2">
         <History className="w-4 h-4" style={{ color: 'var(--edb-forest)' }} />
-        {lang === 'mr' ? 'अलीकडील उपक्रम' : 'Recent Activity Timeline'}
+        {lang === 'hi' ? 'हाल की गतिविधियां' : 'Recent Activity Timeline'}
       </h2>
 
       {activities.length === 0 ? (
         <p style={{ color: mutedText }} className="font-semibold">
-          {lang === 'mr' ? 'अद्याप कोणतेही उपक्रम नाहीत.' : 'Your activity will appear here as you use EduBharat.'}
+          {lang === 'hi' ? 'अभी तक कोई गतिविधि नहीं है।' : 'Your activity will appear here as you use EduBharat.'}
         </p>
       ) : (
         <div className="relative pl-5 space-y-3" style={{ borderLeft: `2px solid ${dividerColor}` }}>

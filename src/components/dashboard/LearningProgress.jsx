@@ -5,12 +5,12 @@ function timeAgo(iso, lang) {
   if (!iso) return null;
   const diffMs = Date.now() - new Date(iso).getTime();
   const mins = Math.floor(diffMs / 60000);
-  if (mins < 1) return lang === 'mr' ? 'आत्ताच' : 'Just now';
-  if (mins < 60) return lang === 'mr' ? `${mins} मिनिटांपूर्वी` : `${mins}m ago`;
+  if (mins < 1) return lang === 'hi' ? 'अभी' : 'Just now';
+  if (mins < 60) return lang === 'hi' ? `${mins} मिनट पहले` : `${mins}m ago`;
   const hours = Math.floor(mins / 60);
-  if (hours < 24) return lang === 'mr' ? `${hours} तासांपूर्वी` : `${hours}h ago`;
+  if (hours < 24) return lang === 'hi' ? `${hours} घंटे पहले` : `${hours}h ago`;
   const days = Math.floor(hours / 24);
-  return lang === 'mr' ? `${days} दिवसांपूर्वी` : `${days}d ago`;
+  return lang === 'hi' ? `${days} दिन पहले` : `${days}d ago`;
 }
 
 export default function LearningProgress({ ebooks, bookActivities, lang, theme, onOpenBook }) {
@@ -30,18 +30,18 @@ export default function LearningProgress({ ebooks, bookActivities, lang, theme, 
       <div className="flex items-center justify-between">
         <h2 className="font-serif text-lg font-bold flex items-center gap-2">
           <BookOpen className="w-4 h-4" style={{ color: 'var(--edb-terracotta)' }} />
-          {lang === 'mr' ? 'वाचन सुरू ठेवा' : 'Continue Learning'}
+          {lang === 'hi' ? 'पढ़ाई जारी रखें' : 'Continue Learning'}
         </h2>
       </div>
       <p style={{ color: mutedText }} className="font-medium -mt-2">
-        {lang === 'mr'
-          ? 'पान-स्तरीय प्रगती अद्याप उपलब्ध नाही — हे तुम्ही अलीकडे उघडलेले आहे.'
+        {lang === 'hi'
+          ? 'पेज-स्तरीय प्रगति अभी उपलब्ध नहीं है — यह है जो आपने हाल ही में खोला है।'
           : "Page-level progress tracking isn't available yet — here's what you've recently opened."}
       </p>
 
       {bookMeta.length === 0 ? (
         <p style={{ color: mutedText }} className="font-semibold">
-          {lang === 'mr' ? 'अद्याप कोणतेही पुस्तक उघडलेले नाही.' : 'No books opened yet.'}
+          {lang === 'hi' ? 'अभी तक कोई पुस्तक नहीं खोली गई है।' : 'No books opened yet.'}
         </p>
       ) : (
         bookMeta.map((bk) => (
@@ -54,11 +54,11 @@ export default function LearningProgress({ ebooks, bookActivities, lang, theme, 
               <div className="font-bold truncate">{bk.title}</div>
               <div style={{ color: mutedText }} className="font-medium">
                 {bk.lastOpened
-                  ? `${lang === 'mr' ? 'शेवटचे उघडले' : 'Last opened'}: ${timeAgo(bk.lastOpened, lang)} · ${bk.openCount} ${
-                      lang === 'mr' ? 'वेळा' : 'opens'
+                  ? `${lang === 'hi' ? 'अंतिम बार खोला' : 'Last opened'}: ${timeAgo(bk.lastOpened, lang)} · ${bk.openCount} ${
+                      lang === 'hi' ? 'बार' : 'opens'
                     }`
-                  : lang === 'mr'
-                    ? 'अद्याप उघडलेले नाही'
+                  : lang === 'hi'
+                    ? 'अभी तक नहीं खोला गया'
                     : 'Not opened yet'}
               </div>
             </div>
@@ -67,7 +67,7 @@ export default function LearningProgress({ ebooks, bookActivities, lang, theme, 
               onClick={() => onOpenBook(bk)}
               className="flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#3D3019] hover:bg-[#524123] text-[#FFF8E9] font-bold shrink-0"
             >
-              {lang === 'mr' ? 'सुरू ठेवा' : 'Continue'}
+              {lang === 'hi' ? 'जारी रखें' : 'Continue'}
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>

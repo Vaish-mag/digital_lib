@@ -307,11 +307,11 @@ export default function App() {
                 <LogIn className="w-5 h-5 text-[#16B364]" />
                 <div>
                   <h2 className="font-serif text-base font-bold">
-                    {lang === 'mr' ? 'डेमो लॉगिन' : 'Demo Login'}
+                    {lang === 'hi' ? 'डेमो लॉगिन' : 'Demo Login'}
                   </h2>
                   <p className="text-[11px] opacity-75">
-                    {lang === 'mr'
-                      ? 'तात्पुरत्या चाचणीसाठी डेमो भूमिका निवडा'
+                    {lang === 'hi'
+                      ? 'परीक्षण हेतु एक डेमो भूमिका चुनें'
                       : 'Choose a demo role to continue (temporary for testing)'}
                   </p>
                 </div>
@@ -336,7 +336,7 @@ export default function App() {
               >
                 <span className="flex items-center gap-2">
                   <GraduationCap className="w-4 h-4 text-[#16B364]" />
-                  <span>{lang === 'mr' ? 'डेमो विद्यार्थी लॉगिन' : 'Demo Student Login'}</span>
+                  <span>{lang === 'hi' ? 'डेमो छात्र लॉगिन' : 'Demo Student Login'}</span>
                 </span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
@@ -351,7 +351,7 @@ export default function App() {
               >
                 <span className="flex items-center gap-2">
                   <UserCheck className="w-4 h-4 text-[#86EFAC]" />
-                  <span>{lang === 'mr' ? 'डेमो शिक्षक लॉगिन' : 'Demo Teacher Login'}</span>
+                  <span>{lang === 'hi' ? 'डेमो शिक्षक लॉगिन' : 'Demo Teacher Login'}</span>
                 </span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
@@ -366,7 +366,7 @@ export default function App() {
               >
                 <span className="flex items-center gap-2">
                   <Shield className="w-4 h-4" />
-                  <span>{lang === 'mr' ? 'डेमो प्रशासक लॉगिन' : 'Demo Admin Login'}</span>
+                  <span>{lang === 'hi' ? 'डेमो प्रशासक लॉगिन' : 'Demo Admin Login'}</span>
                 </span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>

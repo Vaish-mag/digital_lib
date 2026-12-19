@@ -7,17 +7,17 @@ export default function AttendanceAnalytics({ attendanceRecords, lang, theme }) 
   const stats = getAttendanceStats(attendanceRecords);
 
   const t = {
-    heading: lang === 'mr' ? 'उपस्थिती व वक्तशीरपणा' : 'Attendance & Punctuality',
-    scheduled: lang === 'mr' ? 'नियोजित सत्रे' : 'Scheduled Sessions',
-    attended: lang === 'mr' ? 'उपस्थित' : 'Attended',
-    missed: lang === 'mr' ? 'गैरहजर' : 'Missed',
-    percentage: lang === 'mr' ? 'उपस्थिती टक्केवारी' : 'Attendance %',
-    punctuality: lang === 'mr' ? 'वक्तशीरपणा' : 'Punctuality',
-    notTracked: lang === 'mr'
-      ? 'वक्तशीरपणा अद्याप ट्रॅक केलेला नाही — सत्रांमध्ये सामील होण्याची वेळ रेकॉर्ड होऊ लागल्यावर ही माहिती येथे दिसेल.'
+    heading: lang === 'hi' ? 'उपस्थिति व समयपालन' : 'Attendance & Punctuality',
+    scheduled: lang === 'hi' ? 'निर्धारित सत्र' : 'Scheduled Sessions',
+    attended: lang === 'hi' ? 'उपस्थित' : 'Attended',
+    missed: lang === 'hi' ? 'अनुपस्थित' : 'Missed',
+    percentage: lang === 'hi' ? 'उपस्थिति प्रतिशत' : 'Attendance %',
+    punctuality: lang === 'hi' ? 'समयपालन' : 'Punctuality',
+    notTracked: lang === 'hi'
+      ? 'समयपालन अभी ट्रैक नहीं किया गया है — सत्रों में शामिल होने का समय दर्ज होते ही यह जानकारी यहां दिखाई देगी।'
       : 'Punctuality is not yet tracked for your sessions — this will populate once join-times are recorded.',
-    noSessions: lang === 'mr'
-      ? 'अद्याप कोणतेही नियोजित सत्र रेकॉर्ड केलेले नाही.'
+    noSessions: lang === 'hi'
+      ? 'अभी तक कोई निर्धारित सत्र दर्ज नहीं हुआ है।'
       : 'No scheduled sessions recorded yet.',
   };
 

@@ -7,28 +7,28 @@ export default function QuickStats({ lang, theme, stats, onNavigate }) {
   const tiles = [
     {
       key: 'ebooks',
-      label: lang === 'mr' ? 'वाचलेली पुस्तके' : 'Books Accessed',
+      label: lang === 'hi' ? 'पढ़ी गई पुस्तकें' : 'Books Accessed',
       value: stats.booksAccessed,
       icon: BookOpenCheck,
       tab: 'ebooks',
     },
     {
       key: 'quizzes',
-      label: lang === 'mr' ? 'सरासरी गुण' : 'Average Quiz Score',
+      label: lang === 'hi' ? 'औसत क्विज़ स्कोर' : 'Average Quiz Score',
       value: stats.quizAttempted > 0 ? `${stats.averageScore}%` : '—',
       icon: Target,
       tab: 'quizzes',
     },
     {
       key: 'attendance',
-      label: lang === 'mr' ? 'उपस्थिती' : 'Attendance',
+      label: lang === 'hi' ? 'उपस्थिति' : 'Attendance',
       value: stats.attendancePercentage !== null ? `${stats.attendancePercentage}%` : 'N/A',
       icon: CalendarCheck2,
       tab: 'attendance',
     },
     {
       key: 'certs',
-      label: lang === 'mr' ? 'प्रमाणपत्रे' : 'Certificates Earned',
+      label: lang === 'hi' ? 'प्राप्त प्रमाणपत्र' : 'Certificates Earned',
       value: stats.certificates,
       icon: Award,
       tab: 'certificates',

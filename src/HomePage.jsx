@@ -167,96 +167,96 @@ const UI_TEXT = {
     demoTeacherBtn: 'Demo Teacher Login',
     demoAdminBtn: 'Demo Admin Login',
   },
-  mr: {
-    home: 'मुख्यपृष्ठ',
-    news: 'बातम्या',
-    about: 'माहिती',
-    courses: 'अभ्यासक्रम व परीक्षा',
-    library: 'ग्रंथालय',
-    testSeries: 'चाचणी मालिका',
+  hi: {
+    home: 'मुख्य पृष्ठ',
+    news: 'समाचार',
+    about: 'जानकारी',
+    courses: 'पाठ्यक्रम व परीक्षा',
+    library: 'पुस्तकालय',
+    testSeries: 'टेस्ट सीरीज',
     login: 'लॉगिन',
-    register: 'नोंदणी',
-    heroBadge: 'केंद्रीय व महाराष्ट्र शासकीय परीक्षा पोर्टल',
-    heroTitle: 'केंद्रीय व महाराष्ट्र परीक्षांसाठी डिजिटल ग्रंथालय आणि LMS',
+    register: 'पंजीकरण',
+    heroBadge: 'केंद्रीय एवं महाराष्ट्र सरकारी परीक्षा पोर्टल',
+    heroTitle: 'केंद्रीय एवं महाराष्ट्र परीक्षाओं के लिए डिजिटल पुस्तकालय और LMS',
     heroSubtitle:
-      'UPSC, SSC, बँकिंग, विमा, रेल्वे, संरक्षण, शिक्षक भरती, न्यायिक सेवा, राज्य PSC, PSU/अभियांत्रिकी आणि राज्य पोलीस या ११ प्रमुख परीक्षा गटांसाठी NCERT व बालभारती पुस्तके, प्रश्नसंच आणि द्विभाषिक चालू घडामोडी.',
-    startFree: 'मोफत शिकायला सुरुवात करा',
-    exploreExams: 'सर्व ११ परीक्षा विभाग पहा',
-    readNewsBtn: 'ताज्या चालू घडामोडी',
-    interactiveHint: 'पार्श्वभूमीवरील उबदार प्रकाश तरंग अनुभवण्यासाठी कर्सर फिरवा',
-    trustFree: 'मोफत NCERT व बालभारती साहित्य',
-    trustBilingual: 'इंग्रजी + मराठी आशय',
-    trustUpdated: 'रोज अद्ययावत चालू घडामोडी',
-    previewLive: 'मंच कार्यरत',
-    previewExamName: 'UPSC नागरी सेवा',
-    previewExamStage: 'पूर्व + मुख्य परीक्षा',
-    previewCheck1: 'NCERT व बालभारती नोट्स जोडल्या',
-    previewCheck2: 'द्विभाषिक प्रश्नसंच तयार',
-    previewCheck3: 'हजेरी व विश्लेषण सिंक्रोनाइझ्ड',
-    previewCheck4: 'पूर्ण झाल्यावर प्रमाणपत्र',
-    previewStatChip: 'परीक्षा विभाग समाविष्ट',
-    aboutEyebrow: 'अभ्यास व्यवस्था',
-    aboutTitle: 'परीक्षा तयारीचे ३ प्रमुख आधारस्तंभ',
-    watchTitle: '९०% व्हिडिओ पूर्णता (Watch-Time)',
+      'UPSC, SSC, बैंकिंग, बीमा, रेलवे, रक्षा, शिक्षक भर्ती, न्यायिक सेवा, राज्य PSC, PSU/इंजीनियरिंग और राज्य पुलिस जैसे ११ प्रमुख परीक्षा समूहों के लिए NCERT व बालभारती पुस्तकें, प्रश्न बैंक और द्विभाषी करेंट अफेयर्स।',
+    startFree: 'मुफ्त में सीखना शुरू करें',
+    exploreExams: 'सभी ११ परीक्षा श्रेणियां देखें',
+    readNewsBtn: 'ताज़ा करेंट अफेयर्स',
+    interactiveHint: 'पृष्ठभूमि की हल्की रोशनी महसूस करने के लिए कर्सर घुमाएं',
+    trustFree: 'मुफ्त NCERT व बालभारती सामग्री',
+    trustBilingual: 'अंग्रेज़ी + हिंदी सामग्री',
+    trustUpdated: 'प्रतिदिन अपडेट होने वाले करेंट अफेयर्स',
+    previewLive: 'मंच सक्रिय है',
+    previewExamName: 'UPSC नागरिक सेवा',
+    previewExamStage: 'प्रारंभिक + मुख्य परीक्षा',
+    previewCheck1: 'NCERT व बालभारती नोट्स जोड़े गए',
+    previewCheck2: 'द्विभाषी प्रश्नसंच तैयार',
+    previewCheck3: 'उपस्थिति व विश्लेषण सिंक्रोनाइज़्ड',
+    previewCheck4: 'पूर्ण होने पर प्रमाणपत्र',
+    previewStatChip: 'परीक्षा श्रेणियां शामिल',
+    aboutEyebrow: 'अध्ययन प्रणाली',
+    aboutTitle: 'परीक्षा तैयारी के ३ प्रमुख आधार स्तंभ',
+    watchTitle: '९०% वीडियो पूर्णता (Watch-Time)',
     watchDesc:
-      'अभ्यासाचा वेग टिकवण्यासाठी किमान ९०% व्हिडिओ घटक पूर्ण करण्याची स्वयंचलित प्रगती नोंद.',
-    lecturesTitle: 'ऑनलाइन व्याख्याने',
+      'अध्ययन की गति बनाए रखने के लिए कम से कम ९०% वीडियो मॉड्यूल पूर्ण करने की स्वचालित प्रगति ट्रैकिंग।',
+    lecturesTitle: 'ऑनलाइन व्याख्यान',
     lecturesDesc:
-      'केंद्रीय व महाराष्ट्र राज्य परीक्षांच्या अभ्यासक्रमानुसार मराठी आणि इंग्रजीतील विषयवार व्हिडिओ मार्गदर्शन.',
-    notesTitle: 'नोट्स व प्रश्नसंच (QB)',
+      'केंद्रीय और महाराष्ट्र राज्य परीक्षाओं के पाठ्यक्रम के अनुसार हिंदी और अंग्रेज़ी में विषयवार वीडियो मार्गदर्शन।',
+    notesTitle: 'नोट्स व प्रश्न बैंक (QB)',
     notesDesc:
-      'उजळणी नोट्स, NCERT व बालभारती संदर्भ पुस्तके आणि मागील वर्षांच्या प्रश्नपत्रिकांचा संच.',
-    coursesEyebrow: 'सर्व ११ परीक्षा विभाग',
-    coursesTitle: 'अभ्यासक्रम व स्पर्धा परीक्षा',
+      'संक्षिप्त नोट्स, NCERT व बालभारती संदर्भ पुस्तकें और पिछले वर्षों के प्रश्नपत्रों का संग्रह।',
+    coursesEyebrow: 'सभी ११ परीक्षा श्रेणियां',
+    coursesTitle: 'परीक्षाएं एवं प्रतियोगी पाठ्यक्रम',
     coursesDesc:
-      'विभागानुसार निवडा, परीक्षेचे नाव शोधा किंवा पात्रता, वयोमर्यादा व अभ्यासक्रम पाहण्यासाठी Explore वर क्लिक करा.',
-    searchPlaceholder: 'परीक्षा शोधा (उदा. NDA, CDS, CGL, SBI PO, MPSC, GATE, PCS-J, ISRO)...',
-    clearSearch: 'पुसा',
-    allCategoriesTab: 'सर्व विभाग (११)',
-    viewAllCategoriesBtn: 'सर्व विभाग पहा',
-    viewDetailsBtn: 'सविस्तर पहा',
-    exploreBtn: 'विभाग पहा',
-    showAllExamsInCard: 'सर्व पहा',
-    showLessExamsInCard: 'कमी पहा',
-    examsUnderLbl: 'परीक्षा',
-    sharedExamBadge: 'संयुक्त नोंद (UPSC व संरक्षण)',
-    alsoListedUnder: 'इतर विभाग:',
-    noExamMatches: 'तुमच्या शोधाशी जुळणारी परीक्षा आढळली नाही.',
-    resetFilters: 'शोध व फिल्टर पूर्ववत करा',
-    aboutExamLbl: 'ही परीक्षा कशासाठी आहे',
+      'श्रेणी के अनुसार चुनें, परीक्षा का नाम खोजें, या पाठ्यक्रम, पात्रता, आयु सीमा और चयन चरण देखने के लिए Explore पर क्लिक करें।',
+    searchPlaceholder: 'परीक्षा खोजें (जैसे NDA, CDS, CGL, SBI PO, MPSC, GATE, PCS-J, ISRO)...',
+    clearSearch: 'हटाएं',
+    allCategoriesTab: 'सभी श्रेणियां (११)',
+    viewAllCategoriesBtn: 'सभी श्रेणियां देखें',
+    viewDetailsBtn: 'विवरण देखें',
+    exploreBtn: 'श्रेणी देखें',
+    showAllExamsInCard: 'सभी देखें',
+    showLessExamsInCard: 'कम देखें',
+    examsUnderLbl: 'परीक्षाएं',
+    sharedExamBadge: 'संयुक्त रिकॉर्ड (UPSC व रक्षा)',
+    alsoListedUnder: 'अन्य श्रेणियां:',
+    noExamMatches: 'आपकी खोज से मेल खाती कोई परीक्षा नहीं मिली।',
+    resetFilters: 'खोज व फिल्टर रीसेट करें',
+    aboutExamLbl: 'यह परीक्षा किस बारे में है',
     eligibilityLbl: 'शैक्षणिक पात्रता',
-    ageLbl: 'वयोमर्यादा',
-    stagesLbl: 'निवड टप्पे',
-    syllabusLbl: 'अभ्यासक्रम',
-    officialSiteLbl: 'अधिकृत संकेतस्थळ',
-    registerForExam: 'या परीक्षेसाठी नोंदणी करा',
-    closePopup: 'बंद करा',
-    libraryEyebrow: 'डिजिटल ग्रंथसंग्रह व प्रश्नसंच',
-    libraryTitle: 'पुस्तके व प्रश्नसंच (Books & QB)',
+    ageLbl: 'आयु सीमा',
+    stagesLbl: 'चयन चरण',
+    syllabusLbl: 'पाठ्यक्रम',
+    officialSiteLbl: 'आधिकारिक वेबसाइट',
+    registerForExam: 'इस परीक्षा के लिए पंजीकरण करें',
+    closePopup: 'बंद करें',
+    libraryEyebrow: 'डिजिटल पुस्तक संग्रह व प्रश्न बैंक',
+    libraryTitle: 'पुस्तकें व प्रश्न बैंक (Books & QB)',
     libraryDesc:
-      'वार्षिक प्रश्नपत्रिका, मागील सर्व प्रश्नपत्रिका आणि ई-पुस्तके पाहण्यासाठी QB पर्याय वर क्लिक करा.',
-    qbOptionsBtn: 'QB पर्याय',
-    yearlyPapers: 'वार्षिक प्रश्नपत्रिका (Yearly Papers)',
-    allPyqs: 'मागील सर्व प्रश्नपत्रिका (All PYQs)',
-    ebooksLbl: 'ई-पुस्तके व NCERT / बालभारती PDF',
-    quickApplyTitle: 'त्वरित अर्ज पोर्टल',
-    testSeriesTitle: 'चाचणी मालिका व चालू घडामोडी',
+      'वार्षिक प्रश्नपत्र, पिछले सभी प्रश्नपत्र और ई-पुस्तकें देखने के लिए QB विकल्प पर क्लिक करें।',
+    qbOptionsBtn: 'QB विकल्प',
+    yearlyPapers: 'वार्षिक प्रश्नपत्र (Yearly Papers)',
+    allPyqs: 'पिछले सभी प्रश्नपत्र (All PYQs)',
+    ebooksLbl: 'ई-पुस्तकें व NCERT / बालभारती PDF',
+    quickApplyTitle: 'त्वरित आवेदन पोर्टल',
+    testSeriesTitle: 'टेस्ट सीरीज व करेंट अफेयर्स',
     quizQuestion:
-      'प्र. भारतीय संविधानाच्या कोणत्या कलमानुसार संघ व राज्यांसाठी लोकसेवा आयोगाची तरतूद आहे?',
-    startMockBtn: 'संपूर्ण सराव चाचणी सुरू करा',
+      'प्र. भारतीय संविधान के किस अनुच्छेद के तहत संघ और राज्यों के लिए लोक सेवा आयोगों की स्थापना की गई है?',
+    startMockBtn: 'पूर्ण मॉक टेस्ट सीरीज शुरू करें',
     notifTitle: 'सूचना केंद्र (Notification Centre)',
-    viewNewsPageLink: 'संपूर्ण बातम्या व चालू घडामोडी पहा',
-    liveBadge: 'थेट',
-    correctTitle: 'बरोबर उत्तर!',
+    viewNewsPageLink: 'सभी समाचार व करेंट अफेयर्स देखें',
+    liveBadge: 'लाइव',
+    correctTitle: 'सही उत्तर!',
     correctDesc:
-      'भारतीय संविधानाच्या कलम ३१५ नुसार केंद्रीय व राज्य लोकसेवा आयोगाची स्थापना केली जाते.',
-    practiceMore: 'अधिक सराव करा',
-    footerBrand: 'एज्युभारत डिजिटल ग्रंथालय व LMS',
-    footerTagline: 'केंद्रीय व महाराष्ट्र राज्य स्पर्धा परीक्षा पोर्टल • अभ्यास केंद्रित व्यासपीठ',
-    footerCopy: '© २०२६ एज्युभारत डिजिटल ग्रंथालय पोर्टल • English व मराठी',
+      'भारतीय संविधान के अनुच्छेद ३१५ के तहत केंद्रीय और राज्य लोक सेवा आयोगों की स्थापना की जाती है।',
+    practiceMore: 'और अभ्यास करें',
+    footerBrand: 'एजुभारत डिजिटल पुस्तकालय व LMS',
+    footerTagline: 'केंद्रीय एवं महाराष्ट्र राज्य प्रतियोगी परीक्षा पोर्टल • अध्ययन केंद्रित मंच',
+    footerCopy: '© २०२६ एजुभारत डिजिटल पुस्तकालय पोर्टल • English व हिंदी',
     demoLoginTitle: 'डेमो लॉगिन',
-    demoLoginSub: 'तात्पुरत्या चाचणीसाठी डेमो भूमिका निवडा',
-    demoStudentBtn: 'डेमो विद्यार्थी लॉगिन',
+    demoLoginSub: 'परीक्षण हेतु एक डेमो भूमिका चुनें',
+    demoStudentBtn: 'डेमो छात्र लॉगिन',
     demoTeacherBtn: 'डेमो शिक्षक लॉगिन',
     demoAdminBtn: 'डेमो प्रशासक लॉगिन',
   },
@@ -266,9 +266,9 @@ const DIGITAL_BOOKS = [
   {
     id: 'bk-polity',
     title: 'Indian Polity & NCERT Civics',
-    titleMr: 'भारतीय राज्यघटना व NCERT नागरिकशास्त्र',
+    titleHi: 'भारतीय संविधान व NCERT नागरिकशास्त्र',
     edition: 'NCERT Std 6–12 + Reference',
-    editionMr: 'NCERT इ. ६ ते १२ + संदर्भ',
+    editionHi: 'NCERT कक्षा 6 से 12 + संदर्भ',
     spineColor: 'from-[#0A7E46] to-[#0A7E46]',
     accent: 'text-[#6EE7B7]',
     yearlyPapers: ['UPSC Prelims 2024 & 2025 Polity Set', 'MPSC Rajyaseva 2024 & 2025 Polity Set'],
@@ -278,9 +278,9 @@ const DIGITAL_BOOKS = [
   {
     id: 'bk-history',
     title: 'History & Maharashtra State Board',
-    titleMr: 'इतिहास व महाराष्ट्र बालभारती',
+    titleHi: 'इतिहास व महाराष्ट्र बालभारती',
     edition: 'NCERT + Balbharati Std 4–12',
-    editionMr: 'NCERT + बालभारती इ. ४ ते १२',
+    editionHi: 'NCERT + बालभारती कक्षा 4 से 12',
     spineColor: 'from-[#0A7E46] to-[#0A7E46]',
     accent: 'text-[#86EFAC]',
     yearlyPapers: ['MPSC Group B & C History 2024–2025', 'UPSC Modern India & Art 2024–2025'],
@@ -290,9 +290,9 @@ const DIGITAL_BOOKS = [
   {
     id: 'bk-geo-env',
     title: 'Geography & Environment',
-    titleMr: 'भूगोल व पर्यावरण शास्त्र',
+    titleHi: 'भूगोल व पर्यावरण शास्त्र',
     edition: 'NCERT Std 6–12 + MH Geography',
-    editionMr: 'NCERT इ. ६ ते १२ + महाराष्ट्र भूगोल',
+    editionHi: 'NCERT कक्षा 6 से 12 + महाराष्ट्र भूगोल',
     spineColor: 'from-[#0E1913] to-[#0A7E46]',
     accent: 'text-[#86EFAC]',
     yearlyPapers: ['Talathi & ZP Geography 2024–2025', 'UPSC & MPSC Environment 2024–2025'],
@@ -302,9 +302,9 @@ const DIGITAL_BOOKS = [
   {
     id: 'bk-apt-sci',
     title: 'Science, Maths & Aptitude QB',
-    titleMr: 'विज्ञान, गणित व बौद्धिक चाचणी QB',
+    titleHi: 'विज्ञान, गणित व बुद्धि परीक्षण QB',
     edition: 'NCERT Std 6–10 + Speed QB',
-    editionMr: 'NCERT इ. ६ ते १० + सराव प्रश्नसंच',
+    editionHi: 'NCERT कक्षा 6 से 10 + अभ्यास प्रश्न संग्रह',
     spineColor: 'from-[#0A7E46] to-[#0A7E46]',
     accent: 'text-[#F7FAF9]',
     yearlyPapers: ['SSC CGL, CHSL & RRB NTPC 2024–2025', 'Police Bharti & Combine Science 2024–2025'],
@@ -406,11 +406,11 @@ export default function HomePage({
       }
       const haystack = [
         ex.name,
-        ex.nameMr,
+        ex.nameHi,
         ex.shortCode,
         ex.about,
-        ex.aboutMr,
-        ...ex.categories.map((c) => `${c.title} ${c.titleMr} ${c.badge}`),
+        ex.aboutHi,
+        ...ex.categories.map((c) => `${c.title} ${c.titleHi} ${c.badge}`),
       ]
         .join(' ')
         .toLowerCase();
@@ -781,7 +781,7 @@ export default function HomePage({
                 }`}
               >
                 {renderCategoryIcon(cat.iconName, 'w-3.5 h-3.5 shrink-0')}
-                <span>{lang === 'en' ? cat.title : cat.badgeMr}</span>
+                <span>{lang === 'en' ? cat.title : cat.badgeHi}</span>
                 <span
                   className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${
                     isSelected
@@ -829,7 +829,7 @@ export default function HomePage({
                             className="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#F7FAF9] dark:bg-[#0A130E] text-[#0C1A12] dark:text-[#16B364] border border-[#CDD9D4] dark:border-[#1E3328]"
                           >
                             {renderCategoryIcon(c.iconName, 'w-3 h-3')}
-                            <span>{lang === 'en' ? c.badge : c.badgeMr}</span>
+                            <span>{lang === 'en' ? c.badge : c.badgeHi}</span>
                           </span>
                         ))}
                         {isShared && (
@@ -840,11 +840,11 @@ export default function HomePage({
                       </div>
 
                       <h3 className="font-serif text-lg font-bold leading-snug">
-                        {lang === 'en' ? ex.name : ex.nameMr}
+                        {lang === 'en' ? ex.name : ex.nameHi}
                       </h3>
 
                       <p className={`text-xs leading-relaxed ${mutedText}`}>
-                        {lang === 'en' ? ex.about : ex.aboutMr}
+                        {lang === 'en' ? ex.about : ex.aboutHi}
                       </p>
 
                       <div className={`text-[11px] font-semibold space-y-1 pt-1 ${mutedText}`}>
@@ -852,11 +852,11 @@ export default function HomePage({
                           <strong className="text-[#0C1A12] dark:text-[#FFFFFF]">
                             {t.eligibilityLbl}:
                           </strong>{' '}
-                          {lang === 'en' ? ex.eligibility : ex.eligibilityMr}
+                          {lang === 'en' ? ex.eligibility : ex.eligibilityHi}
                         </div>
                         <div>
                           <strong className="text-[#0C1A12] dark:text-[#FFFFFF]">{t.ageLbl}:</strong>{' '}
-                          {lang === 'en' ? ex.ageGroup : ex.ageGroupMr}
+                          {lang === 'en' ? ex.ageGroup : ex.ageGroupHi}
                         </div>
                       </div>
                     </div>
@@ -889,17 +889,17 @@ export default function HomePage({
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#16B364]/20 text-[#0C1A12] dark:text-[#6EE7B7] border border-[#16B364]/50">
-                      {lang === 'en' ? selectedCategoryGroup.badge : selectedCategoryGroup.badgeMr}
+                      {lang === 'en' ? selectedCategoryGroup.badge : selectedCategoryGroup.badgeHi}
                     </span>
                     <span className={`text-xs font-bold ${mutedText}`}>
                       {selectedCategoryGroup.exams.length} {t.examsUnderLbl}
                     </span>
                   </div>
                   <h3 className="font-serif text-xl sm:text-2xl font-bold">
-                    {lang === 'en' ? selectedCategoryGroup.title : selectedCategoryGroup.titleMr}
+                    {lang === 'en' ? selectedCategoryGroup.title : selectedCategoryGroup.titleHi}
                   </h3>
                   <p className={`text-xs sm:text-sm ${mutedText}`}>
-                    {lang === 'en' ? selectedCategoryGroup.summary : selectedCategoryGroup.summaryMr}
+                    {lang === 'en' ? selectedCategoryGroup.summary : selectedCategoryGroup.summaryHi}
                   </p>
                 </div>
               </div>
@@ -946,27 +946,27 @@ export default function HomePage({
                             <Link2 className="w-3 h-3" />
                             <span>
                               {t.alsoListedUnder}{' '}
-                              {otherCats.map((c) => (lang === 'en' ? c.title : c.badgeMr)).join(', ')}
+                              {otherCats.map((c) => (lang === 'en' ? c.title : c.badgeHi)).join(', ')}
                             </span>
                           </span>
                         )}
                       </div>
 
                       <h4 className="font-serif text-lg font-bold leading-snug">
-                        {lang === 'en' ? ex.name : ex.nameMr}
+                        {lang === 'en' ? ex.name : ex.nameHi}
                       </h4>
 
                       <p className={`text-xs leading-relaxed ${mutedText}`}>
-                        {lang === 'en' ? ex.about : ex.aboutMr}
+                        {lang === 'en' ? ex.about : ex.aboutHi}
                       </p>
 
                       <div className={`p-3 rounded-2xl border text-[11px] space-y-1 ${subSurface}`}>
                         <div>
                           <strong>{t.eligibilityLbl}:</strong>{' '}
-                          {lang === 'en' ? ex.eligibility : ex.eligibilityMr}
+                          {lang === 'en' ? ex.eligibility : ex.eligibilityHi}
                         </div>
                         <div>
-                          <strong>{t.ageLbl}:</strong> {lang === 'en' ? ex.ageGroup : ex.ageGroupMr}
+                          <strong>{t.ageLbl}:</strong> {lang === 'en' ? ex.ageGroup : ex.ageGroupHi}
                         </div>
                       </div>
                     </div>
@@ -1009,7 +1009,7 @@ export default function HomePage({
                         <span
                           className={`text-[11px] font-extrabold px-2.5 py-1 rounded-full text-white shadow-sm bg-gradient-to-r ${categoryGradient(grp.badge)}`}
                         >
-                          {lang === 'en' ? grp.badge : grp.badgeMr}
+                          {lang === 'en' ? grp.badge : grp.badgeHi}
                         </span>
                       </div>
                       <span className={`text-[11px] font-bold ${mutedText}`}>
@@ -1018,11 +1018,11 @@ export default function HomePage({
                     </div>
 
                     <h3 className="font-serif text-xl font-bold leading-snug">
-                      {lang === 'en' ? grp.title : grp.titleMr}
+                      {lang === 'en' ? grp.title : grp.titleHi}
                     </h3>
 
                     <p className={`text-xs leading-relaxed font-medium ${mutedText}`}>
-                      {lang === 'en' ? grp.summary : grp.summaryMr}
+                      {lang === 'en' ? grp.summary : grp.summaryHi}
                     </p>
 
                     <div className="flex flex-wrap gap-1.5 pt-1">
@@ -1037,7 +1037,7 @@ export default function HomePage({
                               : 'bg-[#F7FAF9]/85 text-[#0C1A12] border-[#CDD9D4] hover:bg-[#16B364]/25'
                           }`}
                         >
-                          {lang === 'en' ? ex.name : ex.nameMr}
+                          {lang === 'en' ? ex.name : ex.nameHi}
                         </button>
                       ))}
 
@@ -1100,7 +1100,7 @@ export default function HomePage({
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#16B364]">
-                    {lang === 'en' ? exploreGroup.title : exploreGroup.titleMr}
+                    {lang === 'en' ? exploreGroup.title : exploreGroup.titleHi}
                   </span>
                   {sharedCategoriesForActiveExam.length > 1 && (
                     <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#16B364]/20 text-[#86EFAC] border border-[#16B364]/45">
@@ -1110,7 +1110,7 @@ export default function HomePage({
                   )}
                 </div>
                 <h3 className="font-serif text-lg sm:text-xl font-bold text-[#FFFFFF] truncate">
-                  {lang === 'en' ? activeExamInSidebar.name : activeExamInSidebar.nameMr}
+                  {lang === 'en' ? activeExamInSidebar.name : activeExamInSidebar.nameHi}
                 </h3>
               </div>
               <button
@@ -1146,7 +1146,7 @@ export default function HomePage({
                             : 'hover:bg-[#0C1A12]/10 dark:hover:bg-[#0C1A12]'
                         }`}
                       >
-                        {lang === 'en' ? ex.name : ex.nameMr}
+                        {lang === 'en' ? ex.name : ex.nameHi}
                       </button>
                     );
                   })}
@@ -1173,7 +1173,7 @@ export default function HomePage({
                               : 'border-[#CDD9D4] hover:border-[#16B364]'
                           }`}
                         >
-                          {lang === 'en' ? cat.title : cat.titleMr}
+                          {lang === 'en' ? cat.title : cat.titleHi}
                         </button>
                       );
                     })}
@@ -1185,7 +1185,7 @@ export default function HomePage({
                     <Info className="w-4 h-4 text-[#16B364]" /> {t.aboutExamLbl}
                   </div>
                   <p className="leading-relaxed font-medium">
-                    {lang === 'en' ? activeExamInSidebar.about : activeExamInSidebar.aboutMr}
+                    {lang === 'en' ? activeExamInSidebar.about : activeExamInSidebar.aboutHi}
                   </p>
                 </div>
 
@@ -1197,7 +1197,7 @@ export default function HomePage({
                     <p className="leading-relaxed font-medium">
                       {lang === 'en'
                         ? activeExamInSidebar.eligibility
-                        : activeExamInSidebar.eligibilityMr}
+                        : activeExamInSidebar.eligibilityHi}
                     </p>
                   </div>
 
@@ -1206,7 +1206,7 @@ export default function HomePage({
                       <Calendar className="w-4 h-4" /> {t.ageLbl}
                     </div>
                     <p className="leading-relaxed font-medium">
-                      {lang === 'en' ? activeExamInSidebar.ageGroup : activeExamInSidebar.ageGroupMr}
+                      {lang === 'en' ? activeExamInSidebar.ageGroup : activeExamInSidebar.ageGroupHi}
                     </p>
                   </div>
                 </div>
@@ -1216,7 +1216,7 @@ export default function HomePage({
                     <Layers className="w-4 h-4" /> {t.stagesLbl}
                   </div>
                   <p className="leading-relaxed font-medium">
-                    {lang === 'en' ? activeExamInSidebar.stages : activeExamInSidebar.stagesMr}
+                    {lang === 'en' ? activeExamInSidebar.stages : activeExamInSidebar.stagesHi}
                   </p>
                 </div>
 
@@ -1225,7 +1225,7 @@ export default function HomePage({
                     <BookMarked className="w-4 h-4 text-[#16B364]" /> {t.syllabusLbl}
                   </div>
                   <p className="leading-relaxed font-medium">
-                    {lang === 'en' ? activeExamInSidebar.syllabus : activeExamInSidebar.syllabusMr}
+                    {lang === 'en' ? activeExamInSidebar.syllabus : activeExamInSidebar.syllabusHi}
                   </p>
                 </div>
 
@@ -1291,12 +1291,12 @@ export default function HomePage({
               <div className={`bg-gradient-to-br ${book.spineColor} text-[#FFFFFF] p-6 space-y-2`}>
                 <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider">
                   <span className={book.accent}>
-                    {lang === 'en' ? book.edition : book.editionMr}
+                    {lang === 'en' ? book.edition : book.editionHi}
                   </span>
                   <BookOpen className="w-4 h-4 text-[#FFFFFF]/90" />
                 </div>
                 <h3 className="font-serif text-base font-bold text-[#FFFFFF] leading-snug">
-                  {lang === 'en' ? book.title : book.titleMr}
+                  {lang === 'en' ? book.title : book.titleHi}
                 </h3>
               </div>
 
@@ -1334,10 +1334,10 @@ export default function HomePage({
             <div className="flex items-start justify-between gap-3 border-b border-[#CDD9D4] dark:border-[#1E3328] pb-3">
               <div>
                 <h3 className="font-serif text-lg font-bold">
-                  {lang === 'en' ? activeBookQb.title : activeBookQb.titleMr}
+                  {lang === 'en' ? activeBookQb.title : activeBookQb.titleHi}
                 </h3>
                 <p className={`text-xs font-medium ${mutedText}`}>
-                  {lang === 'en' ? activeBookQb.edition : activeBookQb.editionMr}
+                  {lang === 'en' ? activeBookQb.edition : activeBookQb.editionHi}
                 </p>
               </div>
               <button
@@ -1432,25 +1432,25 @@ export default function HomePage({
                 {[
                   {
                     name: 'UPSC Online Application',
-                    nameMr: 'UPSC ऑनलाईन अर्ज पोर्टल',
+                    nameHi: 'UPSC ऑनलाइन आवेदन पोर्टल',
                     sub: 'upsconline.nic.in',
                     url: 'https://upsconline.nic.in',
                   },
                   {
                     name: 'MPSC Online Application',
-                    nameMr: 'MPSC ऑनलाईन अर्ज पोर्टल',
+                    nameHi: 'MPSC ऑनलाइन आवेदन पोर्टल',
                     sub: 'mpsconline.gov.in',
                     url: 'https://mpsconline.gov.in',
                   },
                   {
                     name: 'SSC Official Portal',
-                    nameMr: 'SSC अधिकृत पोर्टल',
+                    nameHi: 'SSC आधिकारिक पोर्टल',
                     sub: 'ssc.gov.in',
                     url: 'https://ssc.gov.in',
                   },
                   {
                     name: 'IBPS Banking Portal',
-                    nameMr: 'IBPS बँकिंग पोर्टल',
+                    nameHi: 'IBPS बैंकिंग पोर्टल',
                     sub: 'ibps.in',
                     url: 'https://www.ibps.in',
                   },
@@ -1463,7 +1463,7 @@ export default function HomePage({
                     className={`flex items-center justify-between p-3.5 rounded-2xl border hover:border-[#16B364] transition ${subSurface}`}
                   >
                     <div>
-                      <div className="text-xs font-extrabold">{lang === 'en' ? link.name : link.nameMr}</div>
+                      <div className="text-xs font-extrabold">{lang === 'en' ? link.name : link.nameHi}</div>
                       <div className={`text-[11px] font-medium ${mutedText}`}>{link.sub}</div>
                     </div>
                     <ExternalLink className="w-4 h-4 text-[#16B364]" />
@@ -1553,17 +1553,17 @@ export default function HomePage({
               {
                 tag: 'MPSC',
                 text: 'MPSC Rajyaseva & Group B/C Combined Schedule & Syllabus Circular',
-                textMr: 'MPSC राज्यसेवा व गट-ब/क संयुक्त वेळापत्रक व अभ्यासक्रम सूचना',
+                textHi: 'MPSC राज्यसेवा व समूह-ब/क संयुक्त कार्यक्रम व पाठ्यक्रम सूचना',
               },
               {
                 tag: 'UPSC',
                 text: 'UPSC CSE / CDS / NDA / CAPF Examination Calendar & DAF Guidelines',
-                textMr: 'UPSC नागरी सेवा / CDS / NDA / CAPF परीक्षा वेळापत्रक व सूचना',
+                textHi: 'UPSC नागरिक सेवा / CDS / NDA / CAPF परीक्षा कार्यक्रम व दिशा-निर्देश',
               },
               {
                 tag: 'GOVT / PSU',
                 text: 'SSC, Banking (IBPS/SBI/RBI), Insurance, Railways & PSU Recruitment Bulletins',
-                textMr: 'SSC, बँकिंग (IBPS/SBI/RBI), विमा, रेल्वे व PSU भरती अद्यतने',
+                textHi: 'SSC, बैंकिंग (IBPS/SBI/RBI), बीमा, रेलवे व PSU भर्ती अपडेट',
               },
             ].map((item) => (
               <div
@@ -1583,7 +1583,7 @@ export default function HomePage({
                   <span className={`font-bold ${mutedText}`}>{t.liveBadge}</span>
                 </div>
                 <p className="text-xs font-bold leading-relaxed">
-                  {lang === 'en' ? item.text : item.textMr}
+                  {lang === 'en' ? item.text : item.textHi}
                 </p>
               </div>
             ))}

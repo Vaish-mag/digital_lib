@@ -9,7 +9,7 @@ const TYPE_ICON = {
 };
 
 function formatTime(iso, lang) {
-  return new Date(iso).toLocaleString(lang === 'mr' ? 'mr-IN' : 'en-IN', {
+  return new Date(iso).toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN', {
     day: '2-digit',
     month: 'short',
     hour: '2-digit',
@@ -24,12 +24,12 @@ export default function RecentBooks({ materials, lang, theme }) {
     <div style={panelStyle} className="rounded-3xl border p-5 space-y-3 shadow-sm text-xs">
       <h2 className="font-serif text-lg font-bold flex items-center gap-2">
         <Clock3 className="w-4 h-4" style={{ color: 'var(--edb-forest)' }} />
-        {lang === 'mr' ? 'अलीकडे पाहिलेले साहित्य' : 'Recently Viewed Materials'}
+        {lang === 'hi' ? 'हाल में देखी गई सामग्री' : 'Recently Viewed Materials'}
       </h2>
 
       {materials.length === 0 ? (
         <p style={{ color: mutedText }} className="font-semibold">
-          {lang === 'mr' ? 'अद्याप कोणतीही क्रिया नाही.' : 'Nothing viewed yet — open a book or lecture to see it here.'}
+          {lang === 'hi' ? 'अभी तक कुछ नहीं देखा गया — यहां देखने के लिए कोई पुस्तक या व्याख्यान खोलें।' : 'Nothing viewed yet — open a book or lecture to see it here.'}
         </p>
       ) : (
         <div className="space-y-2">

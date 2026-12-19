@@ -160,11 +160,11 @@ export default function TeacherDashboard({
         <div className="pt-4 mt-4 border-t border-[#CDD9D4] dark:border-[#1E3328] flex items-center justify-between gap-2 text-xs">
           <button
             type="button"
-            onClick={() => setLang(lang === 'en' ? 'mr' : 'en')}
+            onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
             className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#16B364] to-[#16B364] hover:brightness-110 text-[#07120C] font-extrabold transition shadow-sm"
           >
             <Globe className="w-3.5 h-3.5" />
-            <span>{lang === 'en' ? 'मराठी' : 'ENG'}</span>
+            <span>{lang === 'en' ? 'हिंदी' : 'ENG'}</span>
           </button>
           <button
             type="button"

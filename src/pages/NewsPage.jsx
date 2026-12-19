@@ -44,28 +44,28 @@ const NEWS_PAGE_TEXT = {
     noDesc: 'Open this bulletin to view source details and the original publisher article.',
     articlesShown: 'articles shown',
   },
-  mr: {
-    backHome: 'मुख्यपृष्ठावर जा',
-    eyebrow: 'द्विभाषिक चालू घडामोडी कक्ष',
-    title: 'ताज्या बातम्या व चालू घडामोडी',
+  hi: {
+    backHome: 'मुख्य पृष्ठ पर जाएं',
+    eyebrow: 'द्विभाषी करेंट अफेयर्स डेस्क',
+    title: 'ताज़ा समाचार व करेंट अफेयर्स',
     subtitle:
-      'स्पर्धा परीक्षांसाठी उपयुक्त राष्ट्रीय, आंतरराष्ट्रीय, बँकिंग, अर्थव्यवस्था, विज्ञान व तंत्रज्ञान, संरक्षण, पर्यावरण, शिक्षण आणि महाराष्ट्र विषयक अद्ययावत बातम्या.',
-    searchPlaceholder: 'बातमी, विषय किंवा कीवर्ड शोधा (थेट शोधासाठी Enter दाबा)...',
-    searchBtn: 'शोधा',
-    clearBtn: 'पुसा',
-    featuredBadge: 'प्रमुख चालू घडामोडी',
-    readMore: 'पुढे वाचा',
-    loadMore: 'अधिक बातम्या पहा',
-    loadingMore: 'अधिक बातम्या लोड होत आहेत...',
-    loadingInitial: 'परीक्षाभिमुख चालू घडामोडी लोड होत आहेत...',
-    noResults: 'निवडलेल्या फिल्टरनुसार बातम्या आढळल्या नाहीत.',
-    resetFilters: 'फिल्टर पूर्ववत करा',
-    refreshFeed: 'ताजे करा',
-    sourceTagLive: 'थेट बातम्या',
-    sourceTagCache: 'कॅश केलेले संकलन',
+      'प्रतियोगी परीक्षाओं के लिए उपयोगी राष्ट्रीय, अंतरराष्ट्रीय, बैंकिंग, अर्थव्यवस्था, विज्ञान व प्रौद्योगिकी, रक्षा, पर्यावरण, शिक्षा और महाराष्ट्र से जुड़े अद्यतन समाचार।',
+    searchPlaceholder: 'समाचार, विषय या कीवर्ड खोजें (लाइव खोज के लिए Enter दबाएं)...',
+    searchBtn: 'खोजें',
+    clearBtn: 'हटाएं',
+    featuredBadge: 'प्रमुख करेंट अफेयर्स',
+    readMore: 'आगे पढ़ें',
+    loadMore: 'और समाचार देखें',
+    loadingMore: 'और समाचार लोड हो रहे हैं...',
+    loadingInitial: 'परीक्षा-उपयोगी करेंट अफेयर्स लोड हो रहे हैं...',
+    noResults: 'चुने गए फिल्टर के अनुसार कोई समाचार नहीं मिला।',
+    resetFilters: 'फिल्टर रीसेट करें',
+    refreshFeed: 'ताज़ा करें',
+    sourceTagLive: 'लाइव फ़ीड',
+    sourceTagCache: 'कैश्ड फ़ीड',
     sourceTagFallback: 'संदर्भ बुलेटिन',
-    noDesc: 'मूळ बातमी व स्रोत माहिती पाहण्यासाठी पुढे वाचा वर क्लिक करा.',
-    articlesShown: 'बातम्या उपलब्ध',
+    noDesc: 'मूल समाचार व स्रोत जानकारी देखने के लिए आगे पढ़ें पर क्लिक करें।',
+    articlesShown: 'समाचार उपलब्ध',
   },
 };
 
@@ -184,7 +184,7 @@ export default function NewsPage({
   const getCategoryLabel = (catId) => {
     const found = NEWS_CATEGORIES.find((c) => c.id === catId);
     if (!found) return catId || 'National';
-    return lang === 'mr' ? found.labelMr : found.label;
+    return lang === 'hi' ? found.labelHi : found.label;
   };
 
   const cardSurface = darkMode
@@ -347,7 +347,7 @@ export default function NewsPage({
                         : 'border-[#D9C8A5] dark:border-[#4D412A] hover:border-[#C69B42]'
                     }`}
                   >
-                    {lang === 'mr' ? cat.labelMr : cat.label}
+                    {lang === 'hi' ? cat.labelHi : cat.label}
                   </button>
                 );
               })}
@@ -438,7 +438,7 @@ export default function NewsPage({
                         {getCategoryLabel(featuredArticle.examCategory)}
                       </span>
                       <span className="px-2.5 py-0.5 rounded-full border border-[#D9C8A5] dark:border-[#4D412A]">
-                        {featuredArticle.language === 'mr' ? 'मराठी' : 'English'}
+                        {featuredArticle.language === 'hi' ? 'हिंदी' : 'English'}
                       </span>
                     </div>
 
@@ -510,7 +510,7 @@ export default function NewsPage({
                             </div>
                           )}
                           <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#2A200F]/85 text-[#FFF8E9] border border-[#C69B42]/50 text-[10px] font-bold">
-                            {article.language === 'mr' ? 'मराठी' : 'English'}
+                            {article.language === 'hi' ? 'हिंदी' : 'English'}
                           </span>
                         </div>
 

@@ -26,16 +26,16 @@ const CAROUSEL_TEXT = {
     fallbackNote: 'Reference Current Affairs Bulletin',
     noDesc: 'Click to read headline details, source summary, and verified publisher link.',
   },
-  mr: {
-    label: 'ताज्या बातम्या व चालू घडामोडी',
-    subBadge: 'स्पर्धा परीक्षा विशेष द्विभाषिक संक्षेप',
-    viewAll: 'सर्व बातम्या पहा',
-    readBrief: 'सविस्तर सारांश वाचा',
-    loading: 'परीक्षाभिमुख चालू घडामोडी लोड होत आहेत...',
-    prev: 'मागील बातमी',
-    next: 'पुढील बातमी',
-    fallbackNote: 'संदर्भ चालू घडामोडी बुलेटिन',
-    noDesc: 'मूळ बातमीचा सारांश व संदर्भ लिंक पाहण्यासाठी येथे क्लिक करा.',
+  hi: {
+    label: 'ताज़ा समाचार व करेंट अफेयर्स',
+    subBadge: 'प्रतियोगी परीक्षा विशेष द्विभाषी संक्षेप',
+    viewAll: 'सभी समाचार देखें',
+    readBrief: 'विस्तृत सारांश पढ़ें',
+    loading: 'परीक्षा-उपयोगी करेंट अफेयर्स लोड हो रहे हैं...',
+    prev: 'पिछली खबर',
+    next: 'अगली खबर',
+    fallbackNote: 'संदर्भ करेंट अफेयर्स बुलेटिन',
+    noDesc: 'मूल समाचार का सारांश और संदर्भ लिंक देखने के लिए यहां क्लिक करें।',
   },
 };
 
@@ -143,7 +143,7 @@ export default function NewsCarousel({
   const getCategoryLabel = (catId) => {
     const found = NEWS_CATEGORIES.find((c) => c.id === catId);
     if (!found) return catId || 'Current Affairs';
-    return lang === 'mr' ? found.labelMr : found.label;
+    return lang === 'hi' ? found.labelHi : found.label;
   };
 
   const upcomingSlides = useMemo(() => {
@@ -266,7 +266,7 @@ export default function NewsCarousel({
                       : 'border-[#CDD9D4] bg-[#F7FAF9] text-[#0C1A12]'
                   }`}
                 >
-                  {activeSlide.language === 'mr' ? 'मराठी' : 'English'}
+                  {activeSlide.language === 'hi' ? 'हिंदी' : 'English'}
                 </span>
               </div>
 
