@@ -376,6 +376,40 @@ const LABELS = {
         ],
       },
       {
+        category: 'SSC CGL & CHSL — Question Bank by Year (Shift-wise)',
+        sets: [
+          {
+            title: 'SSC CHSL Tier-I 2023',
+            files: [
+              { name: '08 Aug 2023 — Shift 1', url: 'https://vault.sscdrishti.com/english_file_uploads/1748943757_SSC-CHSL-Tier-I-Question-Paper-English-08-August-2023-Shift-1.pdf' },
+              { name: '08 Aug 2023 — Shift 2', url: 'https://vault.sscdrishti.com/english_file_uploads/1748943760_SSC-CHSL-Tier-I-Question-Paper-English-08-August-2023-Shift-2.pdf' },
+              { name: '07 Aug 2023 — Shift 1', url: 'https://vault.sscdrishti.com/english_file_uploads/1748943743_SSC-CHSL-Tier-I-Question-Paper-English-07-August-2023-Shift-1.pdf' },
+            ],
+          },
+          {
+            title: 'SSC CGL Tier-I 2021 (Hindi)',
+            files: [
+              { name: '24 Aug 2021 — Shift 1', url: 'https://vault.sscdrishti.com/english_file_uploads/1765173491_SSC-CGL-Tier-I-Question-Paper-Hindi-24-August-2021-Shift-1.pdf' },
+              { name: '23 Aug 2021 — Shift 1', url: 'https://vault.sscdrishti.com/english_file_uploads/1765173327_SSC-CGL-Tier-I-Question-Paper-Hindi-23-August-2021-Shift-1.pdf' },
+              { name: '20 Aug 2021 — Shift 1', url: 'https://vault.sscdrishti.com/english_file_uploads/1765173100_SSC-CGL-Tier-I-Question-Paper-Hindi-20-August-2021-Shift-1.pdf' },
+            ],
+          },
+        ],
+      },
+      {
+        category: 'RRB NTPC — Question Bank by Year (Shift-wise)',
+        sets: [
+          {
+            title: 'Graduate Level CBT-2, 2025',
+            files: [
+              { name: '13 Oct 2025 — Shift I (English)', url: 'https://vault.sscdrishti.com/english_file_uploads/1768643348_RRB-NTPC-Graduate-level-CBT-2-Question-Paper-English-13-10-2025-Shift-I.pdf' },
+              { name: '13 Oct 2025 — Shift II (English)', url: 'https://vault.sscdrishti.com/english_file_uploads/1768643348_RRB-NTPC-Graduate-level-CBT-2-Question-Paper-English-13-10-2025-Shift-II.pdf' },
+              { name: '13 Oct 2025 — Shift I (Hindi)', url: 'https://vault.sscdrishti.com/english_file_uploads/1768643213_RRB-NTPC-Graduate-level-CBT-2-Question-Paper-Hindi-13-10-2025-Shift-I.pdf' },
+            ],
+          },
+        ],
+      },
+      {
         category: 'Union Budget & Economic Survey 2026–27',
         sets: [
           {
@@ -738,6 +772,40 @@ const LABELS = {
             files: [
               { name: 'सामान्य अध्ययन पेपर 1', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-4-1.pdf' },
               { name: 'सामान्य अध्ययन पेपर 2 (CSAT)', url: 'https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-4-1.pdf' },
+            ],
+          },
+        ],
+      },
+      {
+        category: 'SSC CGL व CHSL — वर्षवार प्रश्न बैंक (शिफ्ट-वार)',
+        sets: [
+          {
+            title: 'SSC CHSL टियर-I 2023',
+            files: [
+              { name: '08 अगस्त 2023 — शिफ्ट 1', url: 'https://vault.sscdrishti.com/english_file_uploads/1748943757_SSC-CHSL-Tier-I-Question-Paper-English-08-August-2023-Shift-1.pdf' },
+              { name: '08 अगस्त 2023 — शिफ्ट 2', url: 'https://vault.sscdrishti.com/english_file_uploads/1748943760_SSC-CHSL-Tier-I-Question-Paper-English-08-August-2023-Shift-2.pdf' },
+              { name: '07 अगस्त 2023 — शिफ्ट 1', url: 'https://vault.sscdrishti.com/english_file_uploads/1748943743_SSC-CHSL-Tier-I-Question-Paper-English-07-August-2023-Shift-1.pdf' },
+            ],
+          },
+          {
+            title: 'SSC CGL टियर-I 2021 (हिंदी)',
+            files: [
+              { name: '24 अगस्त 2021 — शिफ्ट 1', url: 'https://vault.sscdrishti.com/english_file_uploads/1765173491_SSC-CGL-Tier-I-Question-Paper-Hindi-24-August-2021-Shift-1.pdf' },
+              { name: '23 अगस्त 2021 — शिफ्ट 1', url: 'https://vault.sscdrishti.com/english_file_uploads/1765173327_SSC-CGL-Tier-I-Question-Paper-Hindi-23-August-2021-Shift-1.pdf' },
+              { name: '20 अगस्त 2021 — शिफ्ट 1', url: 'https://vault.sscdrishti.com/english_file_uploads/1765173100_SSC-CGL-Tier-I-Question-Paper-Hindi-20-August-2021-Shift-1.pdf' },
+            ],
+          },
+        ],
+      },
+      {
+        category: 'RRB NTPC — वर्षवार प्रश्न बैंक (शिफ्ट-वार)',
+        sets: [
+          {
+            title: 'ग्रेजुएट लेवल CBT-2, 2025',
+            files: [
+              { name: '13 अक्टूबर 2025 — शिफ्ट I (अंग्रेज़ी)', url: 'https://vault.sscdrishti.com/english_file_uploads/1768643348_RRB-NTPC-Graduate-level-CBT-2-Question-Paper-English-13-10-2025-Shift-I.pdf' },
+              { name: '13 अक्टूबर 2025 — शिफ्ट II (अंग्रेज़ी)', url: 'https://vault.sscdrishti.com/english_file_uploads/1768643348_RRB-NTPC-Graduate-level-CBT-2-Question-Paper-English-13-10-2025-Shift-II.pdf' },
+              { name: '13 अक्टूबर 2025 — शिफ्ट I (हिंदी)', url: 'https://vault.sscdrishti.com/english_file_uploads/1768643213_RRB-NTPC-Graduate-level-CBT-2-Question-Paper-Hindi-13-10-2025-Shift-I.pdf' },
             ],
           },
         ],
