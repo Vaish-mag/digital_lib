@@ -59,8 +59,8 @@ export default function TeacherDashboard({
     : { backgroundColor: '#FFFFFF', color: '#101C2C', borderColor: '#E2D6BC' };
 
   const inputStyle = darkMode
-    ? { backgroundColor: '#0B1D30', color: '#FAF6EE', borderColor: '#1C3A52' }
-    : { backgroundColor: '#FAF6EE', color: '#101C2C', borderColor: '#E2D6BC' };
+    ? { color: '#FAF6EE', borderColor: '#1C3A52' }
+    : { color: '#101C2C', borderColor: '#E2D6BC' };
 
   const handleAttendanceSubmit = (e) => {
     e.preventDefault();
@@ -111,6 +111,9 @@ export default function TeacherDashboard({
     setSavedMsg('Question bank uploaded.');
   };
 
+  const fieldClass =
+    'w-full px-0 py-2.5 border-0 border-b-2 bg-transparent outline-none focus:border-[#2E5C8A] transition';
+
   return (
     <div
       style={pageStyle}
@@ -120,18 +123,21 @@ export default function TeacherDashboard({
     >
       <aside
         style={panelStyle}
-        className="w-full lg:w-72 border-b lg:border-b-0 lg:border-r p-4 flex flex-col justify-between shrink-0"
+        className="w-full lg:w-80 border-b lg:border-b-0 lg:border-r p-6 flex flex-col justify-between shrink-0"
       >
-        <div className="space-y-4">
-          <div className="p-4 rounded-2xl bg-gradient-to-br from-[#4F7861] via-[#2E5C8A] to-[#10263F] text-[#FFFFFF] shadow-md">
-            <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#8CB4DE]">
+        <div className="space-y-8">
+          <div
+            className="p-5 bg-gradient-to-br from-[#4F7861] via-[#2E5C8A] to-[#10263F] text-[#FFFFFF] shadow-md"
+            style={{ borderRadius: '1.75rem 1.75rem 1.75rem 0' }}
+          >
+            <div className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#A8C4AE]">
               Teacher Portal
             </div>
-            <div className="font-serif text-base font-bold mt-0.5">{user.name}</div>
+            <div className="font-serif text-lg font-bold mt-1">{user.name}</div>
             <div className="text-[11px] text-[#FAF6EE]/85">ID: {user.id}</div>
           </div>
 
-          <nav className="flex lg:flex-col gap-1.5 overflow-x-auto text-xs khadi-scrollbar">
+          <nav className="flex lg:flex-col gap-1 overflow-x-auto text-xs khadi-scrollbar">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeNav === item.id;
@@ -143,13 +149,13 @@ export default function TeacherDashboard({
                     setActiveNav(item.id);
                     setSavedMsg('');
                   }}
-                  className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl font-bold whitespace-nowrap transition ${
+                  className={`flex items-center gap-3 px-3 py-3 font-bold whitespace-nowrap transition border-l-2 ${
                     isActive
-                      ? 'bg-gradient-to-r from-[#4F7861] to-[#10263F] text-[#FFFFFF] shadow-sm'
-                      : 'hover:bg-[#101C2C]/10'
+                      ? 'border-l-[#2E5C8A] text-[#2E5C8A]'
+                      : 'border-l-transparent opacity-70 hover:opacity-100 hover:border-l-[#4F7861]'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#A8C4AE]' : ''}`} />
+                  <Icon className="w-4 h-4 shrink-0" />
                   <span>{item.label}</span>
                 </button>
               );
@@ -157,11 +163,11 @@ export default function TeacherDashboard({
           </nav>
         </div>
 
-        <div className="pt-4 mt-4 border-t border-[#E2D6BC] dark:border-[#1C3A52] flex items-center justify-between gap-2 text-xs">
+        <div className="pt-5 mt-5 border-t border-[#E2D6BC] dark:border-[#1C3A52] flex items-center justify-between gap-2 text-xs">
           <button
             type="button"
             onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#2E5C8A] to-[#2E5C8A] hover:brightness-110 text-[#081322] font-extrabold transition shadow-sm"
+            className="underline-grow flex items-center gap-1 font-extrabold"
           >
             <Globe className="w-3.5 h-3.5" />
             <span>{lang === 'en' ? 'हिंदी' : 'ENG'}</span>
@@ -169,7 +175,7 @@ export default function TeacherDashboard({
           <button
             type="button"
             onClick={() => setDarkMode(!darkMode)}
-            className="p-2 rounded-full border border-[#E2D6BC] dark:border-[#1C3A52] hover:border-[#2E5C8A] transition"
+            className="p-2 border border-[#E2D6BC] dark:border-[#1C3A52] hover:border-[#2E5C8A] transition"
             title="Toggle Theme"
           >
             {darkMode ? <Sun className="w-4 h-4 text-[#2E5C8A]" /> : <Moon className="w-4 h-4 text-[#101C2C]" />}
@@ -177,7 +183,7 @@ export default function TeacherDashboard({
           <button
             type="button"
             onClick={onLogout}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#c14545] to-[#7F1D1D] hover:brightness-110 text-[#FFFFFF] font-bold transition shadow-sm"
+            className="underline-grow flex items-center gap-1 font-bold text-[#991B1B]"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Exit</span>
@@ -185,43 +191,45 @@ export default function TeacherDashboard({
         </div>
       </aside>
 
-      <main className="flex-1 p-4 sm:p-[2.5%] space-y-6 text-xs">
-        <div style={panelStyle} className="rounded-3xl border p-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <main className="flex-1 p-6 sm:p-10 space-y-8 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#E2D6BC] dark:border-[#1C3A52]">
           <div>
-            <h1 className="font-serif text-xl sm:text-2xl font-bold">Teacher Workspace</h1>
-            <p className="opacity-80 mt-0.5 font-medium">
+            <h1 className="font-serif text-2xl sm:text-3xl font-bold">Teacher Workspace</h1>
+            <p className="opacity-80 mt-1 font-medium">
               Lectures: {videos.length} • Question Banks: {questionBanks.length} • Attendance Logs:{' '}
               {attendanceRecords.length}
             </p>
           </div>
           {savedMsg && (
-            <span className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#4F7861] to-[#10263F] text-[#FFFFFF] font-bold shadow-sm flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#2E5C8A]" />
+            <span className="px-3.5 py-1.5 rounded-full bg-[#4F7861] text-[#FFFFFF] font-bold shadow-sm flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4" />
               <span>{savedMsg}</span>
             </span>
           )}
         </div>
 
         {activeNav === 'overview' && (
-          <div className="grid sm:grid-cols-3 gap-4">
-            <div style={panelStyle} className="rounded-3xl border border-l-4 border-l-[#4F7861] p-5 shadow-sm">
-              <div className="opacity-80 font-bold">Total Lectures</div>
-              <div className="font-serif text-2xl font-bold mt-1 text-[#4F7861]">{videos.length}</div>
+          <div className="divide-y divide-[#E2D6BC] dark:divide-[#1C3A52] border-t border-b border-[#E2D6BC] dark:border-[#1C3A52]">
+            <div className="flex items-center justify-between py-5">
+              <div className="opacity-80 font-bold uppercase tracking-wide text-[11px]">Total Lectures</div>
+              <div className="font-serif text-3xl font-bold text-[#4F7861]">{videos.length}</div>
             </div>
-            <div style={panelStyle} className="rounded-3xl border border-l-4 border-l-[#4F7861] p-5 shadow-sm">
-              <div className="opacity-80 font-bold">Question Banks</div>
-              <div className="font-serif text-2xl font-bold mt-1 text-[#4F7861]">{questionBanks.length}</div>
+            <div className="flex items-center justify-between py-5">
+              <div className="opacity-80 font-bold uppercase tracking-wide text-[11px]">Question Banks</div>
+              <div className="font-serif text-3xl font-bold text-[#4F7861]">{questionBanks.length}</div>
             </div>
-            <div style={panelStyle} className="rounded-3xl border border-l-4 border-l-[#4F7861] p-5 shadow-sm">
-              <div className="opacity-80 font-bold">Attendance Entries</div>
-              <div className="font-serif text-2xl font-bold mt-1 text-[#4F7861]">{attendanceRecords.length}</div>
+            <div className="flex items-center justify-between py-5">
+              <div className="opacity-80 font-bold uppercase tracking-wide text-[11px]">Attendance Entries</div>
+              <div className="font-serif text-3xl font-bold text-[#4F7861]">{attendanceRecords.length}</div>
             </div>
           </div>
         )}
 
         {activeNav === 'attendance' && (
-          <form onSubmit={handleAttendanceSubmit} style={panelStyle} className="rounded-3xl border p-6 space-y-4 max-w-xl shadow-sm">
-            <h2 className="font-serif text-lg font-bold">Mark Batch Attendance</h2>
+          <form onSubmit={handleAttendanceSubmit} className="space-y-6 max-w-xl">
+            <h2 className="font-serif text-xl font-bold pb-4 border-b border-[#E2D6BC] dark:border-[#1C3A52]">
+              Mark Batch Attendance
+            </h2>
             <div>
               <label className="block font-bold mb-1">Batch</label>
               <input
@@ -229,7 +237,7 @@ export default function TeacherDashboard({
                 value={batch}
                 onChange={(e) => setBatch(e.target.value)}
                 style={inputStyle}
-                className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#2E5C8A]"
+                className={fieldClass}
               />
             </div>
             <div>
@@ -240,7 +248,7 @@ export default function TeacherDashboard({
                 onChange={(e) => setTopic(e.target.value)}
                 style={inputStyle}
                 placeholder="e.g., Indian Constitution - Preamble"
-                className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#2E5C8A]"
+                className={fieldClass}
               />
             </div>
             <div>
@@ -249,21 +257,23 @@ export default function TeacherDashboard({
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
                 style={inputStyle}
-                className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#2E5C8A]"
+                className={fieldClass}
               >
                 <option value="Present">Present</option>
                 <option value="Absent">Absent</option>
               </select>
             </div>
-            <button type="submit" className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#4F7861] to-[#10263F] hover:brightness-110 text-[#FFFFFF] font-extrabold transition shadow-sm">
+            <button type="submit" className="px-6 py-3 bg-[#4F7861] hover:bg-[#3D6350] text-[#FFFFFF] font-extrabold transition">
               Save Attendance
             </button>
           </form>
         )}
 
         {activeNav === 'lectures' && (
-          <form onSubmit={handleVideoSubmit} style={panelStyle} className="rounded-3xl border p-6 space-y-4 max-w-xl shadow-sm">
-            <h2 className="font-serif text-lg font-bold">Add Lecture / YouTube Link</h2>
+          <form onSubmit={handleVideoSubmit} className="space-y-6 max-w-xl">
+            <h2 className="font-serif text-xl font-bold pb-4 border-b border-[#E2D6BC] dark:border-[#1C3A52]">
+              Add Lecture / YouTube Link
+            </h2>
             <div>
               <label className="block font-bold mb-1">Lecture Title *</label>
               <input
@@ -272,7 +282,7 @@ export default function TeacherDashboard({
                 onChange={(e) => setVidTitle(e.target.value)}
                 style={inputStyle}
                 placeholder="Enter lecture title"
-                className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#2E5C8A]"
+                className={fieldClass}
               />
             </div>
             <div>
@@ -282,7 +292,7 @@ export default function TeacherDashboard({
                 value={vidExam}
                 onChange={(e) => setVidExam(e.target.value)}
                 style={inputStyle}
-                className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#2E5C8A]"
+                className={fieldClass}
               />
             </div>
             <div>
@@ -293,18 +303,20 @@ export default function TeacherDashboard({
                 onChange={(e) => setVidUrl(e.target.value)}
                 style={inputStyle}
                 placeholder="https://www.youtube.com/watch?v=..."
-                className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#2E5C8A]"
+                className={fieldClass}
               />
             </div>
-            <button type="submit" className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#4F7861] to-[#10263F] hover:brightness-110 text-[#FFFFFF] font-extrabold transition shadow-sm">
+            <button type="submit" className="px-6 py-3 bg-[#4F7861] hover:bg-[#3D6350] text-[#FFFFFF] font-extrabold transition">
               Publish Lecture
             </button>
           </form>
         )}
 
         {activeNav === 'qbs' && (
-          <form onSubmit={handleQbSubmit} style={panelStyle} className="rounded-3xl border p-6 space-y-4 max-w-xl shadow-sm">
-            <h2 className="font-serif text-lg font-bold">Upload Question Bank (Multiple Files)</h2>
+          <form onSubmit={handleQbSubmit} className="space-y-6 max-w-xl">
+            <h2 className="font-serif text-xl font-bold pb-4 border-b border-[#E2D6BC] dark:border-[#1C3A52]">
+              Upload Question Bank (Multiple Files)
+            </h2>
             <div>
               <label className="block font-bold mb-1">Question Bank Title *</label>
               <input
@@ -313,7 +325,7 @@ export default function TeacherDashboard({
                 onChange={(e) => setQbTitle(e.target.value)}
                 style={inputStyle}
                 placeholder="e.g., MPSC Polity & Geography QB"
-                className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#2E5C8A]"
+                className={fieldClass}
               />
             </div>
             <div>
@@ -323,7 +335,7 @@ export default function TeacherDashboard({
                 value={qbExam}
                 onChange={(e) => setQbExam(e.target.value)}
                 style={inputStyle}
-                className="w-full px-3.5 py-2.5 rounded-2xl border outline-none focus:border-[#2E5C8A]"
+                className={fieldClass}
               />
             </div>
             <div>
@@ -333,10 +345,10 @@ export default function TeacherDashboard({
                 multiple
                 onChange={(e) => setQbFiles(e.target.files || [])}
                 style={inputStyle}
-                className="w-full px-3.5 py-2 rounded-2xl border outline-none focus:border-[#2E5C8A]"
+                className={fieldClass}
               />
             </div>
-            <button type="submit" className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#4F7861] to-[#10263F] hover:brightness-110 text-[#FFFFFF] font-extrabold transition shadow-sm">
+            <button type="submit" className="px-6 py-3 bg-[#4F7861] hover:bg-[#3D6350] text-[#FFFFFF] font-extrabold transition">
               Upload Question Bank
             </button>
           </form>
