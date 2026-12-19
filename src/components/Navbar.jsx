@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   BookOpen,
   Bell,
@@ -59,7 +59,15 @@ export default function Navbar({
   onOpenRegister = () => {},
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const t = NAV_LABELS[lang] || NAV_LABELS.en;
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleSectionLink = (e, sectionId) => {
     e.preventDefault();
@@ -79,26 +87,62 @@ export default function Navbar({
       <button
         type="button"
         onClick={() => setNavVisible(true)}
-        className="fixed top-4 right-4 z-50 flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#4F7861] to-[#10263F] hover:brightness-110 text-[#FFFFFF] text-xs font-bold shadow-xl backdrop-blur-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5C8A]"
+        className="fixed top-0 right-6 z-50 flex items-center gap-2 px-4 py-2.5 bg-[#101C2C] hover:bg-[#10263F] text-[#FAF6EE] text-[11px] font-bold uppercase tracking-[0.15em] shadow-xl transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5C8A]"
       >
-        <Eye className="w-4 h-4 text-[#2E5C8A]" />
+        <Eye className="w-3.5 h-3.5 text-[#8CB4DE]" />
         <span>{t.showNav}</span>
       </button>
     );
   }
 
-  const headerBg = darkMode
-    ? 'bg-[#10263F]/95 text-[#FAF6EE] border-[#1C3A52]'
-    : 'bg-[#FFFFFF]/95 text-[#101C2C] border-[#E2D6BC]';
+  const navLinkBase = darkMode ? 'text-[#FAF6EE]' : 'text-[#101C2C]';
+  const utilityBorder = darkMode ? 'border-[#1C3A52]' : 'border-[#E2D6BC]';
 
-  const pillHover = darkMode
-    ? 'hover:bg-[#101C2C] text-[#FAF6EE]'
-    : 'hover:bg-[#FAF6EE] text-[#101C2C]';
+  const navLinks = [
+    { key: 'home', label: t.home, href: '#home', active: activeRoute === 'home', onClick: (e) => handleSectionLink(e, 'home') },
+    {
+      key: 'news',
+      label: t.news,
+      href: '/news',
+      icon: Newspaper,
+      active: activeRoute === 'news' || activeRoute === 'news-detail',
+      onClick: (e) => {
+        e.preventDefault();
+        setMobileMenuOpen(false);
+        onNavigateNews();
+      },
+    },
+    { key: 'about', label: t.about, href: '#about', onClick: (e) => handleSectionLink(e, 'about') },
+    { key: 'courses', label: t.courses, href: '#courses', onClick: (e) => handleSectionLink(e, 'courses') },
+    { key: 'library', label: t.library, href: '#library', onClick: (e) => handleSectionLink(e, 'library') },
+    { key: 'testSeries', label: t.testSeries, href: '#apply-test', onClick: (e) => handleSectionLink(e, 'apply-test') },
+  ];
 
   return (
-    <header className="sticky top-2.5 z-40 khadi-container">
+    <header
+      className={`sticky top-0 z-40 border-b backdrop-blur-md transition-all duration-300 ${utilityBorder} ${
+        darkMode ? 'bg-[#0B1D30]/95' : 'bg-[#FAF6EE]/95'
+      }`}
+    >
+      {/* Thin utility strip */}
+      <div className={`hidden md:block border-b ${utilityBorder}`}>
+        <div className="editorial-container flex items-center justify-end h-7 text-[10px] font-bold uppercase tracking-[0.2em]">
+          <button
+            type="button"
+            onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
+            className="flex items-center gap-1.5 hover:text-[#2E5C8A] transition"
+          >
+            <Globe className="w-3 h-3" />
+            <span>{lang === 'en' ? 'हिंदी' : 'ENGLISH'}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Main masthead row */}
       <div
-        className={`rounded-2xl lg:rounded-full border px-3.5 sm:px-5 h-16 flex items-center justify-between gap-2 backdrop-blur-md shadow-sm transition-colors ${headerBg}`}
+        className={`editorial-container flex items-center justify-between gap-4 transition-all duration-300 ${
+          scrolled ? 'h-16' : 'h-20'
+        }`}
       >
         {/* Brand */}
         <a
@@ -108,125 +152,67 @@ export default function Navbar({
             setMobileMenuOpen(false);
             onNavigateHome('home');
           }}
-          className="flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5C8A] rounded-full pr-1"
+          className="flex items-center gap-3 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5C8A]"
         >
-          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#4F7861] to-[#10263F] text-[#8CB4DE] flex items-center justify-center shadow-sm">
-            <BookOpen className="w-4 h-4" />
+          <div className="w-10 h-10 border-2 border-[#101C2C] dark:border-[#FAF6EE] flex items-center justify-center shrink-0">
+            <BookOpen className="w-4.5 h-4.5" />
           </div>
-          <span className="hidden md:inline font-serif font-bold text-sm lg:text-[15px] tracking-tight">
+          <span className="hidden md:inline font-serif font-bold text-lg lg:text-xl tracking-tight leading-none">
             {t.brand}
           </span>
-          <span className="md:hidden font-serif font-bold text-sm tracking-tight">
+          <span className="md:hidden font-serif font-bold text-base tracking-tight">
             {t.brandShort}
           </span>
         </a>
 
-        {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-1 text-xs font-semibold">
-          <a
-            href="#home"
-            onClick={(e) => handleSectionLink(e, 'home')}
-            className={`px-3 py-1.5 rounded-full transition ${
-              activeRoute === 'home' ? 'bg-gradient-to-r from-[#4F7861] to-[#10263F] text-[#FFFFFF] shadow-sm' : pillHover
-            }`}
-          >
-            {t.home}
-          </a>
-          <a
-            href="/news"
-            onClick={(e) => {
-              e.preventDefault();
-              setMobileMenuOpen(false);
-              onNavigateNews();
-            }}
-            className={`px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 transition ${
-              activeRoute === 'news' || activeRoute === 'news-detail'
-                ? 'bg-gradient-to-r from-[#4F7861] to-[#10263F] text-[#FFFFFF] shadow-sm'
-                : pillHover
-            }`}
-          >
-            <Newspaper className="w-3.5 h-3.5 text-[#2E5C8A]" />
-            <span>{t.news}</span>
-          </a>
-          <a
-            href="#about"
-            onClick={(e) => handleSectionLink(e, 'about')}
-            className={`px-3 py-1.5 rounded-full transition ${pillHover}`}
-          >
-            {t.about}
-          </a>
-          <a
-            href="#courses"
-            onClick={(e) => handleSectionLink(e, 'courses')}
-            className={`px-3 py-1.5 rounded-full transition ${pillHover}`}
-          >
-            {t.courses}
-          </a>
-          <a
-            href="#library"
-            onClick={(e) => handleSectionLink(e, 'library')}
-            className={`px-3 py-1.5 rounded-full transition ${pillHover}`}
-          >
-            {t.library}
-          </a>
-          <a
-            href="#apply-test"
-            onClick={(e) => handleSectionLink(e, 'apply-test')}
-            className={`px-3 py-1.5 rounded-full transition ${pillHover}`}
-          >
-            {t.testSeries}
-          </a>
+        {/* Desktop Nav — underline-grow editorial links */}
+        <nav className="hidden xl:flex items-center gap-5 2xl:gap-7 text-[13px] font-bold uppercase tracking-wide">
+          {navLinks.map((link) => (
+            <a
+              key={link.key}
+              href={link.href}
+              onClick={link.onClick}
+              data-active={link.active ? 'true' : 'false'}
+              className={`underline-grow inline-flex items-center gap-1.5 pb-0.5 transition ${
+                link.active ? 'text-[#4F7861] dark:text-[#2E5C8A]' : `${navLinkBase} hover:text-[#4F7861] dark:hover:text-[#2E5C8A]`
+              }`}
+            >
+              {link.icon ? <link.icon className="w-3.5 h-3.5" /> : null}
+              <span>{link.label}</span>
+            </a>
+          ))}
         </nav>
 
-        {/* Action Buttons */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
-            className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#2E5C8A] to-[#2E5C8A] hover:brightness-110 text-[#081322] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#101C2C]"
-          >
-            <Globe className="w-3.5 h-3.5" />
-            <span>{lang === 'en' ? 'हिंदी' : 'ENG'}</span>
-          </button>
-
+        {/* Action cluster */}
+        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
           <a
             href="#notifications"
             onClick={(e) => handleSectionLink(e, 'notifications')}
             aria-label={t.notifications}
-            className={`relative p-2 rounded-full border transition ${
-              darkMode
-                ? 'border-[#1C3A52] hover:bg-[#101C2C]'
-                : 'border-[#E2D6BC] hover:bg-[#FAF6EE]'
-            }`}
+            className={`relative p-2 transition hover:text-[#2E5C8A] ${navLinkBase}`}
           >
-            <Bell className="w-3.5 h-3.5 text-[#2E5C8A]" />
-            <span className="w-2 h-2 rounded-full bg-[#B91C1C] absolute top-1 right-1" />
+            <Bell className="w-4 h-4" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#B91C1C] absolute top-1.5 right-1.5" />
           </a>
 
           <button
             type="button"
             onClick={() => setDarkMode(!darkMode)}
             aria-label="Toggle Theme"
-            className={`p-2 rounded-full border transition ${
-              darkMode
-                ? 'border-[#1C3A52] hover:bg-[#101C2C]'
-                : 'border-[#E2D6BC] hover:bg-[#FAF6EE]'
-            }`}
+            className={`p-2 transition hover:text-[#2E5C8A] ${navLinkBase}`}
           >
-            {darkMode ? (
-              <Sun className="w-3.5 h-3.5 text-[#2E5C8A]" />
-            ) : (
-              <Moon className="w-3.5 h-3.5 text-[#101C2C]" />
-            )}
+            {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
+
+          <span className={`hidden sm:block w-px h-6 mx-1 ${darkMode ? 'bg-[#1C3A52]' : 'bg-[#E2D6BC]'}`} />
 
           <button
             type="button"
             onClick={onOpenLogin}
-            className={`hidden sm:inline-flex px-3 py-1.5 rounded-full text-xs font-bold border transition ${
+            className={`hidden sm:inline-flex px-4 py-2 text-xs font-bold uppercase tracking-wide border transition ${
               darkMode
-                ? 'border-[#2E5C8A] text-[#FAF6EE] hover:bg-[#101C2C]'
-                : 'border-[#101C2C] text-[#101C2C] hover:bg-[#101C2C]/10'
+                ? 'border-[#FAF6EE] text-[#FAF6EE] hover:bg-[#FAF6EE] hover:text-[#101C2C]'
+                : 'border-[#101C2C] text-[#101C2C] hover:bg-[#101C2C] hover:text-[#FAF6EE]'
             }`}
           >
             {t.login}
@@ -235,7 +221,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => onOpenRegister('')}
-            className="hidden sm:inline-flex px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#4F7861] to-[#10263F] hover:brightness-110 text-[#FFFFFF] shadow-sm transition"
+            className="hidden sm:inline-flex px-4 py-2 text-xs font-bold uppercase tracking-wide bg-[#2E5C8A] hover:bg-[#101C2C] text-[#FFFFFF] transition"
           >
             {t.register}
           </button>
@@ -243,15 +229,10 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => setNavVisible(false)}
-            className={`hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-semibold border transition ${
-              darkMode
-                ? 'border-[#1C3A52] hover:bg-[#101C2C]'
-                : 'border-[#E2D6BC] hover:bg-[#FAF6EE]'
-            }`}
+            className={`hidden xl:inline-flex items-center gap-1 ml-1 px-2 py-2 text-[10px] font-bold uppercase tracking-wide transition hover:text-[#2E5C8A] ${navLinkBase}`}
             title={t.hideNav}
           >
             <EyeOff className="w-3.5 h-3.5" />
-            <span>{t.hideNav}</span>
           </button>
 
           {/* Mobile Drawer Trigger */}
@@ -260,104 +241,65 @@ export default function Navbar({
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label="Toggle Menu"
             aria-expanded={mobileMenuOpen}
-            className={`lg:hidden p-2 rounded-full border transition ${
-              darkMode
-                ? 'border-[#1C3A52] hover:bg-[#101C2C]'
-                : 'border-[#E2D6BC] hover:bg-[#FAF6EE]'
-            }`}
+            className={`xl:hidden p-2 border transition ${utilityBorder} ${navLinkBase}`}
           >
             {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
-      {/* Responsive Mobile Navigation Drawer */}
+      {/* Responsive Mobile Navigation Drawer — full-width editorial list */}
       {mobileMenuOpen && (
         <div
-          className={`lg:hidden mt-2 rounded-2xl border p-4 shadow-lg space-y-3 ${
-            darkMode
-              ? 'bg-[#10263F] text-[#FAF6EE] border-[#1C3A52]'
-              : 'bg-[#FFFFFF] text-[#101C2C] border-[#E2D6BC]'
+          className={`xl:hidden border-t ${utilityBorder} ${
+            darkMode ? 'bg-[#0B1D30] text-[#FAF6EE]' : 'bg-[#FAF6EE] text-[#101C2C]'
           }`}
         >
-          <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
-            <a
-              href="#home"
-              onClick={(e) => handleSectionLink(e, 'home')}
-              className={`px-3 py-2 rounded-xl border ${
-                activeRoute === 'home'
-                  ? 'bg-gradient-to-r from-[#4F7861] to-[#10263F] text-[#FFFFFF] border-transparent'
-                  : 'border-[#E2D6BC]/70'
-              }`}
-            >
-              {t.home}
-            </a>
-            <a
-              href="/news"
-              onClick={(e) => {
-                e.preventDefault();
-                setMobileMenuOpen(false);
-                onNavigateNews();
-              }}
-              className={`px-3 py-2 rounded-xl border flex items-center gap-1.5 ${
-                activeRoute === 'news' || activeRoute === 'news-detail'
-                  ? 'bg-gradient-to-r from-[#4F7861] to-[#10263F] text-[#FFFFFF] border-transparent'
-                  : 'border-[#E2D6BC]/70'
-              }`}
-            >
-              <Newspaper className="w-3.5 h-3.5 text-[#2E5C8A]" />
-              <span>{t.news}</span>
-            </a>
-            <a
-              href="#about"
-              onClick={(e) => handleSectionLink(e, 'about')}
-              className="px-3 py-2 rounded-xl border border-[#E2D6BC]/70"
-            >
-              {t.about}
-            </a>
-            <a
-              href="#courses"
-              onClick={(e) => handleSectionLink(e, 'courses')}
-              className="px-3 py-2 rounded-xl border border-[#E2D6BC]/70"
-            >
-              {t.courses}
-            </a>
-            <a
-              href="#library"
-              onClick={(e) => handleSectionLink(e, 'library')}
-              className="px-3 py-2 rounded-xl border border-[#E2D6BC]/70"
-            >
-              {t.library}
-            </a>
-            <a
-              href="#apply-test"
-              onClick={(e) => handleSectionLink(e, 'apply-test')}
-              className="px-3 py-2 rounded-xl border border-[#E2D6BC]/70"
-            >
-              {t.testSeries}
-            </a>
-          </div>
+          <div className="editorial-container py-2">
+            {navLinks.map((link, i) => (
+              <a
+                key={link.key}
+                href={link.href}
+                onClick={link.onClick}
+                className={`flex items-center gap-2 py-3.5 text-base font-serif font-bold ${
+                  i !== 0 ? `border-t ${utilityBorder}` : ''
+                } ${link.active ? 'text-[#4F7861] dark:text-[#2E5C8A]' : ''}`}
+              >
+                {link.icon ? <link.icon className="w-4 h-4" /> : null}
+                <span>{link.label}</span>
+              </a>
+            ))}
 
-          <div className="flex items-center gap-2 pt-1 border-t border-[#E2D6BC]/50 sm:hidden">
+            <div className={`flex items-center gap-2 py-3 border-t ${utilityBorder} sm:hidden`}>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenLogin();
+                }}
+                className="flex-1 py-2.5 text-xs font-bold uppercase tracking-wide border border-[#101C2C] dark:border-[#FAF6EE]"
+              >
+                {t.login}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenRegister('');
+                }}
+                className="flex-1 py-2.5 text-xs font-bold uppercase tracking-wide bg-[#2E5C8A] text-[#FFFFFF]"
+              >
+                {t.register}
+              </button>
+            </div>
+
             <button
               type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenLogin();
-              }}
-              className="flex-1 py-2 rounded-xl text-xs font-bold border border-[#101C2C]"
+              onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
+              className={`md:hidden flex items-center gap-1.5 py-3 text-xs font-bold uppercase tracking-wide border-t ${utilityBorder}`}
             >
-              {t.login}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenRegister('');
-              }}
-              className="flex-1 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#4F7861] to-[#10263F] text-[#FFFFFF]"
-            >
-              {t.register}
+              <Globe className="w-3.5 h-3.5" />
+              <span>{lang === 'en' ? 'हिंदी' : 'ENGLISH'}</span>
             </button>
           </div>
         </div>

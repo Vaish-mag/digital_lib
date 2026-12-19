@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import Reveal from './components/Reveal';
+import TextReveal from './components/TextReveal';
+import useParallax from './components/useParallax';
 import {
   BookOpen,
   Bell,
@@ -336,6 +338,7 @@ export default function HomePage({
 
   const [navVisible, setNavVisible] = useState(true);
   const [heroGlow, setHeroGlow] = useState({ x: 50, y: 45 });
+  const heroNumeralRef = useParallax(0.08);
 
   // Examination section state
   const [activeCategoryTab, setActiveCategoryTab] = useState('all');
@@ -483,86 +486,110 @@ export default function HomePage({
         onOpenRegister={openRegistration}
       />
 
-      {/* 3) Institutional Hero Banner */}
-      <section id="home" className="khadi-container pt-3 pb-4">
+      {/* 3) Institutional Hero Banner — full-bleed editorial composition */}
+      <section
+        id="home"
+        onMouseMove={handleHeroMouseMove}
+        className="relative overflow-hidden text-[#FFFFFF] border-b border-[#1C3A52]"
+        style={{
+          backgroundColor: '#101C2C',
+          backgroundImage: `radial-gradient(circle at ${heroGlow.x}% ${heroGlow.y}%, rgba(214, 143, 79, 0.28), transparent 46%), linear-gradient(160deg, #081322 0%, #101C2C 55%, #10263F 100%)`,
+        }}
+      >
         <div
-          onMouseMove={handleHeroMouseMove}
-          className="relative rounded-3xl border border-[#2E5C8A]/60 px-6 sm:px-10 py-10 sm:py-12 text-[#FFFFFF] overflow-hidden shadow-md"
-          style={{
-            backgroundColor: '#101C2C',
-            backgroundImage: `radial-gradient(circle at ${heroGlow.x}% ${heroGlow.y}%, rgba(214, 143, 79, 0.35), transparent 44%), linear-gradient(135deg, #081322 0%, #101C2C 48%, #10263F 100%)`,
-          }}
+          ref={heroNumeralRef}
+          aria-hidden="true"
+          className="parallax-layer ghost-numeral absolute -top-6 right-2 sm:right-6 text-[#FFFFFF]"
+          style={{ fontSize: 'clamp(9rem, 22vw, 20rem)', opacity: 0.05 }}
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-20 left-1/4 w-72 h-72 rounded-full bg-[#2E5C8A]/20 blur-3xl animate-soft-float"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 right-1/4 w-80 h-80 rounded-full bg-[#4F7861]/25 blur-3xl animate-soft-float"
-          />
+          {totalExamsCovered}
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/4 w-72 h-72 rounded-full bg-[#2E5C8A]/20 blur-3xl animate-soft-float"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-28 right-1/3 w-80 h-80 rounded-full bg-[#4F7861]/20 blur-3xl animate-soft-float"
+        />
 
-          <div className="relative z-10 grid lg:grid-cols-[1.15fr_0.85fr] gap-10 xl:gap-14 items-center">
-            <div className="max-w-xl text-left space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#2E5C8A]/20 border border-[#2E5C8A]/60 text-[#A8C4AE] text-xs font-bold tracking-wide">
+        <div className="editorial-container relative z-10 grid lg:grid-cols-12 gap-10 xl:gap-8 pt-14 pb-20 sm:pt-20 sm:pb-28">
+          <div className="lg:col-span-7 space-y-6">
+            <Reveal effect="fade">
+              <div className="inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[0.22em] uppercase text-[#A8C4AE] border-b border-[#2E5C8A]/50 pb-2">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{t.heroBadge}</span>
               </div>
+            </Reveal>
 
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-[#FFFFFF]">
+            <h1
+              className="font-serif font-bold leading-[1.05] tracking-tight text-[#FFFFFF]"
+              style={{ fontSize: 'clamp(2.25rem, 5.2vw, 4.5rem)' }}
+            >
+              <TextReveal as="span" className="block">
                 {t.heroTitle}
-              </h1>
+              </TextReveal>
+            </h1>
 
-              <p className="text-sm sm:text-base text-[#FAF6EE]/90 max-w-xl leading-relaxed">
+            <Reveal delay={120} effect="fade" className="max-w-xl">
+              <p className="text-sm sm:text-base text-[#FAF6EE]/85 leading-relaxed border-l-2 border-[#2E5C8A]/50 pl-4">
                 {t.heroSubtitle}
               </p>
+            </Reveal>
 
-              <div className="pt-2 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => openRegistration('')}
-                  className="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#2E5C8A] to-[#2E5C8A] hover:brightness-110 text-[#081322] font-extrabold text-sm shadow-lg shadow-black/20 flex items-center gap-2 transition transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
-                >
-                  <span>{t.startFree}</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </button>
+            <Reveal delay={200} effect="fade" className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <button
+                type="button"
+                onClick={() => openRegistration('')}
+                className="px-7 py-3.5 bg-[#2E5C8A] hover:bg-[#FFFFFF] text-[#081322] hover:text-[#101C2C] font-extrabold text-sm inline-flex items-center gap-2 transition transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
+              >
+                <span>{t.startFree}</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
 
-                <a
-                  href="#courses"
-                  className="px-5 py-3 rounded-2xl bg-[#FFFFFF]/12 hover:bg-[#FFFFFF]/22 border border-[#E2D6BC]/50 text-[#FFFFFF] font-semibold text-sm transition"
-                >
-                  {t.exploreExams}
-                </a>
+              <a href="#courses" className="underline-grow text-[#FFFFFF] font-bold text-sm">
+                {t.exploreExams}
+              </a>
 
-                <button
-                  type="button"
-                  onClick={onNavigateNews}
-                  className="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#4F7861]/70 to-[#2E5C8A]/70 hover:brightness-110 border border-[#8CB4DE]/45 text-[#FFFFFF] font-semibold text-sm inline-flex items-center gap-2 transition"
-                >
-                  <Newspaper className="w-4 h-4 text-[#8CB4DE]" />
-                  <span>{t.readNewsBtn}</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={onNavigateNews}
+                className="underline-grow text-[#8CB4DE] font-bold text-sm inline-flex items-center gap-1.5"
+              >
+                <Newspaper className="w-4 h-4" />
+                <span>{t.readNewsBtn}</span>
+              </button>
+            </Reveal>
 
-              <div className="pt-3 flex flex-col sm:flex-row sm:flex-wrap gap-x-5 gap-y-1.5">
-                <span className="text-xs text-[#FAF6EE]/80 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5C8A] shrink-0" />
-                  {t.trustFree}
-                </span>
-                <span className="text-xs text-[#FAF6EE]/80 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5C8A] shrink-0" />
-                  {t.trustBilingual}
-                </span>
-                <span className="text-xs text-[#FAF6EE]/80 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5C8A] shrink-0" />
-                  {t.trustUpdated}
-                </span>
-              </div>
-            </div>
+            <Reveal
+              delay={280}
+              effect="fade"
+              className="pt-5 flex flex-col sm:flex-row sm:flex-wrap divide-y sm:divide-y-0 sm:divide-x divide-[#1C3A52]"
+            >
+              <span className="text-xs text-[#FAF6EE]/75 flex items-center gap-1.5 py-1.5 sm:py-0 sm:pr-5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5C8A] shrink-0" />
+                {t.trustFree}
+              </span>
+              <span className="text-xs text-[#FAF6EE]/75 flex items-center gap-1.5 py-1.5 sm:py-0 sm:px-5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5C8A] shrink-0" />
+                {t.trustBilingual}
+              </span>
+              <span className="text-xs text-[#FAF6EE]/75 flex items-center gap-1.5 py-1.5 sm:py-0 sm:pl-5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5C8A] shrink-0" />
+                {t.trustUpdated}
+              </span>
+            </Reveal>
 
-            {/* Live platform preview card — landearly-style floating card */}
-            <div className="relative hidden lg:block">
-              <div className="rounded-3xl bg-[#FFFFFF] text-[#101C2C] shadow-2xl p-5 pb-10 space-y-4 rotate-1 transition hover:rotate-0">
+            <p className="hidden sm:block text-[11px] italic text-[#5E6B78] pt-1">{t.interactiveHint}</p>
+          </div>
+
+          {/* Live platform preview card — asymmetric clipped-corner composition */}
+          <div className="lg:col-span-5 relative hidden lg:block mt-6 lg:mt-2">
+            <Reveal effect="right" delay={150}>
+              <div
+                className="bg-[#FFFFFF] text-[#101C2C] shadow-2xl p-6 pb-10 space-y-4 -rotate-1 transition hover:rotate-0"
+                style={{ borderRadius: '2.5rem 2.5rem 2.5rem 0' }}
+              >
                 <div className="flex items-center justify-between">
                   <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#4F7861]">
                     <span className="relative flex h-2 w-2">
@@ -600,11 +627,14 @@ export default function HomePage({
                   </div>
                 </div>
               </div>
+            </Reveal>
 
-              <div className="absolute -bottom-5 -left-5 rounded-2xl bg-[#2E5C8A] text-[#081322] px-4 py-3 shadow-lg font-extrabold text-xs -rotate-2">
-                <div className="text-lg leading-none">{totalExamsCovered}+</div>
-                <div className="text-[10px] font-bold mt-0.5">{t.previewStatChip}</div>
-              </div>
+            <div
+              className="absolute -top-5 -right-3 bg-[#2E5C8A] text-[#081322] px-4 py-3 shadow-lg font-extrabold text-xs rotate-2"
+              style={{ borderRadius: '0 1.25rem 0 1.25rem' }}
+            >
+              <div className="text-lg leading-none">{totalExamsCovered}+</div>
+              <div className="text-[10px] font-bold mt-0.5">{t.previewStatChip}</div>
             </div>
           </div>
         </div>
@@ -620,23 +650,38 @@ export default function HomePage({
         onArticlesLoaded={onNewsArticlesLoaded}
       />
 
-      {/* 4) About Section — 3 Rounded Institutional Pillars */}
-      <section id="about" className="khadi-container py-14 sm:py-20">
-        <Reveal className="mb-9">
-          <span className={`text-xs font-extrabold uppercase tracking-wider ${accentText}`}>
+      {/* 4) About Section — editorial numbered ledger of 3 institutional pillars */}
+      <section id="about" className="editorial-container py-20 sm:py-28">
+        <Reveal className="mb-12 sm:mb-16 max-w-2xl">
+          <span className={`text-xs font-extrabold uppercase tracking-[0.2em] ${accentText}`}>
             {t.aboutEyebrow}
           </span>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold mt-1">{t.aboutTitle}</h2>
+          <h2 className="font-serif text-3xl sm:text-5xl font-bold mt-2 leading-tight">{t.aboutTitle}</h2>
         </Reveal>
 
-        <div className="grid md:grid-cols-3 gap-5">
+        <div className={`border-t ${darkMode ? 'border-[#1C3A52]' : 'border-[#E2D6BC]'}`}>
           <Reveal
             delay={0}
-            className={`rounded-3xl border overflow-hidden flex flex-col shadow-sm transition hover:-translate-y-1 hover:shadow-md ${cardSurface}`}
+            effect="left"
+            className={`group grid sm:grid-cols-12 gap-5 sm:gap-8 py-9 sm:py-12 items-center border-b ${
+              darkMode ? 'border-[#1C3A52]' : 'border-[#E2D6BC]'
+            }`}
           >
-            <div className="h-32 bg-gradient-to-r from-[#4F7861] via-[#3D6350] to-[#081322] flex items-center justify-center border-b border-[#E2D6BC]/40">
-              <svg viewBox="0 0 220 100" className="w-44 h-24" aria-hidden="true">
-                <circle cx="110" cy="50" r="34" fill="none" stroke="rgba(255,248,233,0.22)" strokeWidth="7" />
+            <div className="sm:col-span-2">
+              <span className={`font-serif text-5xl sm:text-6xl font-bold ${mutedText} opacity-50`}>01</span>
+            </div>
+            <div className="sm:col-span-6 space-y-2">
+              <h3 className="font-serif text-xl sm:text-2xl font-bold flex items-center gap-2.5">
+                <Clock className="w-5 h-5 text-[#4F7861] dark:text-[#2E5C8A]" />
+                <span>{t.watchTitle}</span>
+              </h3>
+              <p className={`text-xs sm:text-sm leading-relaxed font-medium max-w-md ${mutedText}`}>
+                {t.watchDesc}
+              </p>
+            </div>
+            <div className="sm:col-span-4 flex sm:justify-end">
+              <svg viewBox="0 0 220 100" className="w-32 sm:w-40 h-auto opacity-90 transition group-hover:opacity-100" aria-hidden="true">
+                <circle cx="110" cy="50" r="34" fill="none" stroke={darkMode ? 'rgba(250,246,238,0.18)' : 'rgba(16,28,44,0.1)'} strokeWidth="7" />
                 <circle
                   cx="110"
                   cy="50"
@@ -648,124 +693,125 @@ export default function HomePage({
                   strokeLinecap="round"
                   transform="rotate(-90 110 50)"
                 />
-                <text x="110" y="56" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="800">
+                <text x="110" y="56" textAnchor="middle" fill={darkMode ? '#FAF6EE' : '#101C2C'} fontSize="16" fontWeight="800">
                   90%
                 </text>
               </svg>
-            </div>
-            <div className="p-5 sm:p-6 space-y-2 flex-1">
-              <h3 className="font-serif text-lg font-bold flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#4F7861] dark:text-[#2E5C8A]" />
-                <span>{t.watchTitle}</span>
-              </h3>
-              <p className={`text-xs sm:text-[13px] leading-relaxed font-medium ${mutedText}`}>
-                {t.watchDesc}
-              </p>
             </div>
           </Reveal>
 
           <Reveal
             delay={90}
-            className={`rounded-3xl border overflow-hidden flex flex-col shadow-sm transition hover:-translate-y-1 hover:shadow-md ${cardSurface}`}
+            effect="left"
+            className={`group grid sm:grid-cols-12 gap-5 sm:gap-8 py-9 sm:py-12 items-center border-b sm:pl-6 ${
+              darkMode ? 'border-[#1C3A52]' : 'border-[#E2D6BC]'
+            }`}
           >
-            <div className="h-32 bg-gradient-to-r from-[#10263F] via-[#1C3A52] to-[#10263F] flex items-center justify-center border-b border-[#E2D6BC]/40">
-              <svg viewBox="0 0 220 100" className="w-44 h-24" aria-hidden="true">
+            <div className="sm:col-span-2">
+              <span className={`font-serif text-5xl sm:text-6xl font-bold ${mutedText} opacity-50`}>02</span>
+            </div>
+            <div className="sm:col-span-6 space-y-2">
+              <h3 className="font-serif text-xl sm:text-2xl font-bold flex items-center gap-2.5">
+                <Video className="w-5 h-5 text-[#4F7861] dark:text-[#2E5C8A]" />
+                <span>{t.lecturesTitle}</span>
+              </h3>
+              <p className={`text-xs sm:text-sm leading-relaxed font-medium max-w-md ${mutedText}`}>
+                {t.lecturesDesc}
+              </p>
+            </div>
+            <div className="sm:col-span-4 flex sm:justify-end">
+              <svg viewBox="0 0 220 100" className="w-32 sm:w-40 h-auto opacity-90 transition group-hover:opacity-100" aria-hidden="true">
                 <rect
                   x="45"
                   y="18"
                   width="130"
                   height="64"
-                  rx="12"
-                  fill="rgba(255,248,233,0.12)"
+                  rx="4"
+                  fill="none"
                   stroke="#2E5C8A"
                   strokeWidth="2"
                 />
                 <polygon points="100,36 100,64 128,50" fill="#2E5C8A" />
               </svg>
             </div>
-            <div className="p-5 sm:p-6 space-y-2 flex-1">
-              <h3 className="font-serif text-lg font-bold flex items-center gap-2">
-                <Video className="w-4 h-4 text-[#2E5C8A]" />
-                <span>{t.lecturesTitle}</span>
-              </h3>
-              <p className={`text-xs sm:text-[13px] leading-relaxed font-medium ${mutedText}`}>
-                {t.lecturesDesc}
-              </p>
-            </div>
           </Reveal>
 
           <Reveal
             delay={180}
-            className={`rounded-3xl border overflow-hidden flex flex-col shadow-sm transition hover:-translate-y-1 hover:shadow-md ${cardSurface}`}
+            effect="left"
+            className="group grid sm:grid-cols-12 gap-5 sm:gap-8 py-9 sm:py-12 items-center sm:pl-12"
           >
-            <div className="h-32 bg-gradient-to-r from-[#4F7861] via-[#4F7861] to-[#081322] flex items-center justify-center border-b border-[#E2D6BC]/40">
-              <svg viewBox="0 0 220 100" className="w-44 h-24" aria-hidden="true">
-                <rect x="52" y="20" width="50" height="60" rx="8" fill="#FFFFFF" />
-                <rect x="118" y="20" width="50" height="60" rx="8" fill="#FAF6EE" />
-                <line x1="62" y1="36" x2="92" y2="36" stroke="#101C2C" strokeWidth="3" strokeLinecap="round" />
-                <line x1="128" y1="36" x2="158" y2="36" stroke="#4F7861" strokeWidth="3" strokeLinecap="round" />
-              </svg>
+            <div className="sm:col-span-2">
+              <span className={`font-serif text-5xl sm:text-6xl font-bold ${mutedText} opacity-50`}>03</span>
             </div>
-            <div className="p-5 sm:p-6 space-y-2 flex-1">
-              <h3 className="font-serif text-lg font-bold flex items-center gap-2">
-                <FileText className="w-4 h-4 text-[#4F7861] dark:text-[#2E5C8A]" />
+            <div className="sm:col-span-6 space-y-2">
+              <h3 className="font-serif text-xl sm:text-2xl font-bold flex items-center gap-2.5">
+                <FileText className="w-5 h-5 text-[#4F7861] dark:text-[#2E5C8A]" />
                 <span>{t.notesTitle}</span>
               </h3>
-              <p className={`text-xs sm:text-[13px] leading-relaxed font-medium ${mutedText}`}>
+              <p className={`text-xs sm:text-sm leading-relaxed font-medium max-w-md ${mutedText}`}>
                 {t.notesDesc}
               </p>
+            </div>
+            <div className="sm:col-span-4 flex sm:justify-end">
+              <svg viewBox="0 0 220 100" className="w-32 sm:w-40 h-auto opacity-90 transition group-hover:opacity-100" aria-hidden="true">
+                <rect x="52" y="20" width="50" height="60" rx="4" fill="none" stroke="#4F7861" strokeWidth="2" />
+                <rect x="118" y="20" width="50" height="60" rx="4" fill="none" stroke="#2E5C8A" strokeWidth="2" />
+                <line x1="62" y1="36" x2="92" y2="36" stroke="#4F7861" strokeWidth="3" strokeLinecap="round" />
+                <line x1="128" y1="36" x2="158" y2="36" stroke="#2E5C8A" strokeWidth="3" strokeLinecap="round" />
+              </svg>
             </div>
           </Reveal>
         </div>
       </section>
 
       {/* 5) Expanded 11 Examination Categories Section */}
-      <section id="courses" className="khadi-container py-14 sm:py-20">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
-          <div className="space-y-1 max-w-3xl">
-            <span className={`text-xs font-extrabold uppercase tracking-wider ${accentText}`}>
+      <section id="courses" className="editorial-container py-20 sm:py-28">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 pb-8 border-b border-current/10">
+          <div className="space-y-1 max-w-2xl">
+            <span className={`text-xs font-extrabold uppercase tracking-[0.2em] ${accentText}`}>
               {t.coursesEyebrow}
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold">{t.coursesTitle}</h2>
-            <p className={`text-sm font-medium ${mutedText}`}>{t.coursesDesc}</p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold">{t.coursesTitle}</h2>
+            <p className={`text-sm font-medium max-w-md ${mutedText}`}>{t.coursesDesc}</p>
           </div>
 
-          {/* Search Input */}
+          {/* Search Input — editorial underline field */}
           <div className="w-full lg:w-96 relative shrink-0">
-            <Search className="w-4 h-4 text-[#4F7861] dark:text-[#2E5C8A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#4F7861] dark:text-[#2E5C8A] absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={examSearchQuery}
               onChange={(e) => setExamSearchQuery(e.target.value)}
               placeholder={t.searchPlaceholder}
               aria-label={t.searchPlaceholder}
-              className={`w-full pl-10 pr-16 py-2.5 rounded-2xl border text-xs font-semibold outline-none transition focus:border-[#2E5C8A] focus:ring-2 focus:ring-[#2E5C8A]/25 ${
+              className={`w-full pl-7 pr-16 py-2.5 border-b-2 bg-transparent text-sm font-semibold outline-none transition focus:border-[#2E5C8A] ${
                 darkMode
-                  ? 'bg-[#10263F] text-[#FAF6EE] border-[#1C3A52] placeholder:text-[#E2D6BC]/50'
-                  : 'bg-[#FFFFFF] text-[#101C2C] border-[#E2D6BC] placeholder:text-[#5E6B78]/70'
+                  ? 'text-[#FAF6EE] border-[#1C3A52] placeholder:text-[#E2D6BC]/50'
+                  : 'text-[#101C2C] border-[#E2D6BC] placeholder:text-[#5E6B78]/70'
               }`}
             />
             {examSearchQuery && (
               <button
                 type="button"
                 onClick={() => setExamSearchQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#FAF6EE] text-[#101C2C] border border-[#E2D6BC] hover:bg-[#2E5C8A]"
+                className="absolute right-0 top-1/2 -translate-y-1/2 px-2 py-0.5 text-[11px] font-bold underline-grow"
               >
                 {t.clearSearch}
               </button>
             )}
           </div>
-        </div>
+        </Reveal>
 
         {/* Category Filter Tabs (All 11 + Individual Tabs) */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-5 khadi-scrollbar">
+        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-8 khadi-scrollbar">
           <button
             type="button"
             onClick={() => setActiveCategoryTab('all')}
-            className={`px-3.5 py-2 rounded-full text-xs font-bold border whitespace-nowrap transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5C8A] ${
+            className={`px-4 py-2 text-xs font-bold uppercase tracking-wide border-b-2 whitespace-nowrap transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5C8A] ${
               activeCategoryTab === 'all'
-                ? 'bg-gradient-to-r from-[#4F7861] to-[#10263F] text-[#FFFFFF] border-transparent shadow-sm'
-                : `${cardSurface} hover:border-[#2E5C8A]`
+                ? 'border-[#2E5C8A] text-[#2E5C8A]'
+                : `border-transparent ${mutedText} hover:text-[#4F7861] dark:hover:text-[#2E5C8A]`
             }`}
           >
             {t.allCategoriesTab}
@@ -778,10 +824,10 @@ export default function HomePage({
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveCategoryTab(cat.id)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border whitespace-nowrap transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5C8A] ${
+                className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wide border-b-2 whitespace-nowrap transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5C8A] ${
                   isSelected
-                    ? `bg-gradient-to-r ${categoryGradient(cat.badge)} text-white border-transparent shadow-sm`
-                    : `${cardSurface} hover:border-[#2E5C8A]`
+                    ? 'border-[#2E5C8A] text-[#2E5C8A]'
+                    : `border-transparent ${mutedText} hover:text-[#4F7861] dark:hover:text-[#2E5C8A]`
                 }`}
               >
                 {renderCategoryIcon(cat.iconName, 'w-3.5 h-3.5 shrink-0')}
@@ -789,7 +835,7 @@ export default function HomePage({
                 <span
                   className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${
                     isSelected
-                      ? 'bg-white/25 text-white'
+                      ? 'bg-[#2E5C8A]/15 text-[#2E5C8A]'
                       : 'bg-[#FAF6EE] dark:bg-[#0B1D30] text-[#4F7861] dark:text-[#2E5C8A]'
                   }`}
                 >
@@ -1277,29 +1323,43 @@ export default function HomePage({
       )}
 
       {/* 6) Digital Books & Question Banks */}
-      <section id="library" className="khadi-container py-14 sm:py-20">
-        <div className="mb-9">
-          <span className={`text-xs font-extrabold uppercase tracking-wider ${accentText}`}>
-            {t.libraryEyebrow}
-          </span>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold mt-1">{t.libraryTitle}</h2>
-          <p className={`text-sm font-medium ${mutedText}`}>{t.libraryDesc}</p>
-        </div>
+      <section id="library" className="editorial-container py-20 sm:py-28">
+        <Reveal className="mb-10 sm:mb-14 flex items-end justify-between gap-6 flex-wrap pb-8 border-b border-current/10">
+          <div className="max-w-xl">
+            <span className={`text-xs font-extrabold uppercase tracking-[0.2em] ${accentText}`}>
+              {t.libraryEyebrow}
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold mt-2">{t.libraryTitle}</h2>
+            <p className={`text-sm font-medium mt-1 ${mutedText}`}>{t.libraryDesc}</p>
+          </div>
+        </Reveal>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {DIGITAL_BOOKS.map((book) => (
-            <div
+        {/* Asymmetric editorial bookshelf grid — first volume featured, rest form a side stack */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-5">
+          {DIGITAL_BOOKS.map((book, idx) => (
+            <Reveal
               key={book.id}
-              className={`rounded-3xl border-l-8 border-l-[#2E5C8A] border overflow-hidden flex flex-col justify-between shadow-sm transition hover:-translate-y-1 hover:shadow-md ${cardSurface}`}
+              delay={idx * 80}
+              className={`group border-l-8 border-l-[#2E5C8A] border overflow-hidden flex flex-col justify-between shadow-sm transition hover:-translate-y-1 hover:shadow-md ${cardSurface} ${
+                idx === 0 ? 'lg:col-span-2 lg:row-span-2 rounded-tr-[2rem] rounded-bl-[2rem]' : 'rounded-tr-[1.5rem] rounded-bl-[1.5rem]'
+              }`}
             >
-              <div className={`bg-gradient-to-br ${book.spineColor} text-[#FFFFFF] p-6 space-y-2`}>
+              <div
+                className={`bg-gradient-to-br ${book.spineColor} text-[#FFFFFF] p-6 space-y-2 flex flex-col ${
+                  idx === 0 ? 'justify-end min-h-[14rem]' : ''
+                }`}
+              >
                 <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider">
                   <span className={book.accent}>
                     {lang === 'en' ? book.edition : book.editionHi}
                   </span>
                   <BookOpen className="w-4 h-4 text-[#FFFFFF]/90" />
                 </div>
-                <h3 className="font-serif text-base font-bold text-[#FFFFFF] leading-snug">
+                <h3
+                  className={`font-serif font-bold text-[#FFFFFF] leading-snug ${
+                    idx === 0 ? 'text-2xl sm:text-3xl' : 'text-base'
+                  }`}
+                >
                   {lang === 'en' ? book.title : book.titleHi}
                 </h3>
               </div>
@@ -1314,13 +1374,13 @@ export default function HomePage({
                     setActiveBookQb(book);
                     setQbTab('yearly');
                   }}
-                  className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#4F7861] to-[#10263F] hover:brightness-110 text-[#FFFFFF] shadow-sm text-xs font-bold flex items-center gap-1 transition"
+                  className="underline-grow text-[#4F7861] dark:text-[#2E5C8A] text-xs font-bold flex items-center gap-1 transition"
                 >
-                  <ScrollText className="w-3.5 h-3.5 text-[#2E5C8A]" />
+                  <ScrollText className="w-3.5 h-3.5" />
                   <span>{t.qbOptionsBtn}</span>
                 </button>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -1422,18 +1482,17 @@ export default function HomePage({
         </div>
       )}
 
-      {/* 7) Quick Exam Apply & Test Series Side-by-Side + Notification Centre */}
-      <section id="apply-test" className="khadi-container py-14 sm:py-20 space-y-6">
-        <div className="grid md:grid-cols-2 gap-6 items-stretch">
-          <div className={`h-full rounded-3xl border p-6 flex flex-col justify-between space-y-4 shadow-sm ${cardSurface}`}>
-            <div className="space-y-3">
-              <h3 className="font-serif text-lg font-bold flex items-center gap-2 border-b border-[#E2D6BC] dark:border-[#1C3A52] pb-3">
-                <ExternalLink className="w-5 h-5 text-[#2E5C8A]" />
-                <span>{t.quickApplyTitle}</span>
-              </h3>
+      {/* 7) Quick Exam Apply & Test Series — asymmetric editorial panels + Notification Centre */}
+      <section id="apply-test" className="editorial-container py-20 sm:py-28 space-y-14">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <Reveal effect="left" className="lg:col-span-5 space-y-4">
+            <h3 className="font-serif text-xl sm:text-2xl font-bold flex items-center gap-2.5 pb-4 border-b border-current/10">
+              <ExternalLink className="w-5 h-5 text-[#2E5C8A]" />
+              <span>{t.quickApplyTitle}</span>
+            </h3>
 
-              <div className="flex flex-col space-y-2.5">
-                {[
+            <div className="flex flex-col divide-y divide-current/10">
+              {[
                   {
                     name: 'UPSC Online Application',
                     nameHi: 'UPSC ऑनलाइन आवेदन पोर्टल',
@@ -1464,30 +1523,34 @@ export default function HomePage({
                     href={link.url}
                     target="_blank"
                     rel="noreferrer"
-                    className={`flex items-center justify-between p-3.5 rounded-2xl border hover:border-[#2E5C8A] transition ${subSurface}`}
+                    className="group flex items-center justify-between py-3.5 transition"
                   >
                     <div>
-                      <div className="text-xs font-extrabold">{lang === 'en' ? link.name : link.nameHi}</div>
+                      <div className="text-xs font-extrabold group-hover:text-[#2E5C8A] transition">
+                        {lang === 'en' ? link.name : link.nameHi}
+                      </div>
                       <div className={`text-[11px] font-medium ${mutedText}`}>{link.sub}</div>
                     </div>
-                    <ExternalLink className="w-4 h-4 text-[#2E5C8A]" />
+                    <ArrowUpRight className="w-4 h-4 text-[#2E5C8A] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                 ))}
-              </div>
             </div>
-          </div>
+          </Reveal>
 
-          <div
+          <Reveal
+            effect="right"
+            delay={100}
             id="test-series"
-            className={`h-full rounded-3xl border p-6 flex flex-col justify-between space-y-4 shadow-sm ${cardSurface}`}
+            as="div"
+            className={`lg:col-span-7 border p-7 sm:p-9 space-y-5 shadow-sm rounded-tl-[2.5rem] rounded-br-[2.5rem] ${cardSurface}`}
           >
             <div className="space-y-3">
-              <h3 className="font-serif text-lg font-bold flex items-center gap-2 border-b border-[#E2D6BC] dark:border-[#1C3A52] pb-3 text-[#4F7861] dark:text-[#2E5C8A]">
+              <h3 className="font-serif text-xl sm:text-2xl font-bold flex items-center gap-2.5 pb-4 border-b border-current/10 text-[#4F7861] dark:text-[#2E5C8A]">
                 <CheckCircle2 className="w-5 h-5" />
                 <span>{t.testSeriesTitle}</span>
               </h3>
 
-              <p className="text-xs sm:text-[13px] font-bold leading-relaxed">{t.quizQuestion}</p>
+              <p className="text-sm font-bold leading-relaxed">{t.quizQuestion}</p>
 
               <div className="flex flex-col space-y-2">
                 {[
@@ -1511,7 +1574,7 @@ export default function HomePage({
                       key={opt}
                       type="button"
                       onClick={() => handleSelectQuizOption(idx)}
-                      className={`w-full text-left px-3.5 py-2.5 rounded-2xl border text-xs font-bold transition ${btnClass}`}
+                      className={`w-full text-left px-3.5 py-2.5 rounded-xl border text-xs font-bold transition ${btnClass}`}
                     >
                       {String.fromCharCode(65 + idx)}. {opt}
                     </button>
@@ -1523,25 +1586,25 @@ export default function HomePage({
             <button
               type="button"
               onClick={() => openRegistration('Mock Test Series')}
-              className="w-full py-2.5 rounded-2xl bg-[#4F7861] hover:bg-[#3D6350] text-[#FFFFFF] text-xs font-bold transition"
+              className="w-full py-2.5 rounded-xl bg-[#4F7861] hover:bg-[#3D6350] text-[#FFFFFF] text-xs font-bold transition"
             >
               {t.startMockBtn}
             </button>
-          </div>
+          </Reveal>
         </div>
 
-        {/* Bordered Notification Centre Card */}
-        <div id="notifications" className={`rounded-3xl border p-6 space-y-4 shadow-sm ${cardSurface}`}>
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D6BC] dark:border-[#1C3A52] pb-3">
-            <h3 className="font-serif text-lg font-bold flex items-center gap-2">
+        {/* Notification Centre — editorial ticker list */}
+        <Reveal id="notifications" className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-current/10">
+            <h3 className="font-serif text-xl sm:text-2xl font-bold flex items-center gap-2.5">
               <Bell className="w-5 h-5 text-[#2E5C8A]" />
               <span>{t.notifTitle}</span>
             </h3>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={onNavigateNews}
-                className="text-xs font-bold text-[#4F7861] dark:text-[#2E5C8A] hover:underline inline-flex items-center gap-1"
+                className="underline-grow text-xs font-bold text-[#4F7861] dark:text-[#2E5C8A] inline-flex items-center gap-1"
               >
                 <Newspaper className="w-3.5 h-3.5" />
                 <span>{t.viewNewsPageLink}</span>
@@ -1552,7 +1615,7 @@ export default function HomePage({
             </div>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-4">
+          <div className="divide-y divide-current/10">
             {[
               {
                 tag: 'MPSC',
@@ -1570,29 +1633,20 @@ export default function HomePage({
                 textHi: 'SSC, बैंकिंग (IBPS/SBI/RBI), बीमा, रेलवे व PSU भर्ती अपडेट',
               },
             ].map((item) => (
-              <div
-                key={item.tag}
-                className={`p-4 rounded-2xl border space-y-2 ${
-                  darkMode
-                    ? 'bg-[#0B1D30] border-[#1C3A52]'
-                    : 'bg-[#FAF6EE]/90 border-[#E2D6BC]'
-                }`}
-              >
-                <div className="flex items-center justify-between text-[11px]">
-                  <span
-                    className={`font-extrabold px-2.5 py-0.5 rounded-full text-white shadow-sm bg-gradient-to-r ${categoryGradient(item.tag)}`}
-                  >
-                    {item.tag}
-                  </span>
-                  <span className={`font-bold ${mutedText}`}>{t.liveBadge}</span>
-                </div>
-                <p className="text-xs font-bold leading-relaxed">
+              <div key={item.tag} className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5 py-4">
+                <span
+                  className={`shrink-0 w-fit font-extrabold px-2.5 py-0.5 rounded-full text-white shadow-sm bg-gradient-to-r ${categoryGradient(item.tag)} text-[11px]`}
+                >
+                  {item.tag}
+                </span>
+                <p className="text-sm font-bold leading-relaxed flex-1">
                   {lang === 'en' ? item.text : item.textHi}
                 </p>
+                <span className={`text-[11px] font-bold shrink-0 ${mutedText}`}>{t.liveBadge}</span>
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Correct Answer Popup Modal */}
@@ -1713,40 +1767,48 @@ export default function HomePage({
         }}
       />
 
-      {/* Institutional Khadi Footer */}
-      <footer className="bg-[#081322] text-[#FAF6EE] border-t-4 border-[#2E5C8A] mt-10">
-        <div className="khadi-container py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
-          <div className="space-y-1 text-center md:text-left">
-            <div className="font-serif font-bold text-sm text-[#FFFFFF] flex items-center justify-center md:justify-start gap-2">
-              <BookOpen className="w-4 h-4 text-[#2E5C8A]" />
-              <span>{t.footerBrand}</span>
+      {/* Editorial Footer — oversized wordmark + ruled sitemap columns */}
+      <footer className="relative overflow-hidden bg-[#081322] text-[#FAF6EE] mt-10">
+        <div
+          aria-hidden="true"
+          className="ghost-numeral absolute -bottom-10 -left-4 text-[#FFFFFF] select-none"
+          style={{ fontSize: 'clamp(6rem, 16vw, 14rem)', opacity: 0.04 }}
+        >
+          {totalExamsCovered}
+        </div>
+
+        <div className="editorial-container relative z-10 pt-16 pb-8">
+          <Reveal className="grid md:grid-cols-12 gap-10 pb-12 border-b border-[#1C3A52]">
+            <div className="md:col-span-6 space-y-3">
+              <div className="flex items-center gap-2.5">
+                <BookOpen className="w-5 h-5 text-[#2E5C8A]" />
+                <span className="font-serif font-bold text-2xl sm:text-3xl text-[#FFFFFF]">
+                  {t.footerBrand}
+                </span>
+              </div>
+              <p className="text-sm text-[#E2D6BC] max-w-sm leading-relaxed">{t.footerTagline}</p>
             </div>
-            <p className="text-[#E2D6BC]">{t.footerTagline}</p>
-          </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 font-semibold text-[#FAF6EE]">
-            <button
-              type="button"
-              onClick={onNavigateNews}
-              className="hover:text-[#2E5C8A] transition"
-            >
-              {t.news}
-            </button>
-            <a href="#about" className="hover:text-[#2E5C8A] transition">
-              {t.about}
-            </a>
-            <a href="#courses" className="hover:text-[#2E5C8A] transition">
-              {t.courses}
-            </a>
-            <a href="#library" className="hover:text-[#2E5C8A] transition">
-              {t.library}
-            </a>
-            <a href="#test-series" className="hover:text-[#2E5C8A] transition">
-              {t.testSeries}
-            </a>
-          </div>
+            <nav className="md:col-span-6 flex flex-wrap gap-x-10 gap-y-3 md:justify-end font-bold text-sm uppercase tracking-wide">
+              <button type="button" onClick={onNavigateNews} className="underline-grow text-left">
+                {t.news}
+              </button>
+              <a href="#about" className="underline-grow">
+                {t.about}
+              </a>
+              <a href="#courses" className="underline-grow">
+                {t.courses}
+              </a>
+              <a href="#library" className="underline-grow">
+                {t.library}
+              </a>
+              <a href="#test-series" className="underline-grow">
+                {t.testSeries}
+              </a>
+            </nav>
+          </Reveal>
 
-          <div className="text-[#E2D6BC]">{t.footerCopy}</div>
+          <div className="pt-6 text-xs text-[#5E6B78]">{t.footerCopy}</div>
         </div>
       </footer>
     </div>

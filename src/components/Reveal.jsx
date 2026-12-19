@@ -5,7 +5,7 @@ import React, { useEffect, useRef, useState } from 'react';
  * enter the viewport. Renders its children unchanged — only a CSS class and
  * inline transition-delay are added, so content and behaviour are untouched.
  */
-export default function Reveal({ children, as: Tag = 'div', effect = 'up', delay = 0, className = '', once = true }) {
+export default function Reveal({ children, as: Tag = 'div', effect = 'up', delay = 0, className = '', once = true, style, ...rest }) {
   const ref = useRef(null);
   const [revealed, setRevealed] = useState(false);
 
@@ -41,7 +41,8 @@ export default function Reveal({ children, as: Tag = 'div', effect = 'up', delay
       ref={ref}
       data-reveal={effect}
       className={`reveal-on-scroll${revealed ? ' is-revealed' : ''}${className ? ` ${className}` : ''}`}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      style={delay ? { ...style, transitionDelay: `${delay}ms` } : style}
+      {...rest}
     >
       {children}
     </Tag>
