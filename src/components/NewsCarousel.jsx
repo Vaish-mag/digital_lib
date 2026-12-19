@@ -146,6 +146,16 @@ export default function NewsCarousel({
     return lang === 'mr' ? found.labelMr : found.label;
   };
 
+  const upcomingSlides = useMemo(() => {
+    if (slides.length <= 1) return [];
+    const result = [];
+    for (let offset = 1; offset < slides.length && result.length < 4; offset++) {
+      const idx = (activeIndex + offset) % slides.length;
+      result.push({ slide: slides[idx], idx });
+    }
+    return result;
+  }, [slides, activeIndex]);
+
   const activeSlide = slides[activeIndex] || null;
 
   const surfaceClass = darkMode
@@ -337,6 +347,59 @@ export default function NewsCarousel({
             </div>
           </div>
         </div>
+
+        {/* Up Next: Scrollable Headline Strip */}
+        {upcomingSlides.length > 0 && (
+          <div
+            className={`px-4 sm:px-6 py-4 border-t grid grid-cols-2 lg:grid-cols-4 gap-3 ${
+              darkMode ? 'border-[#1E3328] bg-[#07120C]' : 'border-[#CDD9D4] bg-[#F7FAF9]/50'
+            }`}
+          >
+            {upcomingSlides.map(({ slide, idx }) => {
+              const thumbUrl = slide.media?.image_url;
+              const hasThumb = Boolean(thumbUrl) && !brokenImages[slide.id];
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveIndex(idx);
+                  }}
+                  className={`flex items-center gap-2.5 p-2 rounded-xl border text-left transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B364] ${
+                    darkMode
+                      ? 'border-[#1E3328] bg-[#0E1913] hover:bg-[#0C1A12]'
+                      : 'border-[#CDD9D4] bg-[#FFFFFF] hover:shadow-sm'
+                  }`}
+                >
+                  <div className="w-11 h-11 rounded-lg overflow-hidden shrink-0 bg-[#0C1A12] flex items-center justify-center">
+                    {hasThumb ? (
+                      <img
+                        src={thumbUrl}
+                        alt=""
+                        loading="lazy"
+                        onError={() =>
+                          setBrokenImages((prev) => ({ ...prev, [slide.id]: true }))
+                        }
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <Newspaper className="w-4 h-4 text-[#16B364]" />
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[9px] font-extrabold uppercase tracking-wide text-[#0A7E46] dark:text-[#16B364] truncate">
+                      {getCategoryLabel(slide.examCategory)}
+                    </div>
+                    <div className="text-[11.5px] font-semibold leading-snug line-clamp-2">
+                      {slide.title}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {/* Bottom Controls: Prev / Pagination Dots / Next */}
         {slides.length > 1 && (

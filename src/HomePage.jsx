@@ -482,16 +482,6 @@ export default function HomePage({
         onOpenRegister={openRegistration}
       />
 
-      {/* 2) Large Khadi-Themed Latest News & Current Affairs Carousel */}
-      <NewsCarousel
-        lang={lang}
-        darkMode={darkMode}
-        onSelectArticle={onSelectNewsArticle}
-        onViewAllNews={onNavigateNews}
-        initialArticles={cachedNewsArticles}
-        onArticlesLoaded={onNewsArticlesLoaded}
-      />
-
       {/* 3) Institutional Hero Banner */}
       <section id="home" className="khadi-container pt-3 pb-4">
         <div
@@ -618,6 +608,16 @@ export default function HomePage({
           </div>
         </div>
       </section>
+
+      {/* 3b) Latest News & Current Affairs Slideshow */}
+      <NewsCarousel
+        lang={lang}
+        darkMode={darkMode}
+        onSelectArticle={onSelectNewsArticle}
+        onViewAllNews={onNavigateNews}
+        initialArticles={cachedNewsArticles}
+        onArticlesLoaded={onNewsArticlesLoaded}
+      />
 
       {/* 4) About Section — 3 Rounded Institutional Pillars */}
       <section id="about" className="khadi-container py-14 sm:py-20">
