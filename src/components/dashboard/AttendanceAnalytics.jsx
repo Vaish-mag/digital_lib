@@ -45,7 +45,7 @@ export default function AttendanceAnalytics({ attendanceRecords, lang, theme }) 
               <div style={{ color: mutedText }} className="font-bold">
                 {t.attended}
               </div>
-              <div className="font-serif text-xl font-bold mt-0.5" style={{ color: '#2F8A5B' }}>
+              <div className="font-serif text-xl font-bold mt-0.5" style={{ color: '#3D6350' }}>
                 {stats.present}
               </div>
             </div>
@@ -71,7 +71,7 @@ export default function AttendanceAnalytics({ attendanceRecords, lang, theme }) 
                 key={r.id}
                 title={`${r.date} · ${r.topic}`}
                 style={{
-                  backgroundColor: r.status === 'Present' ? '#2F8A5B' : '#C14545',
+                  backgroundColor: r.status === 'Present' ? '#3D6350' : '#C14545',
                   color: '#FFF8E9',
                 }}
                 className="w-7 h-7 rounded-lg flex items-center justify-center text-[9px] font-bold"

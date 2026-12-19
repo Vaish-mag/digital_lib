@@ -296,15 +296,15 @@ export default function App() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`w-full max-w-sm rounded-3xl border-2 border-[#16B364] p-6 space-y-4 shadow-2xl ${
+            className={`w-full max-w-sm rounded-3xl border-2 border-[#2E5C8A] p-6 space-y-4 shadow-2xl ${
               darkMode
-                ? 'bg-[#0E1913] text-[#F7FAF9]'
-                : 'bg-[#FFFFFF] text-[#0C1A12]'
+                ? 'bg-[#10263F] text-[#FAF6EE]'
+                : 'bg-[#FFFFFF] text-[#101C2C]'
             }`}
           >
-            <div className="flex items-center justify-between border-b border-[#CDD9D4] dark:border-[#1E3328] pb-3">
+            <div className="flex items-center justify-between border-b border-[#E2D6BC] dark:border-[#1C3A52] pb-3">
               <div className="flex items-center gap-2">
-                <LogIn className="w-5 h-5 text-[#16B364]" />
+                <LogIn className="w-5 h-5 text-[#2E5C8A]" />
                 <div>
                   <h2 className="font-serif text-base font-bold">
                     {lang === 'hi' ? 'डेमो लॉगिन' : 'Demo Login'}
@@ -319,7 +319,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setDemoLoginOpen(false)}
-                className="p-1.5 rounded-full border border-[#CDD9D4] dark:border-[#1E3328]"
+                className="p-1.5 rounded-full border border-[#E2D6BC] dark:border-[#1C3A52]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -332,10 +332,10 @@ export default function App() {
                   setDemoLoginOpen(false);
                   handleDemoLogin('student');
                 }}
-                className="w-full py-2.5 px-4 rounded-2xl bg-[#0C1A12] hover:bg-[#0C8F50] text-[#FFFFFF] font-bold flex items-center justify-between transition"
+                className="w-full py-2.5 px-4 rounded-2xl bg-[#101C2C] hover:bg-[#3D6350] text-[#FFFFFF] font-bold flex items-center justify-between transition"
               >
                 <span className="flex items-center gap-2">
-                  <GraduationCap className="w-4 h-4 text-[#16B364]" />
+                  <GraduationCap className="w-4 h-4 text-[#2E5C8A]" />
                   <span>{lang === 'hi' ? 'डेमो छात्र लॉगिन' : 'Demo Student Login'}</span>
                 </span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -347,10 +347,10 @@ export default function App() {
                   setDemoLoginOpen(false);
                   handleDemoLogin('teacher');
                 }}
-                className="w-full py-2.5 px-4 rounded-2xl bg-[#0A7E46] hover:bg-[#0C8F50] text-[#FFFFFF] font-bold flex items-center justify-between transition"
+                className="w-full py-2.5 px-4 rounded-2xl bg-[#4F7861] hover:bg-[#3D6350] text-[#FFFFFF] font-bold flex items-center justify-between transition"
               >
                 <span className="flex items-center gap-2">
-                  <UserCheck className="w-4 h-4 text-[#86EFAC]" />
+                  <UserCheck className="w-4 h-4 text-[#A8C4AE]" />
                   <span>{lang === 'hi' ? 'डेमो शिक्षक लॉगिन' : 'Demo Teacher Login'}</span>
                 </span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -362,7 +362,7 @@ export default function App() {
                   setDemoLoginOpen(false);
                   handleDemoLogin('admin');
                 }}
-                className="w-full py-2.5 px-4 rounded-2xl bg-[#07120C] hover:bg-[#0C1A12] text-[#16B364] border border-[#16B364]/50 font-bold flex items-center justify-between transition"
+                className="w-full py-2.5 px-4 rounded-2xl bg-[#081322] hover:bg-[#101C2C] text-[#2E5C8A] border border-[#2E5C8A]/50 font-bold flex items-center justify-between transition"
               >
                 <span className="flex items-center gap-2">
                   <Shield className="w-4 h-4" />

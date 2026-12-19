@@ -159,10 +159,10 @@ export default function NewsCarousel({
   const activeSlide = slides[activeIndex] || null;
 
   const surfaceClass = darkMode
-    ? 'bg-[#0E1913] text-[#F7FAF9] border-[#1E3328]'
-    : 'bg-[#FFFFFF] text-[#0C1A12] border-[#CDD9D4]';
+    ? 'bg-[#10263F] text-[#FAF6EE] border-[#1C3A52]'
+    : 'bg-[#FFFFFF] text-[#101C2C] border-[#E2D6BC]';
 
-  const mutedTextClass = darkMode ? 'text-[#CDD9D4]' : 'text-[#5B6B63]';
+  const mutedTextClass = darkMode ? 'text-[#E2D6BC]' : 'text-[#5E6B78]';
 
   if (loading && slides.length === 0) {
     return (
@@ -170,18 +170,18 @@ export default function NewsCarousel({
         <div
           className={`rounded-3xl border shadow-sm overflow-hidden min-h-[280px] md:h-[340px] flex flex-col justify-center p-6 sm:p-8 ${surfaceClass}`}
         >
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A7E46]">
-            <Newspaper className="w-4 h-4 text-[#16B364] animate-pulse" />
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#4F7861]">
+            <Newspaper className="w-4 h-4 text-[#2E5C8A] animate-pulse" />
             <span>{t.loading}</span>
           </div>
           <div className="mt-4 grid md:grid-cols-12 gap-6 items-center">
             <div className="md:col-span-7 space-y-3">
-              <div className="h-4 w-36 rounded-full bg-[#CDD9D4]/45 animate-pulse" />
-              <div className="h-8 w-full rounded-xl bg-[#CDD9D4]/45 animate-pulse" />
-              <div className="h-8 w-4/5 rounded-xl bg-[#CDD9D4]/35 animate-pulse" />
-              <div className="h-4 w-2/3 rounded-lg bg-[#CDD9D4]/35 animate-pulse" />
+              <div className="h-4 w-36 rounded-full bg-[#E2D6BC]/45 animate-pulse" />
+              <div className="h-8 w-full rounded-xl bg-[#E2D6BC]/45 animate-pulse" />
+              <div className="h-8 w-4/5 rounded-xl bg-[#E2D6BC]/35 animate-pulse" />
+              <div className="h-4 w-2/3 rounded-lg bg-[#E2D6BC]/35 animate-pulse" />
             </div>
-            <div className="md:col-span-5 h-44 md:h-60 rounded-2xl bg-[#CDD9D4]/40 animate-pulse" />
+            <div className="md:col-span-5 h-44 md:h-60 rounded-2xl bg-[#E2D6BC]/40 animate-pulse" />
           </div>
         </div>
       </section>
@@ -209,11 +209,11 @@ export default function NewsCarousel({
         {/* Top Strip */}
         <div
           className={`px-4 sm:px-6 py-2.5 border-b flex flex-wrap items-center justify-between gap-2 ${
-            darkMode ? 'border-[#1E3328] bg-[#07120C]' : 'border-[#CDD9D4] bg-[#F7FAF9]/75'
+            darkMode ? 'border-[#1C3A52] bg-[#081322]' : 'border-[#E2D6BC] bg-[#FAF6EE]/75'
           }`}
         >
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0C1A12] text-[#16B364] text-[11px] font-bold tracking-wide uppercase">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#101C2C] text-[#2E5C8A] text-[11px] font-bold tracking-wide uppercase">
               <Sparkles className="w-3 h-3" />
               <span>{t.label}</span>
             </span>
@@ -221,7 +221,7 @@ export default function NewsCarousel({
               {t.subBadge}
             </span>
             {sourceMode === 'fallback' && (
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border border-[#16B364]/60 text-[#0A7E46] dark:text-[#16B364]">
+              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border border-[#2E5C8A]/60 text-[#4F7861] dark:text-[#2E5C8A]">
                 {t.fallbackNote}
               </span>
             )}
@@ -231,7 +231,7 @@ export default function NewsCarousel({
             <button
               type="button"
               onClick={onViewAllNews}
-              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#16B364] hover:bg-[#13A05A] text-[#07120C] text-xs font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0C1A12]"
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#2E5C8A] hover:bg-[#13A05A] text-[#081322] text-xs font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#101C2C]"
             >
               <span>{t.viewAll}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -250,27 +250,27 @@ export default function NewsCarousel({
               onSelectArticle(activeSlide);
             }
           }}
-          className="relative grid grid-cols-1 md:grid-cols-12 md:h-[320px] lg:h-[348px] cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#16B364]"
+          className="relative grid grid-cols-1 md:grid-cols-12 md:h-[320px] lg:h-[348px] cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2E5C8A]"
         >
           {/* Left Column: Text Details */}
           <div className="md:col-span-7 p-5 sm:p-7 flex flex-col justify-between gap-4 relative z-10">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-                <span className="px-2.5 py-0.5 rounded-full bg-[#0A7E46] text-[#FFFFFF]">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#4F7861] text-[#FFFFFF]">
                   {getCategoryLabel(activeSlide.examCategory)}
                 </span>
                 <span
                   className={`px-2.5 py-0.5 rounded-full border ${
                     darkMode
-                      ? 'border-[#16B364]/50 text-[#16B364]'
-                      : 'border-[#CDD9D4] bg-[#F7FAF9] text-[#0C1A12]'
+                      ? 'border-[#2E5C8A]/50 text-[#2E5C8A]'
+                      : 'border-[#E2D6BC] bg-[#FAF6EE] text-[#101C2C]'
                   }`}
                 >
                   {activeSlide.language === 'hi' ? 'हिंदी' : 'English'}
                 </span>
               </div>
 
-              <h2 className="font-serif text-xl sm:text-2xl lg:text-[27px] font-bold leading-snug line-clamp-3 group-hover:text-[#0A7E46] dark:group-hover:text-[#16B364] transition-colors">
+              <h2 className="font-serif text-xl sm:text-2xl lg:text-[27px] font-bold leading-snug line-clamp-3 group-hover:text-[#4F7861] dark:group-hover:text-[#2E5C8A] transition-colors">
                 {activeSlide.title}
               </h2>
 
@@ -279,21 +279,21 @@ export default function NewsCarousel({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#CDD9D4]/60 dark:border-[#1E3328]">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E2D6BC]/60 dark:border-[#1C3A52]">
               <div className={`flex flex-wrap items-center gap-3 text-xs font-semibold ${mutedTextClass}`}>
                 <span className="inline-flex items-center gap-1.5">
-                  <Building2 className="w-3.5 h-3.5 text-[#16B364]" />
+                  <Building2 className="w-3.5 h-3.5 text-[#2E5C8A]" />
                   <span>{activeSlide.source?.name || 'News Desk'}</span>
                 </span>
                 {activeSlide.published_at && (
                   <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-[#0A7E46] dark:text-[#16B364]" />
+                    <Calendar className="w-3.5 h-3.5 text-[#4F7861] dark:text-[#2E5C8A]" />
                     <span>{formatPublishedDate(activeSlide.published_at, lang)}</span>
                   </span>
                 )}
               </div>
 
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0C1A12] dark:text-[#16B364] group-hover:translate-x-0.5 transition-transform">
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#101C2C] dark:text-[#2E5C8A] group-hover:translate-x-0.5 transition-transform">
                 <span>{t.readBrief}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </span>
@@ -301,7 +301,7 @@ export default function NewsCarousel({
           </div>
 
           {/* Right Column: Image with Olive/Brown Overlay & Graceful Fallback */}
-          <div className="md:col-span-5 relative h-52 sm:h-60 md:h-full overflow-hidden bg-[#0C1A12]">
+          <div className="md:col-span-5 relative h-52 sm:h-60 md:h-full overflow-hidden bg-[#101C2C]">
             {hasValidImage ? (
               <>
                 <img
@@ -319,18 +319,18 @@ export default function NewsCarousel({
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#0C1A12]/85 via-[#0A7E46]/35 to-[#0C1A12]/20"
+                  className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#101C2C]/85 via-[#4F7861]/35 to-[#101C2C]/20"
                 />
               </>
             ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#0C1A12] via-[#0C8F50] to-[#0A7E46] text-[#FFFFFF]">
-                <div className="w-14 h-14 rounded-2xl border border-[#16B364]/70 bg-[#07120C]/60 flex items-center justify-center mb-3">
-                  <Newspaper className="w-7 h-7 text-[#16B364]" />
+              <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#101C2C] via-[#3D6350] to-[#4F7861] text-[#FFFFFF]">
+                <div className="w-14 h-14 rounded-2xl border border-[#2E5C8A]/70 bg-[#081322]/60 flex items-center justify-center mb-3">
+                  <Newspaper className="w-7 h-7 text-[#2E5C8A]" />
                 </div>
-                <div className="text-xs font-bold uppercase tracking-widest text-[#16B364]">
+                <div className="text-xs font-bold uppercase tracking-widest text-[#2E5C8A]">
                   {getCategoryLabel(activeSlide.examCategory)}
                 </div>
-                <div className="font-serif text-sm font-semibold mt-1 text-[#F7FAF9] line-clamp-2 max-w-xs">
+                <div className="font-serif text-sm font-semibold mt-1 text-[#FAF6EE] line-clamp-2 max-w-xs">
                   {activeSlide.source?.name || 'EduBharat Current Affairs'}
                 </div>
               </div>
@@ -338,10 +338,10 @@ export default function NewsCarousel({
 
             {/* Overlay Source Pill on Image */}
             <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
-              <span className="px-2.5 py-1 rounded-full bg-[#07120C]/85 text-[#FFFFFF] border border-[#16B364]/50 text-[11px] font-semibold truncate max-w-[75%]">
+              <span className="px-2.5 py-1 rounded-full bg-[#081322]/85 text-[#FFFFFF] border border-[#2E5C8A]/50 text-[11px] font-semibold truncate max-w-[75%]">
                 {activeSlide.source?.name || 'EduBharat Desk'}
               </span>
-              <span className="px-2 py-0.5 rounded-full bg-[#16B364] text-[#07120C] text-[10px] font-extrabold">
+              <span className="px-2 py-0.5 rounded-full bg-[#2E5C8A] text-[#081322] text-[10px] font-extrabold">
                 {activeIndex + 1} / {slides.length}
               </span>
             </div>
@@ -352,7 +352,7 @@ export default function NewsCarousel({
         {upcomingSlides.length > 0 && (
           <div
             className={`px-4 sm:px-6 py-4 border-t grid grid-cols-2 lg:grid-cols-4 gap-3 ${
-              darkMode ? 'border-[#1E3328] bg-[#07120C]' : 'border-[#CDD9D4] bg-[#F7FAF9]/50'
+              darkMode ? 'border-[#1C3A52] bg-[#081322]' : 'border-[#E2D6BC] bg-[#FAF6EE]/50'
             }`}
           >
             {upcomingSlides.map(({ slide, idx }) => {
@@ -366,13 +366,13 @@ export default function NewsCarousel({
                     e.stopPropagation();
                     setActiveIndex(idx);
                   }}
-                  className={`flex items-center gap-2.5 p-2 rounded-xl border text-left transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B364] ${
+                  className={`flex items-center gap-2.5 p-2 rounded-xl border text-left transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5C8A] ${
                     darkMode
-                      ? 'border-[#1E3328] bg-[#0E1913] hover:bg-[#0C1A12]'
-                      : 'border-[#CDD9D4] bg-[#FFFFFF] hover:shadow-sm'
+                      ? 'border-[#1C3A52] bg-[#10263F] hover:bg-[#101C2C]'
+                      : 'border-[#E2D6BC] bg-[#FFFFFF] hover:shadow-sm'
                   }`}
                 >
-                  <div className="w-11 h-11 rounded-lg overflow-hidden shrink-0 bg-[#0C1A12] flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-lg overflow-hidden shrink-0 bg-[#101C2C] flex items-center justify-center">
                     {hasThumb ? (
                       <img
                         src={thumbUrl}
@@ -384,11 +384,11 @@ export default function NewsCarousel({
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <Newspaper className="w-4 h-4 text-[#16B364]" />
+                      <Newspaper className="w-4 h-4 text-[#2E5C8A]" />
                     )}
                   </div>
                   <div className="min-w-0">
-                    <div className="text-[9px] font-extrabold uppercase tracking-wide text-[#0A7E46] dark:text-[#16B364] truncate">
+                    <div className="text-[9px] font-extrabold uppercase tracking-wide text-[#4F7861] dark:text-[#2E5C8A] truncate">
                       {getCategoryLabel(slide.examCategory)}
                     </div>
                     <div className="text-[11.5px] font-semibold leading-snug line-clamp-2">
@@ -405,7 +405,7 @@ export default function NewsCarousel({
         {slides.length > 1 && (
           <div
             className={`px-4 sm:px-6 py-2.5 border-t flex items-center justify-between gap-3 ${
-              darkMode ? 'border-[#1E3328] bg-[#07120C]' : 'border-[#CDD9D4] bg-[#F7FAF9]/55'
+              darkMode ? 'border-[#1C3A52] bg-[#081322]' : 'border-[#E2D6BC] bg-[#FAF6EE]/55'
             }`}
           >
             <div className="flex items-center gap-1.5 flex-wrap">
@@ -420,10 +420,10 @@ export default function NewsCarousel({
                       e.stopPropagation();
                       setActiveIndex(idx);
                     }}
-                    className={`h-2 rounded-full transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B364] ${
+                    className={`h-2 rounded-full transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5C8A] ${
                       isActive
-                        ? 'w-7 bg-[#0C1A12] dark:bg-[#16B364]'
-                        : 'w-2 bg-[#CDD9D4] hover:bg-[#0A7E46]'
+                        ? 'w-7 bg-[#101C2C] dark:bg-[#2E5C8A]'
+                        : 'w-2 bg-[#E2D6BC] hover:bg-[#4F7861]'
                     }`}
                   />
                 );
@@ -435,10 +435,10 @@ export default function NewsCarousel({
                 type="button"
                 onClick={goPrev}
                 aria-label={t.prev}
-                className={`p-1.5 rounded-full border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B364] ${
+                className={`p-1.5 rounded-full border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5C8A] ${
                   darkMode
-                    ? 'border-[#1E3328] hover:bg-[#0C1A12] text-[#F7FAF9]'
-                    : 'border-[#CDD9D4] bg-[#FFFFFF] hover:bg-[#0C1A12] hover:text-[#FFFFFF] text-[#0C1A12]'
+                    ? 'border-[#1C3A52] hover:bg-[#101C2C] text-[#FAF6EE]'
+                    : 'border-[#E2D6BC] bg-[#FFFFFF] hover:bg-[#101C2C] hover:text-[#FFFFFF] text-[#101C2C]'
                 }`}
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -447,10 +447,10 @@ export default function NewsCarousel({
                 type="button"
                 onClick={goNext}
                 aria-label={t.next}
-                className={`p-1.5 rounded-full border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B364] ${
+                className={`p-1.5 rounded-full border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5C8A] ${
                   darkMode
-                    ? 'border-[#1E3328] hover:bg-[#0C1A12] text-[#F7FAF9]'
-                    : 'border-[#CDD9D4] bg-[#FFFFFF] hover:bg-[#0C1A12] hover:text-[#FFFFFF] text-[#0C1A12]'
+                    ? 'border-[#1C3A52] hover:bg-[#101C2C] text-[#FAF6EE]'
+                    : 'border-[#E2D6BC] bg-[#FFFFFF] hover:bg-[#101C2C] hover:text-[#FFFFFF] text-[#101C2C]'
                 }`}
               >
                 <ChevronRight className="w-4 h-4" />

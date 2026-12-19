@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { User, Mail, BookOpen, CalendarDays, Pencil, Camera, Settings, X } from 'lucide-react';
 
-const AVATAR_COLORS = ['#9C4A32', '#1F3A2E', '#C69B42', '#66603A', '#5D5137', '#2F8A5B'];
+const AVATAR_COLORS = ['#9C4A32', '#1F3A2E', '#C69B42', '#66603A', '#5D5137', '#3D6350'];
 
 export default function StudentProfileCard({ user, lang, theme, onUpdateProfile }) {
   const { panelStyle, subStyle, innerRowStyle, mutedText, dividerColor, darkMode } = theme;

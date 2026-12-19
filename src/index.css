@@ -7,8 +7,8 @@
   body {
     overflow-x: clip;
     font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
-    background-color: #F7FAF9;
-    color: #0C1A12;
+    background-color: #FAF6EE;
+    color: #101C2C;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
   }
@@ -30,38 +30,38 @@
 }
 
 .khadi-weave-bg {
-  background-color: #F7FAF9;
+  background-color: #FAF6EE;
   background-image:
     repeating-linear-gradient(
       0deg,
-      rgba(12, 26, 18, 0.015) 0px,
-      rgba(12, 26, 18, 0.015) 1px,
+      rgba(16, 28, 44, 0.015) 0px,
+      rgba(16, 28, 44, 0.015) 1px,
       transparent 1px,
       transparent 5px
     ),
     repeating-linear-gradient(
       90deg,
-      rgba(10, 126, 70, 0.015) 0px,
-      rgba(10, 126, 70, 0.015) 1px,
+      rgba(79, 120, 97, 0.015) 0px,
+      rgba(79, 120, 97, 0.015) 1px,
       transparent 1px,
       transparent 5px
     );
 }
 
 .khadi-dark-bg {
-  background-color: #0A130E;
+  background-color: #0B1D30;
   background-image:
     repeating-linear-gradient(
       0deg,
-      rgba(243, 248, 245, 0.025) 0px,
-      rgba(243, 248, 245, 0.025) 1px,
+      rgba(250, 246, 238, 0.025) 0px,
+      rgba(250, 246, 238, 0.025) 1px,
       transparent 1px,
       transparent 5px
     ),
     repeating-linear-gradient(
       90deg,
-      rgba(22, 179, 100, 0.02) 0px,
-      rgba(22, 179, 100, 0.02) 1px,
+      rgba(46, 92, 138, 0.02) 0px,
+      rgba(46, 92, 138, 0.02) 1px,
       transparent 1px,
       transparent 5px
     );
@@ -88,11 +88,63 @@
 }
 
 .khadi-scrollbar::-webkit-scrollbar-track {
-  background: rgba(205, 217, 212, 0.4);
+  background: rgba(226, 214, 188, 0.4);
   border-radius: 9999px;
 }
 
 .khadi-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(10, 126, 70, 0.4);
+  background: rgba(79, 120, 97, 0.4);
   border-radius: 9999px;
+}
+
+/* Scroll-triggered reveal animations (purely visual; toggled by IntersectionObserver) */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-on-scroll[data-reveal="fade"] {
+  transform: none;
+}
+
+.reveal-on-scroll[data-reveal="left"] {
+  transform: translateX(-28px);
+}
+
+.reveal-on-scroll[data-reveal="left"].is-revealed {
+  transform: translateX(0);
+}
+
+.reveal-on-scroll[data-reveal="right"] {
+  transform: translateX(28px);
+}
+
+.reveal-on-scroll[data-reveal="right"].is-revealed {
+  transform: translateX(0);
+}
+
+.reveal-on-scroll[data-reveal="scale"] {
+  transform: scale(0.96);
+}
+
+.reveal-on-scroll[data-reveal="scale"].is-revealed {
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-soft-float {
+    animation: none !important;
+  }
 }

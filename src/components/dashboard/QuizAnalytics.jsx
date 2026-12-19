@@ -165,7 +165,7 @@ export default function QuizAnalytics({ studentId, lang, theme, refreshKey }) {
                             <tr key={row.subject} style={{ borderTop: `1px solid ${dividerColor}` }}>
                               <td className="py-1 pr-2 font-bold">{row.subject}</td>
                               <td className="py-1 px-2 text-center">{row.total}</td>
-                              <td className="py-1 px-2 text-center" style={{ color: '#2F8A5B' }}>
+                              <td className="py-1 px-2 text-center" style={{ color: '#3D6350' }}>
                                 {row.correct}
                               </td>
                               <td className="py-1 pl-2 text-center" style={{ color: '#C14545' }}>

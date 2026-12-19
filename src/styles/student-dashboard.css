@@ -1,15 +1,15 @@
 /* EduBharat Student Dashboard — extended palette.
-   A subtle, near-monochrome system: white/near-black-green surfaces with a
-   single emerald accent used sparingly for primary and positive highlights. */
+   A subtle, near-monochrome system: warm-ivory/near-black-navy surfaces with
+   navy and muted-green accents used sparingly for primary and positive highlights. */
 
 :root {
-  --edb-terracotta: #0A7E46;
-  --edb-terracotta-dark: #07120C;
-  --edb-forest: #0E1913;
-  --edb-forest-light: #1E3328;
-  --edb-gold: #16B364;
-  --edb-gold-light: #6EE7B7;
-  --edb-positive: #0A7E46;
+  --edb-terracotta: #4F7861;
+  --edb-terracotta-dark: #081322;
+  --edb-forest: #10263F;
+  --edb-forest-light: #1C3A52;
+  --edb-gold: #2E5C8A;
+  --edb-gold-light: #8CB4DE;
+  --edb-positive: #4F7861;
   --edb-warning: #d99a2b;
   --edb-danger: #c14545;
 }
@@ -18,7 +18,7 @@
   width: 100%;
   height: 8px;
   border-radius: 999px;
-  background: rgba(10, 126, 70, 0.15);
+  background: rgba(79, 120, 97, 0.15);
   overflow: hidden;
 }
 
@@ -51,11 +51,11 @@
 
 .edb-chat-bubble-bot {
   background: var(--edb-forest);
-  color: #f7faf9;
+  color: #faf6ee;
 }
 
 .edb-fab {
-  box-shadow: 0 10px 25px -8px rgba(10, 126, 70, 0.45);
+  box-shadow: 0 10px 25px -8px rgba(79, 120, 97, 0.45);
   transition: transform 0.15s ease;
 }
 

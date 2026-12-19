@@ -79,21 +79,21 @@ export default function Navbar({
       <button
         type="button"
         onClick={() => setNavVisible(true)}
-        className="fixed top-4 right-4 z-50 flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#0A7E46] to-[#0E1913] hover:brightness-110 text-[#FFFFFF] text-xs font-bold shadow-xl backdrop-blur-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B364]"
+        className="fixed top-4 right-4 z-50 flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#4F7861] to-[#10263F] hover:brightness-110 text-[#FFFFFF] text-xs font-bold shadow-xl backdrop-blur-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5C8A]"
       >
-        <Eye className="w-4 h-4 text-[#16B364]" />
+        <Eye className="w-4 h-4 text-[#2E5C8A]" />
         <span>{t.showNav}</span>
       </button>
     );
   }
 
   const headerBg = darkMode
-    ? 'bg-[#0E1913]/95 text-[#F7FAF9] border-[#1E3328]'
-    : 'bg-[#FFFFFF]/95 text-[#0C1A12] border-[#CDD9D4]';
+    ? 'bg-[#10263F]/95 text-[#FAF6EE] border-[#1C3A52]'
+    : 'bg-[#FFFFFF]/95 text-[#101C2C] border-[#E2D6BC]';
 
   const pillHover = darkMode
-    ? 'hover:bg-[#0C1A12] text-[#F7FAF9]'
-    : 'hover:bg-[#F7FAF9] text-[#0C1A12]';
+    ? 'hover:bg-[#101C2C] text-[#FAF6EE]'
+    : 'hover:bg-[#FAF6EE] text-[#101C2C]';
 
   return (
     <header className="sticky top-2.5 z-40 khadi-container">
@@ -108,9 +108,9 @@ export default function Navbar({
             setMobileMenuOpen(false);
             onNavigateHome('home');
           }}
-          className="flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16B364] rounded-full pr-1"
+          className="flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5C8A] rounded-full pr-1"
         >
-          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#0A7E46] to-[#0E1913] text-[#6EE7B7] flex items-center justify-center shadow-sm">
+          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#4F7861] to-[#10263F] text-[#8CB4DE] flex items-center justify-center shadow-sm">
             <BookOpen className="w-4 h-4" />
           </div>
           <span className="hidden md:inline font-serif font-bold text-sm lg:text-[15px] tracking-tight">
@@ -127,7 +127,7 @@ export default function Navbar({
             href="#home"
             onClick={(e) => handleSectionLink(e, 'home')}
             className={`px-3 py-1.5 rounded-full transition ${
-              activeRoute === 'home' ? 'bg-gradient-to-r from-[#0A7E46] to-[#0E1913] text-[#FFFFFF] shadow-sm' : pillHover
+              activeRoute === 'home' ? 'bg-gradient-to-r from-[#4F7861] to-[#10263F] text-[#FFFFFF] shadow-sm' : pillHover
             }`}
           >
             {t.home}
@@ -141,11 +141,11 @@ export default function Navbar({
             }}
             className={`px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 transition ${
               activeRoute === 'news' || activeRoute === 'news-detail'
-                ? 'bg-gradient-to-r from-[#0A7E46] to-[#0E1913] text-[#FFFFFF] shadow-sm'
+                ? 'bg-gradient-to-r from-[#4F7861] to-[#10263F] text-[#FFFFFF] shadow-sm'
                 : pillHover
             }`}
           >
-            <Newspaper className="w-3.5 h-3.5 text-[#16B364]" />
+            <Newspaper className="w-3.5 h-3.5 text-[#2E5C8A]" />
             <span>{t.news}</span>
           </a>
           <a
@@ -183,7 +183,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
-            className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#16B364] to-[#16B364] hover:brightness-110 text-[#07120C] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0C1A12]"
+            className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#2E5C8A] to-[#2E5C8A] hover:brightness-110 text-[#081322] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#101C2C]"
           >
             <Globe className="w-3.5 h-3.5" />
             <span>{lang === 'en' ? 'हिंदी' : 'ENG'}</span>
@@ -195,11 +195,11 @@ export default function Navbar({
             aria-label={t.notifications}
             className={`relative p-2 rounded-full border transition ${
               darkMode
-                ? 'border-[#1E3328] hover:bg-[#0C1A12]'
-                : 'border-[#CDD9D4] hover:bg-[#F7FAF9]'
+                ? 'border-[#1C3A52] hover:bg-[#101C2C]'
+                : 'border-[#E2D6BC] hover:bg-[#FAF6EE]'
             }`}
           >
-            <Bell className="w-3.5 h-3.5 text-[#16B364]" />
+            <Bell className="w-3.5 h-3.5 text-[#2E5C8A]" />
             <span className="w-2 h-2 rounded-full bg-[#B91C1C] absolute top-1 right-1" />
           </a>
 
@@ -209,14 +209,14 @@ export default function Navbar({
             aria-label="Toggle Theme"
             className={`p-2 rounded-full border transition ${
               darkMode
-                ? 'border-[#1E3328] hover:bg-[#0C1A12]'
-                : 'border-[#CDD9D4] hover:bg-[#F7FAF9]'
+                ? 'border-[#1C3A52] hover:bg-[#101C2C]'
+                : 'border-[#E2D6BC] hover:bg-[#FAF6EE]'
             }`}
           >
             {darkMode ? (
-              <Sun className="w-3.5 h-3.5 text-[#16B364]" />
+              <Sun className="w-3.5 h-3.5 text-[#2E5C8A]" />
             ) : (
-              <Moon className="w-3.5 h-3.5 text-[#0C1A12]" />
+              <Moon className="w-3.5 h-3.5 text-[#101C2C]" />
             )}
           </button>
 
@@ -225,8 +225,8 @@ export default function Navbar({
             onClick={onOpenLogin}
             className={`hidden sm:inline-flex px-3 py-1.5 rounded-full text-xs font-bold border transition ${
               darkMode
-                ? 'border-[#16B364] text-[#F7FAF9] hover:bg-[#0C1A12]'
-                : 'border-[#0C1A12] text-[#0C1A12] hover:bg-[#0C1A12]/10'
+                ? 'border-[#2E5C8A] text-[#FAF6EE] hover:bg-[#101C2C]'
+                : 'border-[#101C2C] text-[#101C2C] hover:bg-[#101C2C]/10'
             }`}
           >
             {t.login}
@@ -235,7 +235,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => onOpenRegister('')}
-            className="hidden sm:inline-flex px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#0A7E46] to-[#0E1913] hover:brightness-110 text-[#FFFFFF] shadow-sm transition"
+            className="hidden sm:inline-flex px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#4F7861] to-[#10263F] hover:brightness-110 text-[#FFFFFF] shadow-sm transition"
           >
             {t.register}
           </button>
@@ -245,8 +245,8 @@ export default function Navbar({
             onClick={() => setNavVisible(false)}
             className={`hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-semibold border transition ${
               darkMode
-                ? 'border-[#1E3328] hover:bg-[#0C1A12]'
-                : 'border-[#CDD9D4] hover:bg-[#F7FAF9]'
+                ? 'border-[#1C3A52] hover:bg-[#101C2C]'
+                : 'border-[#E2D6BC] hover:bg-[#FAF6EE]'
             }`}
             title={t.hideNav}
           >
@@ -262,8 +262,8 @@ export default function Navbar({
             aria-expanded={mobileMenuOpen}
             className={`lg:hidden p-2 rounded-full border transition ${
               darkMode
-                ? 'border-[#1E3328] hover:bg-[#0C1A12]'
-                : 'border-[#CDD9D4] hover:bg-[#F7FAF9]'
+                ? 'border-[#1C3A52] hover:bg-[#101C2C]'
+                : 'border-[#E2D6BC] hover:bg-[#FAF6EE]'
             }`}
           >
             {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -276,8 +276,8 @@ export default function Navbar({
         <div
           className={`lg:hidden mt-2 rounded-2xl border p-4 shadow-lg space-y-3 ${
             darkMode
-              ? 'bg-[#0E1913] text-[#F7FAF9] border-[#1E3328]'
-              : 'bg-[#FFFFFF] text-[#0C1A12] border-[#CDD9D4]'
+              ? 'bg-[#10263F] text-[#FAF6EE] border-[#1C3A52]'
+              : 'bg-[#FFFFFF] text-[#101C2C] border-[#E2D6BC]'
           }`}
         >
           <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
@@ -286,8 +286,8 @@ export default function Navbar({
               onClick={(e) => handleSectionLink(e, 'home')}
               className={`px-3 py-2 rounded-xl border ${
                 activeRoute === 'home'
-                  ? 'bg-gradient-to-r from-[#0A7E46] to-[#0E1913] text-[#FFFFFF] border-transparent'
-                  : 'border-[#CDD9D4]/70'
+                  ? 'bg-gradient-to-r from-[#4F7861] to-[#10263F] text-[#FFFFFF] border-transparent'
+                  : 'border-[#E2D6BC]/70'
               }`}
             >
               {t.home}
@@ -301,51 +301,51 @@ export default function Navbar({
               }}
               className={`px-3 py-2 rounded-xl border flex items-center gap-1.5 ${
                 activeRoute === 'news' || activeRoute === 'news-detail'
-                  ? 'bg-gradient-to-r from-[#0A7E46] to-[#0E1913] text-[#FFFFFF] border-transparent'
-                  : 'border-[#CDD9D4]/70'
+                  ? 'bg-gradient-to-r from-[#4F7861] to-[#10263F] text-[#FFFFFF] border-transparent'
+                  : 'border-[#E2D6BC]/70'
               }`}
             >
-              <Newspaper className="w-3.5 h-3.5 text-[#16B364]" />
+              <Newspaper className="w-3.5 h-3.5 text-[#2E5C8A]" />
               <span>{t.news}</span>
             </a>
             <a
               href="#about"
               onClick={(e) => handleSectionLink(e, 'about')}
-              className="px-3 py-2 rounded-xl border border-[#CDD9D4]/70"
+              className="px-3 py-2 rounded-xl border border-[#E2D6BC]/70"
             >
               {t.about}
             </a>
             <a
               href="#courses"
               onClick={(e) => handleSectionLink(e, 'courses')}
-              className="px-3 py-2 rounded-xl border border-[#CDD9D4]/70"
+              className="px-3 py-2 rounded-xl border border-[#E2D6BC]/70"
             >
               {t.courses}
             </a>
             <a
               href="#library"
               onClick={(e) => handleSectionLink(e, 'library')}
-              className="px-3 py-2 rounded-xl border border-[#CDD9D4]/70"
+              className="px-3 py-2 rounded-xl border border-[#E2D6BC]/70"
             >
               {t.library}
             </a>
             <a
               href="#apply-test"
               onClick={(e) => handleSectionLink(e, 'apply-test')}
-              className="px-3 py-2 rounded-xl border border-[#CDD9D4]/70"
+              className="px-3 py-2 rounded-xl border border-[#E2D6BC]/70"
             >
               {t.testSeries}
             </a>
           </div>
 
-          <div className="flex items-center gap-2 pt-1 border-t border-[#CDD9D4]/50 sm:hidden">
+          <div className="flex items-center gap-2 pt-1 border-t border-[#E2D6BC]/50 sm:hidden">
             <button
               type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenLogin();
               }}
-              className="flex-1 py-2 rounded-xl text-xs font-bold border border-[#0C1A12]"
+              className="flex-1 py-2 rounded-xl text-xs font-bold border border-[#101C2C]"
             >
               {t.login}
             </button>
@@ -355,7 +355,7 @@ export default function Navbar({
                 setMobileMenuOpen(false);
                 onOpenRegister('');
               }}
-              className="flex-1 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#0A7E46] to-[#0E1913] text-[#FFFFFF]"
+              className="flex-1 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#4F7861] to-[#10263F] text-[#FFFFFF]"
             >
               {t.register}
             </button>
