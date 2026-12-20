@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { User, Mail, BookOpen, CalendarDays, Pencil, Camera, Settings, X } from 'lucide-react';
+import { User, Mail, BookOpen, CalendarDays, Pencil, Camera, Settings, X, ChevronDown } from 'lucide-react';
+import { EXAM_OPTIONS } from '../../data/examOptions';
 
 const AVATAR_COLORS = ['#9C4A32', '#1F3A2E', '#C69B42', '#66603A', '#5D5137', '#3D6350'];
 
@@ -36,6 +37,11 @@ export default function StudentProfileCard({ user, lang, theme, onUpdateProfile 
     setEditing(false);
   };
 
+  const handleExamChange = (value) => {
+    setForm((f) => ({ ...f, selectedExam: value }));
+    onUpdateProfile({ selectedExam: value });
+  };
+
   return (
     <div style={panelStyle} className="rounded-3xl border p-5 space-y-4 text-xs">
       <div className="flex items-center gap-4">
@@ -58,9 +64,26 @@ export default function StudentProfileCard({ user, lang, theme, onUpdateProfile 
           <Mail className="w-3.5 h-3.5 shrink-0" style={{ color: mutedText }} />
           <span className="truncate">{user?.email || t.completeProfile}</span>
         </div>
-        <div className="flex items-center gap-2 p-3" style={{ borderColor: dividerColor }}>
+        <div className="relative flex items-center gap-2 p-3" style={{ borderColor: dividerColor }}>
           <BookOpen className="w-3.5 h-3.5 shrink-0" style={{ color: mutedText }} />
-          <span className="truncate">{user?.selectedExam || t.completeProfile}</span>
+          <select
+            value={EXAM_OPTIONS.includes(user?.selectedExam) ? user.selectedExam : ''}
+            onChange={(e) => handleExamChange(e.target.value)}
+            aria-label={t.manageExams}
+            className="w-full appearance-none bg-transparent truncate pr-5 outline-none cursor-pointer font-medium"
+          >
+            {!EXAM_OPTIONS.includes(user?.selectedExam) && (
+              <option value="" disabled={!user?.selectedExam}>
+                {user?.selectedExam || t.completeProfile}
+              </option>
+            )}
+            {EXAM_OPTIONS.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
+          </select>
+          <ChevronDown className="w-3.5 h-3.5 shrink-0 absolute right-3 pointer-events-none" style={{ color: mutedText }} />
         </div>
         <div className="flex items-center gap-2 p-3" style={{ borderColor: dividerColor }}>
           <CalendarDays className="w-3.5 h-3.5 shrink-0" style={{ color: mutedText }} />
@@ -151,12 +174,23 @@ export default function StudentProfileCard({ user, lang, theme, onUpdateProfile 
                 <label className="font-bold block mb-1">
                   {lang === 'hi' ? 'चयनित परीक्षा' : 'Selected Examination'}
                 </label>
-                <input
-                  value={form.selectedExam}
+                <select
+                  value={EXAM_OPTIONS.includes(form.selectedExam) ? form.selectedExam : ''}
                   onChange={(e) => setForm((f) => ({ ...f, selectedExam: e.target.value }))}
                   style={innerRowStyle}
                   className="w-full p-2 rounded-xl border"
-                />
+                >
+                  {!EXAM_OPTIONS.includes(form.selectedExam) && (
+                    <option value="" disabled>
+                      {form.selectedExam || (lang === 'hi' ? 'परीक्षा चुनें' : 'Select an exam')}
+                    </option>
+                  )}
+                  {EXAM_OPTIONS.map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </select>
               </div>
               <div>
                 <label className="font-bold block mb-2">{t.changePic}</label>
