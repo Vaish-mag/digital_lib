@@ -74,14 +74,14 @@ export default function AdminDashboard({
 
   const panelStyle = darkMode
     ? { backgroundColor: '#10263F', color: '#FAF6EE', borderColor: '#1C3A52' }
-    : { backgroundColor: '#FFFFFF', color: '#101C2C', borderColor: '#E2D6BC' };
+    : { backgroundColor: '#FFFFFF', color: '#101C2C', borderColor: '#D9C69C' };
 
   const inputStyle = darkMode
     ? { color: '#FAF6EE', borderColor: '#1C3A52' }
-    : { color: '#101C2C', borderColor: '#E2D6BC' };
+    : { color: '#101C2C', borderColor: '#D9C69C' };
 
   const fieldClass =
-    'w-full px-0 py-2.5 border-0 border-b-2 bg-transparent outline-none focus:border-[#2E5C8A] transition';
+    'w-full px-0 py-2.5 border-0 border-b-2 bg-transparent outline-none focus:border-[#1A5FA8] transition';
 
   const mapUploadedFiles = (fileList, prefix) =>
     Array.from(fileList).map((file, idx) => ({
@@ -189,7 +189,7 @@ export default function AdminDashboard({
       >
         <div className="space-y-8">
           <div
-            className="p-5 bg-gradient-to-br from-[#4F7861] via-[#4F7861] to-[#0B1D30] text-[#8CB4DE] shadow-md"
+            className="p-5 bg-gradient-to-br from-[#2F6B4C] via-[#2F6B4C] to-[#0B1D30] text-[#8CB4DE] shadow-md"
             style={{ borderRadius: '1.75rem 1.75rem 1.75rem 0' }}
           >
             <div className="text-[10px] font-extrabold uppercase tracking-[0.2em]">Admin Control</div>
@@ -211,8 +211,8 @@ export default function AdminDashboard({
                   }}
                   className={`flex items-center gap-3 px-3 py-3 font-bold whitespace-nowrap transition border-l-2 ${
                     isActive
-                      ? 'border-l-[#2E5C8A] text-[#2E5C8A]'
-                      : 'border-l-transparent opacity-70 hover:opacity-100 hover:border-l-[#4F7861]'
+                      ? 'border-l-[#1A5FA8] text-[#1A5FA8]'
+                      : 'border-l-transparent opacity-70 hover:opacity-100 hover:border-l-[#2F6B4C]'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
@@ -223,7 +223,7 @@ export default function AdminDashboard({
           </nav>
         </div>
 
-        <div className="pt-5 mt-5 border-t border-[#E2D6BC] dark:border-[#1C3A52] flex items-center justify-between gap-2 text-xs">
+        <div className="pt-5 mt-5 border-t border-[#D9C69C] dark:border-[#1C3A52] flex items-center justify-between gap-2 text-xs">
           <button
             type="button"
             onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
@@ -235,10 +235,10 @@ export default function AdminDashboard({
           <button
             type="button"
             onClick={() => setDarkMode(!darkMode)}
-            className="p-2 border border-[#E2D6BC] dark:border-[#1C3A52] hover:border-[#2E5C8A] transition"
+            className="p-2 border border-[#D9C69C] dark:border-[#1C3A52] hover:border-[#1A5FA8] transition"
             title="Toggle Theme"
           >
-            {darkMode ? <Sun className="w-4 h-4 text-[#2E5C8A]" /> : <Moon className="w-4 h-4 text-[#101C2C]" />}
+            {darkMode ? <Sun className="w-4 h-4 text-[#1A5FA8]" /> : <Moon className="w-4 h-4 text-[#101C2C]" />}
           </button>
           <button
             type="button"
@@ -252,7 +252,7 @@ export default function AdminDashboard({
       </aside>
 
       <main className="flex-1 p-6 sm:p-10 space-y-8 text-xs">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#E2D6BC] dark:border-[#1C3A52]">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#D9C69C] dark:border-[#1C3A52]">
           <div>
             <h1 className="font-serif text-2xl sm:text-3xl font-bold">Admin Content & Certificate Studio</h1>
             <p className="opacity-80 mt-1 font-medium">
@@ -260,7 +260,7 @@ export default function AdminDashboard({
             </p>
           </div>
           {bannerMsg && (
-            <span className="px-3.5 py-1.5 rounded-full bg-[#4F7861] text-[#FFFFFF] font-bold flex items-center gap-1.5 shadow-sm">
+            <span className="px-3.5 py-1.5 rounded-full bg-[#2F6B4C] text-[#FFFFFF] font-bold flex items-center gap-1.5 shadow-sm">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{bannerMsg}</span>
             </span>
@@ -268,30 +268,30 @@ export default function AdminDashboard({
         </div>
 
         {activeNav === 'overview' && (
-          <div className="divide-y divide-[#E2D6BC] dark:divide-[#1C3A52] border-t border-b border-[#E2D6BC] dark:border-[#1C3A52]">
+          <div className="divide-y divide-[#D9C69C] dark:divide-[#1C3A52] border-t border-b border-[#D9C69C] dark:border-[#1C3A52]">
             <div className="flex items-center justify-between py-5">
               <div className="opacity-80 font-bold uppercase tracking-wide text-[11px]">E-Books</div>
-              <div className="font-serif text-3xl font-bold text-[#4F7861]">{ebooks.length}</div>
+              <div className="font-serif text-3xl font-bold text-[#2F6B4C]">{ebooks.length}</div>
             </div>
             <div className="flex items-center justify-between py-5">
               <div className="opacity-80 font-bold uppercase tracking-wide text-[11px]">Question Banks</div>
-              <div className="font-serif text-3xl font-bold text-[#4F7861]">{questionBanks.length}</div>
+              <div className="font-serif text-3xl font-bold text-[#2F6B4C]">{questionBanks.length}</div>
             </div>
             <div className="flex items-center justify-between py-5">
               <div className="opacity-80 font-bold uppercase tracking-wide text-[11px]">Videos & YT Links</div>
-              <div className="font-serif text-3xl font-bold text-[#4F7861]">{videos.length}</div>
+              <div className="font-serif text-3xl font-bold text-[#2F6B4C]">{videos.length}</div>
             </div>
             <div className="flex items-center justify-between py-5">
               <div className="opacity-80 font-bold uppercase tracking-wide text-[11px]">Certificates Issued</div>
-              <div className="font-serif text-3xl font-bold text-[#2E5C8A]">{certificates.length}</div>
+              <div className="font-serif text-3xl font-bold text-[#1A5FA8]">{certificates.length}</div>
             </div>
           </div>
         )}
 
         {activeNav === 'ebooks' && (
           <form onSubmit={handleEbookSubmit} className="space-y-6 max-w-2xl">
-            <h2 className="font-serif text-xl font-bold flex items-center gap-2.5 pb-4 border-b border-[#E2D6BC] dark:border-[#1C3A52]">
-              <Upload className="w-4 h-4 text-[#2E5C8A]" />
+            <h2 className="font-serif text-xl font-bold flex items-center gap-2.5 pb-4 border-b border-[#D9C69C] dark:border-[#1C3A52]">
+              <Upload className="w-4 h-4 text-[#1A5FA8]" />
               <span>Upload E-Book with Cover Image & Multiple Files</span>
             </h2>
 
@@ -344,7 +344,7 @@ export default function AdminDashboard({
                 <img
                   src={coverPreview || DEFAULT_COVER}
                   alt="Cover Preview"
-                  className="w-28 h-36 object-cover border-2 border-[#2E5C8A]/70"
+                  className="w-28 h-36 object-cover border-2 border-[#1A5FA8]/70"
                   style={{ borderRadius: '1rem 1rem 1rem 0' }}
                 />
               </div>
@@ -374,7 +374,7 @@ export default function AdminDashboard({
 
             <button
               type="submit"
-              className="px-6 py-3 bg-[#4F7861] hover:bg-[#3D6350] text-[#FFFFFF] font-extrabold transition"
+              className="px-6 py-3 bg-[#2F6B4C] hover:bg-[#3D6350] text-[#FFFFFF] font-extrabold transition"
             >
               Publish E-Book to Student Library
             </button>
@@ -383,7 +383,7 @@ export default function AdminDashboard({
 
         {activeNav === 'qbs' && (
           <form onSubmit={handleQbSubmit} className="space-y-6 max-w-xl">
-            <h2 className="font-serif text-xl font-bold pb-4 border-b border-[#E2D6BC] dark:border-[#1C3A52]">
+            <h2 className="font-serif text-xl font-bold pb-4 border-b border-[#D9C69C] dark:border-[#1C3A52]">
               Upload Question Bank (Multiple Files)
             </h2>
             <div>
@@ -418,7 +418,7 @@ export default function AdminDashboard({
                 className={fieldClass}
               />
             </div>
-            <button type="submit" className="px-6 py-3 bg-[#4F7861] hover:bg-[#3D6350] text-[#FFFFFF] font-extrabold transition">
+            <button type="submit" className="px-6 py-3 bg-[#2F6B4C] hover:bg-[#3D6350] text-[#FFFFFF] font-extrabold transition">
               Publish Question Bank
             </button>
           </form>
@@ -426,7 +426,7 @@ export default function AdminDashboard({
 
         {activeNav === 'videos' && (
           <form onSubmit={handleVideoSubmit} className="space-y-6 max-w-xl">
-            <h2 className="font-serif text-xl font-bold pb-4 border-b border-[#E2D6BC] dark:border-[#1C3A52]">
+            <h2 className="font-serif text-xl font-bold pb-4 border-b border-[#D9C69C] dark:border-[#1C3A52]">
               Add Video or YouTube Link
             </h2>
             <div>
@@ -475,7 +475,7 @@ export default function AdminDashboard({
                 className={fieldClass}
               />
             </div>
-            <button type="submit" className="px-6 py-3 bg-[#4F7861] hover:bg-[#3D6350] text-[#FFFFFF] font-extrabold transition">
+            <button type="submit" className="px-6 py-3 bg-[#2F6B4C] hover:bg-[#3D6350] text-[#FFFFFF] font-extrabold transition">
               Save Video / YouTube Link
             </button>
           </form>
@@ -483,7 +483,7 @@ export default function AdminDashboard({
 
         {activeNav === 'certificates' && (
           <form onSubmit={handleCertificateSubmit} className="space-y-6 max-w-xl">
-            <h2 className="font-serif text-xl font-bold pb-4 border-b border-[#E2D6BC] dark:border-[#1C3A52]">
+            <h2 className="font-serif text-xl font-bold pb-4 border-b border-[#D9C69C] dark:border-[#1C3A52]">
               Generate Certificate for Student
             </h2>
             <div className="grid sm:grid-cols-2 gap-6">
@@ -545,7 +545,7 @@ export default function AdminDashboard({
 
             <button
               type="submit"
-              className="px-6 py-3 bg-[#2E5C8A] hover:bg-[#101C2C] text-[#FFFFFF] font-extrabold transition"
+              className="px-6 py-3 bg-[#1A5FA8] hover:bg-[#101C2C] text-[#FFFFFF] font-extrabold transition"
             >
               Generate & Send Certificate
             </button>

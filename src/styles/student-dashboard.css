@@ -3,13 +3,13 @@
    navy and muted-green accents used sparingly for primary and positive highlights. */
 
 :root {
-  --edb-terracotta: #4F7861;
+  --edb-terracotta: #2F6B4C;
   --edb-terracotta-dark: #081322;
   --edb-forest: #10263F;
   --edb-forest-light: #1C3A52;
-  --edb-gold: #2E5C8A;
+  --edb-gold: #1A5FA8;
   --edb-gold-light: #8CB4DE;
-  --edb-positive: #4F7861;
+  --edb-positive: #2F6B4C;
   --edb-warning: #d99a2b;
   --edb-danger: #c14545;
 }

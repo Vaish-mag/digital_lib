@@ -61,20 +61,20 @@ const CATEGORY_ICONS = {
 };
 
 const CATEGORY_GRADIENTS = {
-  UPSC: 'from-[#4F7861] to-[#4F7861]',
-  SSC: 'from-[#4F7861] to-[#2E5C8A]',
-  BANKING: 'from-[#4F7861] to-[#4F7861]',
-  INSURANCE: 'from-[#4F7861] to-[#081322]',
-  RAILWAYS: 'from-[#4F7861] to-[#4F7861]',
+  UPSC: 'from-[#2F6B4C] to-[#2F6B4C]',
+  SSC: 'from-[#2F6B4C] to-[#1A5FA8]',
+  BANKING: 'from-[#2F6B4C] to-[#2F6B4C]',
+  INSURANCE: 'from-[#2F6B4C] to-[#081322]',
+  RAILWAYS: 'from-[#2F6B4C] to-[#2F6B4C]',
   DEFENCE: 'from-[#10263F] to-[#1C3A52]',
-  TEACHING: 'from-[#2E5C8A] to-[#10263F]',
-  JUDICIARY: 'from-[#4F7861] to-[#4F7861]',
-  'STATE PSC': 'from-[#4F7861] to-[#4F7861]',
-  'PSU / ENGG': 'from-[#4F7861] to-[#10263F]',
-  'STATE POLICE': 'from-[#4F7861] to-[#10263F]',
-  MPSC: 'from-[#4F7861] to-[#081322]',
+  TEACHING: 'from-[#1A5FA8] to-[#10263F]',
+  JUDICIARY: 'from-[#2F6B4C] to-[#2F6B4C]',
+  'STATE PSC': 'from-[#2F6B4C] to-[#2F6B4C]',
+  'PSU / ENGG': 'from-[#2F6B4C] to-[#10263F]',
+  'STATE POLICE': 'from-[#2F6B4C] to-[#10263F]',
+  MPSC: 'from-[#2F6B4C] to-[#081322]',
 };
-const categoryGradient = (badge = '') => CATEGORY_GRADIENTS[badge] || 'from-[#4F7861] to-[#10263F]';
+const categoryGradient = (badge = '') => CATEGORY_GRADIENTS[badge] || 'from-[#2F6B4C] to-[#10263F]';
 
 const UI_TEXT = {
   en: {
@@ -272,7 +272,7 @@ const DIGITAL_BOOKS = [
     titleHi: 'भारतीय संविधान व NCERT नागरिकशास्त्र',
     edition: 'NCERT Std 6–12 + Reference',
     editionHi: 'NCERT कक्षा 6 से 12 + संदर्भ',
-    spineColor: 'from-[#4F7861] to-[#4F7861]',
+    spineColor: 'from-[#2F6B4C] to-[#2F6B4C]',
     accent: 'text-[#8CB4DE]',
     yearlyPapers: ['UPSC Prelims 2024 & 2025 Polity Set', 'MPSC Rajyaseva 2024 & 2025 Polity Set'],
     allPyqs: ['10-Year UPSC & MPSC Polity PYQ Bank (2015–2025)', 'SSC & RRB Polity Topic-wise PYQs'],
@@ -284,8 +284,8 @@ const DIGITAL_BOOKS = [
     titleHi: 'इतिहास व महाराष्ट्र बालभारती',
     edition: 'NCERT + Balbharati Std 4–12',
     editionHi: 'NCERT + बालभारती कक्षा 4 से 12',
-    spineColor: 'from-[#4F7861] to-[#4F7861]',
-    accent: 'text-[#A8C4AE]',
+    spineColor: 'from-[#2F6B4C] to-[#2F6B4C]',
+    accent: 'text-[#7FD19A]',
     yearlyPapers: ['MPSC Group B & C History 2024–2025', 'UPSC Modern India & Art 2024–2025'],
     allPyqs: ['Maharashtra & Modern India 12-Year PYQs', 'Maratha & Social Reformers MCQ Bank'],
     ebooks: ['Balbharati Std 5, 7, 9 & 11 History Notes', 'NCERT Our Pasts I–III & Themes I–III'],
@@ -296,8 +296,8 @@ const DIGITAL_BOOKS = [
     titleHi: 'भूगोल व पर्यावरण शास्त्र',
     edition: 'NCERT Std 6–12 + MH Geography',
     editionHi: 'NCERT कक्षा 6 से 12 + महाराष्ट्र भूगोल',
-    spineColor: 'from-[#10263F] to-[#4F7861]',
-    accent: 'text-[#A8C4AE]',
+    spineColor: 'from-[#10263F] to-[#2F6B4C]',
+    accent: 'text-[#7FD19A]',
     yearlyPapers: ['Talathi & ZP Geography 2024–2025', 'UPSC & MPSC Environment 2024–2025'],
     allPyqs: ['Rivers, Soils, Monsoon & Biosphere PYQs', 'Maharashtra Districts & Physiography Bank'],
     ebooks: ['Class 11 Fundamentals of Physical Geography', 'Class 12 Biology Ecology (Ch. 13–16)'],
@@ -308,7 +308,7 @@ const DIGITAL_BOOKS = [
     titleHi: 'विज्ञान, गणित व बुद्धि परीक्षण QB',
     edition: 'NCERT Std 6–10 + Speed QB',
     editionHi: 'NCERT कक्षा 6 से 10 + अभ्यास प्रश्न संग्रह',
-    spineColor: 'from-[#4F7861] to-[#4F7861]',
+    spineColor: 'from-[#2F6B4C] to-[#2F6B4C]',
     accent: 'text-[#FAF6EE]',
     yearlyPapers: ['SSC CGL, CHSL & RRB NTPC 2024–2025', 'Police Bharti & Combine Science 2024–2025'],
     allPyqs: ['Arithmetic, Reasoning & General Science PYQs', 'Banking DI, Puzzles & Quantitative Bank'],
@@ -446,14 +446,14 @@ export default function HomePage({
 
   const cardSurface = darkMode
     ? 'bg-[#10263F] text-[#FAF6EE] border-[#1C3A52]'
-    : 'bg-[#FFFFFF] text-[#101C2C] border-[#E2D6BC]';
+    : 'bg-[#FFFFFF] text-[#101C2C] border-[#D9C69C]';
 
   const subSurface = darkMode
     ? 'bg-[#0B1D30] text-[#FAF6EE] border-[#1C3A52]'
-    : 'bg-[#FAF6EE]/75 text-[#101C2C] border-[#E2D6BC]';
+    : 'bg-[#FAF6EE]/75 text-[#101C2C] border-[#D9C69C]';
 
-  const mutedText = darkMode ? 'text-[#E2D6BC]' : 'text-[#5E6B78]';
-  const accentText = darkMode ? 'text-[#2E5C8A]' : 'text-[#4F7861]';
+  const mutedText = darkMode ? 'text-[#D9C69C]' : 'text-[#3D4A58]';
+  const accentText = darkMode ? 'text-[#1A5FA8]' : 'text-[#2F6B4C]';
 
   const renderCategoryIcon = (iconName, className = 'w-5 h-5') => {
     const IconComponent = CATEGORY_ICONS[iconName] || BookOpen;
@@ -506,17 +506,17 @@ export default function HomePage({
         </div>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/4 w-72 h-72 rounded-full bg-[#2E5C8A]/20 blur-3xl animate-soft-float"
+          className="pointer-events-none absolute -top-24 left-1/4 w-72 h-72 rounded-full bg-[#1A5FA8]/20 blur-3xl animate-soft-float"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-28 right-1/3 w-80 h-80 rounded-full bg-[#4F7861]/20 blur-3xl animate-soft-float"
+          className="pointer-events-none absolute -bottom-28 right-1/3 w-80 h-80 rounded-full bg-[#2F6B4C]/20 blur-3xl animate-soft-float"
         />
 
         <div className="editorial-container relative z-10 grid lg:grid-cols-12 gap-10 xl:gap-8 pt-14 pb-20 sm:pt-20 sm:pb-28">
           <div className="lg:col-span-7 space-y-6">
             <Reveal effect="fade">
-              <div className="inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[0.22em] uppercase text-[#A8C4AE] border-b border-[#2E5C8A]/50 pb-2">
+              <div className="inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[0.22em] uppercase text-[#7FD19A] border-b border-[#1A5FA8]/50 pb-2">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{t.heroBadge}</span>
               </div>
@@ -532,7 +532,7 @@ export default function HomePage({
             </h1>
 
             <Reveal delay={120} effect="fade" className="max-w-xl">
-              <p className="text-sm sm:text-base text-[#FAF6EE]/85 leading-relaxed border-l-2 border-[#2E5C8A]/50 pl-4">
+              <p className="text-sm sm:text-base text-[#FAF6EE]/85 leading-relaxed border-l-2 border-[#1A5FA8]/50 pl-4">
                 {t.heroSubtitle}
               </p>
             </Reveal>
@@ -541,7 +541,7 @@ export default function HomePage({
               <button
                 type="button"
                 onClick={() => openRegistration('')}
-                className="px-7 py-3.5 bg-[#2E5C8A] hover:bg-[#FFFFFF] text-[#081322] hover:text-[#101C2C] font-extrabold text-sm inline-flex items-center gap-2 transition transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
+                className="px-7 py-3.5 bg-[#1A5FA8] hover:bg-[#FFFFFF] text-[#081322] hover:text-[#101C2C] font-extrabold text-sm inline-flex items-center gap-2 transition transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
               >
                 <span>{t.startFree}</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -567,20 +567,20 @@ export default function HomePage({
               className="pt-5 flex flex-col sm:flex-row sm:flex-wrap divide-y sm:divide-y-0 sm:divide-x divide-[#1C3A52]"
             >
               <span className="text-xs text-[#FAF6EE]/75 flex items-center gap-1.5 py-1.5 sm:py-0 sm:pr-5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5C8A] shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#1A5FA8] shrink-0" />
                 {t.trustFree}
               </span>
               <span className="text-xs text-[#FAF6EE]/75 flex items-center gap-1.5 py-1.5 sm:py-0 sm:px-5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5C8A] shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#1A5FA8] shrink-0" />
                 {t.trustBilingual}
               </span>
               <span className="text-xs text-[#FAF6EE]/75 flex items-center gap-1.5 py-1.5 sm:py-0 sm:pl-5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#2E5C8A] shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#1A5FA8] shrink-0" />
                 {t.trustUpdated}
               </span>
             </Reveal>
 
-            <p className="hidden sm:block text-[11px] italic text-[#5E6B78] pt-1">{t.interactiveHint}</p>
+            <p className="hidden sm:block text-[11px] italic text-[#3D4A58] pt-1">{t.interactiveHint}</p>
           </div>
 
           {/* Live platform preview card — asymmetric clipped-corner composition */}
@@ -591,25 +591,25 @@ export default function HomePage({
                 style={{ borderRadius: '2.5rem 2.5rem 2.5rem 0' }}
               >
                 <div className="flex items-center justify-between">
-                  <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#4F7861]">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#2F6B4C]">
                     <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2E5C8A] opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-[#4F7861]" />
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#1A5FA8] opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2F6B4C]" />
                     </span>
                     {t.previewLive}
                   </div>
-                  <BookMarked className="w-4 h-4 text-[#E2D6BC]" />
+                  <BookMarked className="w-4 h-4 text-[#D9C69C]" />
                 </div>
 
-                <div className="rounded-2xl border border-[#E2D6BC] p-3.5 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#4F7861] to-[#10263F] flex items-center justify-center shrink-0">
+                <div className="rounded-2xl border border-[#D9C69C] p-3.5 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2F6B4C] to-[#10263F] flex items-center justify-center shrink-0">
                     <Landmark className="w-5 h-5 text-white" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="font-serif font-bold text-sm truncate">{t.previewExamName}</div>
-                    <div className="text-[11px] text-[#5E6B78]">{t.previewExamStage}</div>
+                    <div className="text-[11px] text-[#3D4A58]">{t.previewExamStage}</div>
                   </div>
-                  <div className="shrink-0 w-9 h-9 rounded-full border-2 border-[#2E5C8A] flex items-center justify-center text-[11px] font-extrabold text-[#4F7861]">
+                  <div className="shrink-0 w-9 h-9 rounded-full border-2 border-[#1A5FA8] flex items-center justify-center text-[11px] font-extrabold text-[#2F6B4C]">
                     92
                   </div>
                 </div>
@@ -617,12 +617,12 @@ export default function HomePage({
                 <div className="space-y-2 pt-1">
                   {[t.previewCheck1, t.previewCheck2, t.previewCheck3].map((label, i) => (
                     <div key={i} className="flex items-center gap-2 text-[12px] font-medium">
-                      <CheckCircle2 className="w-4 h-4 text-[#4F7861] shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-[#2F6B4C] shrink-0" />
                       <span>{label}</span>
                     </div>
                   ))}
-                  <div className="flex items-center gap-2 text-[12px] font-medium text-[#5E6B78]">
-                    <span className="w-4 h-4 rounded-full border-2 border-[#E2D6BC] shrink-0" />
+                  <div className="flex items-center gap-2 text-[12px] font-medium text-[#3D4A58]">
+                    <span className="w-4 h-4 rounded-full border-2 border-[#D9C69C] shrink-0" />
                     <span>{t.previewCheck4}</span>
                   </div>
                 </div>
@@ -630,7 +630,7 @@ export default function HomePage({
             </Reveal>
 
             <div
-              className="absolute -top-5 -right-3 bg-[#2E5C8A] text-[#081322] px-4 py-3 shadow-lg font-extrabold text-xs rotate-2"
+              className="absolute -top-5 -right-3 bg-[#1A5FA8] text-[#081322] px-4 py-3 shadow-lg font-extrabold text-xs rotate-2"
               style={{ borderRadius: '0 1.25rem 0 1.25rem' }}
             >
               <div className="text-lg leading-none">{totalExamsCovered}+</div>
@@ -659,20 +659,22 @@ export default function HomePage({
           <h2 className="font-serif text-3xl sm:text-5xl font-bold mt-2 leading-tight">{t.aboutTitle}</h2>
         </Reveal>
 
-        <div className={`border-t ${darkMode ? 'border-[#1C3A52]' : 'border-[#E2D6BC]'}`}>
+        <div className={`border-t ${darkMode ? 'border-[#1C3A52]' : 'border-[#D9C69C]'}`}>
           <Reveal
             delay={0}
             effect="left"
             className={`group grid sm:grid-cols-12 gap-5 sm:gap-8 py-9 sm:py-12 items-center border-b ${
-              darkMode ? 'border-[#1C3A52]' : 'border-[#E2D6BC]'
+              darkMode ? 'border-[#1C3A52]' : 'border-[#D9C69C]'
             }`}
           >
             <div className="sm:col-span-2">
-              <span className={`font-serif text-5xl sm:text-6xl font-bold ${mutedText} opacity-50`}>01</span>
+              <span className="font-serif text-5xl sm:text-6xl font-bold text-[#1A5FA8]/25 dark:text-[#1A5FA8]/50">01</span>
             </div>
             <div className="sm:col-span-6 space-y-2">
               <h3 className="font-serif text-xl sm:text-2xl font-bold flex items-center gap-2.5">
-                <Clock className="w-5 h-5 text-[#4F7861] dark:text-[#2E5C8A]" />
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#2F6B4C]/12 dark:bg-[#2F6B4C]/20">
+                  <Clock className="w-4.5 h-4.5 text-[#2F6B4C] dark:text-[#1A5FA8]" />
+                </span>
                 <span>{t.watchTitle}</span>
               </h3>
               <p className={`text-xs sm:text-sm leading-relaxed font-medium max-w-md ${mutedText}`}>
@@ -687,7 +689,7 @@ export default function HomePage({
                   cy="50"
                   r="34"
                   fill="none"
-                  stroke="#2E5C8A"
+                  stroke="#1A5FA8"
                   strokeWidth="7"
                   strokeDasharray="192 220"
                   strokeLinecap="round"
@@ -704,15 +706,17 @@ export default function HomePage({
             delay={90}
             effect="left"
             className={`group grid sm:grid-cols-12 gap-5 sm:gap-8 py-9 sm:py-12 items-center border-b sm:pl-6 ${
-              darkMode ? 'border-[#1C3A52]' : 'border-[#E2D6BC]'
+              darkMode ? 'border-[#1C3A52]' : 'border-[#D9C69C]'
             }`}
           >
             <div className="sm:col-span-2">
-              <span className={`font-serif text-5xl sm:text-6xl font-bold ${mutedText} opacity-50`}>02</span>
+              <span className="font-serif text-5xl sm:text-6xl font-bold text-[#2F6B4C]/25 dark:text-[#2F6B4C]/50">02</span>
             </div>
             <div className="sm:col-span-6 space-y-2">
               <h3 className="font-serif text-xl sm:text-2xl font-bold flex items-center gap-2.5">
-                <Video className="w-5 h-5 text-[#4F7861] dark:text-[#2E5C8A]" />
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#1A5FA8]/12 dark:bg-[#1A5FA8]/20">
+                  <Video className="w-4.5 h-4.5 text-[#2F6B4C] dark:text-[#1A5FA8]" />
+                </span>
                 <span>{t.lecturesTitle}</span>
               </h3>
               <p className={`text-xs sm:text-sm leading-relaxed font-medium max-w-md ${mutedText}`}>
@@ -728,10 +732,10 @@ export default function HomePage({
                   height="64"
                   rx="4"
                   fill="none"
-                  stroke="#2E5C8A"
+                  stroke="#1A5FA8"
                   strokeWidth="2"
                 />
-                <polygon points="100,36 100,64 128,50" fill="#2E5C8A" />
+                <polygon points="100,36 100,64 128,50" fill="#1A5FA8" />
               </svg>
             </div>
           </Reveal>
@@ -742,11 +746,13 @@ export default function HomePage({
             className="group grid sm:grid-cols-12 gap-5 sm:gap-8 py-9 sm:py-12 items-center sm:pl-12"
           >
             <div className="sm:col-span-2">
-              <span className={`font-serif text-5xl sm:text-6xl font-bold ${mutedText} opacity-50`}>03</span>
+              <span className="font-serif text-5xl sm:text-6xl font-bold text-[#B6793C]/30 dark:text-[#B6793C]/55">03</span>
             </div>
             <div className="sm:col-span-6 space-y-2">
               <h3 className="font-serif text-xl sm:text-2xl font-bold flex items-center gap-2.5">
-                <FileText className="w-5 h-5 text-[#4F7861] dark:text-[#2E5C8A]" />
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#B6793C]/14 dark:bg-[#B6793C]/22">
+                  <FileText className="w-4.5 h-4.5 text-[#B6793C]" />
+                </span>
                 <span>{t.notesTitle}</span>
               </h3>
               <p className={`text-xs sm:text-sm leading-relaxed font-medium max-w-md ${mutedText}`}>
@@ -755,10 +761,10 @@ export default function HomePage({
             </div>
             <div className="sm:col-span-4 flex sm:justify-end">
               <svg viewBox="0 0 220 100" className="w-32 sm:w-40 h-auto opacity-90 transition group-hover:opacity-100" aria-hidden="true">
-                <rect x="52" y="20" width="50" height="60" rx="4" fill="none" stroke="#4F7861" strokeWidth="2" />
-                <rect x="118" y="20" width="50" height="60" rx="4" fill="none" stroke="#2E5C8A" strokeWidth="2" />
-                <line x1="62" y1="36" x2="92" y2="36" stroke="#4F7861" strokeWidth="3" strokeLinecap="round" />
-                <line x1="128" y1="36" x2="158" y2="36" stroke="#2E5C8A" strokeWidth="3" strokeLinecap="round" />
+                <rect x="52" y="20" width="50" height="60" rx="4" fill="none" stroke="#2F6B4C" strokeWidth="2" />
+                <rect x="118" y="20" width="50" height="60" rx="4" fill="none" stroke="#1A5FA8" strokeWidth="2" />
+                <line x1="62" y1="36" x2="92" y2="36" stroke="#2F6B4C" strokeWidth="3" strokeLinecap="round" />
+                <line x1="128" y1="36" x2="158" y2="36" stroke="#1A5FA8" strokeWidth="3" strokeLinecap="round" />
               </svg>
             </div>
           </Reveal>
@@ -778,17 +784,17 @@ export default function HomePage({
 
           {/* Search Input — editorial underline field */}
           <div className="w-full lg:w-96 relative shrink-0">
-            <Search className="w-4 h-4 text-[#4F7861] dark:text-[#2E5C8A] absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#2F6B4C] dark:text-[#1A5FA8] absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={examSearchQuery}
               onChange={(e) => setExamSearchQuery(e.target.value)}
               placeholder={t.searchPlaceholder}
               aria-label={t.searchPlaceholder}
-              className={`w-full pl-7 pr-16 py-2.5 border-b-2 bg-transparent text-sm font-semibold outline-none transition focus:border-[#2E5C8A] ${
+              className={`w-full pl-7 pr-16 py-2.5 border-b-2 bg-transparent text-sm font-semibold outline-none transition focus:border-[#1A5FA8] ${
                 darkMode
-                  ? 'text-[#FAF6EE] border-[#1C3A52] placeholder:text-[#E2D6BC]/50'
-                  : 'text-[#101C2C] border-[#E2D6BC] placeholder:text-[#5E6B78]/70'
+                  ? 'text-[#FAF6EE] border-[#1C3A52] placeholder:text-[#D9C69C]/50'
+                  : 'text-[#101C2C] border-[#D9C69C] placeholder:text-[#3D4A58]/70'
               }`}
             />
             {examSearchQuery && (
@@ -808,10 +814,10 @@ export default function HomePage({
           <button
             type="button"
             onClick={() => setActiveCategoryTab('all')}
-            className={`px-4 py-2 text-xs font-bold uppercase tracking-wide border-b-2 whitespace-nowrap transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5C8A] ${
+            className={`px-4 py-2 text-xs font-bold uppercase tracking-wide border-b-2 whitespace-nowrap transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1A5FA8] ${
               activeCategoryTab === 'all'
-                ? 'border-[#2E5C8A] text-[#2E5C8A]'
-                : `border-transparent ${mutedText} hover:text-[#4F7861] dark:hover:text-[#2E5C8A]`
+                ? 'border-[#1A5FA8] text-[#1A5FA8]'
+                : `border-transparent ${mutedText} hover:text-[#2F6B4C] dark:hover:text-[#1A5FA8]`
             }`}
           >
             {t.allCategoriesTab}
@@ -824,10 +830,10 @@ export default function HomePage({
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveCategoryTab(cat.id)}
-                className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wide border-b-2 whitespace-nowrap transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5C8A] ${
+                className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wide border-b-2 whitespace-nowrap transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1A5FA8] ${
                   isSelected
-                    ? 'border-[#2E5C8A] text-[#2E5C8A]'
-                    : `border-transparent ${mutedText} hover:text-[#4F7861] dark:hover:text-[#2E5C8A]`
+                    ? 'border-[#1A5FA8] text-[#1A5FA8]'
+                    : `border-transparent ${mutedText} hover:text-[#2F6B4C] dark:hover:text-[#1A5FA8]`
                 }`}
               >
                 {renderCategoryIcon(cat.iconName, 'w-3.5 h-3.5 shrink-0')}
@@ -835,8 +841,8 @@ export default function HomePage({
                 <span
                   className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${
                     isSelected
-                      ? 'bg-[#2E5C8A]/15 text-[#2E5C8A]'
-                      : 'bg-[#FAF6EE] dark:bg-[#0B1D30] text-[#4F7861] dark:text-[#2E5C8A]'
+                      ? 'bg-[#1A5FA8]/15 text-[#1A5FA8]'
+                      : 'bg-[#FAF6EE] dark:bg-[#0B1D30] text-[#2F6B4C] dark:text-[#1A5FA8]'
                   }`}
                 >
                   {cat.exams.length}
@@ -857,7 +863,7 @@ export default function HomePage({
                   setExamSearchQuery('');
                   setActiveCategoryTab('all');
                 }}
-                className="px-4 py-2 rounded-full bg-gradient-to-r from-[#4F7861] to-[#10263F] text-[#FFFFFF] text-xs font-bold shadow-sm"
+                className="px-4 py-2 rounded-full bg-gradient-to-r from-[#2F6B4C] to-[#10263F] text-[#FFFFFF] text-xs font-bold shadow-sm"
               >
                 {t.resetFilters}
               </button>
@@ -876,14 +882,14 @@ export default function HomePage({
                         {ex.categories.map((c) => (
                           <span
                             key={c.id}
-                            className="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#FAF6EE] dark:bg-[#0B1D30] text-[#101C2C] dark:text-[#2E5C8A] border border-[#E2D6BC] dark:border-[#1C3A52]"
+                            className="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#FAF6EE] dark:bg-[#0B1D30] text-[#101C2C] dark:text-[#1A5FA8] border border-[#D9C69C] dark:border-[#1C3A52]"
                           >
                             {renderCategoryIcon(c.iconName, 'w-3 h-3')}
                             <span>{lang === 'en' ? c.badge : c.badgeHi}</span>
                           </span>
                         ))}
                         {isShared && (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#2E5C8A]/20 text-[#4F7861] dark:text-[#8CB4DE]">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#1A5FA8]/20 text-[#2F6B4C] dark:text-[#8CB4DE]">
                             {t.sharedExamBadge}
                           </span>
                         )}
@@ -914,10 +920,10 @@ export default function HomePage({
                     <button
                       type="button"
                       onClick={() => handleOpenExamFromSearch(ex)}
-                      className="w-full py-2.5 rounded-2xl bg-gradient-to-r from-[#4F7861] to-[#10263F] hover:brightness-110 text-[#FFFFFF] shadow-sm text-xs font-bold flex items-center justify-center gap-1.5 transition"
+                      className="w-full py-2.5 rounded-2xl bg-gradient-to-r from-[#2F6B4C] to-[#10263F] hover:brightness-110 text-[#FFFFFF] shadow-sm text-xs font-bold flex items-center justify-center gap-1.5 transition"
                     >
                       <span>{t.viewDetailsBtn}</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#2E5C8A]" />
+                      <ArrowUpRight className="w-4 h-4 text-[#1A5FA8]" />
                     </button>
                   </div>
                 );
@@ -938,7 +944,7 @@ export default function HomePage({
                 </div>
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#2E5C8A]/20 text-[#101C2C] dark:text-[#8CB4DE] border border-[#2E5C8A]/50">
+                    <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#1A5FA8]/20 text-[#101C2C] dark:text-[#8CB4DE] border border-[#1A5FA8]/50">
                       {lang === 'en' ? selectedCategoryGroup.badge : selectedCategoryGroup.badgeHi}
                     </span>
                     <span className={`text-xs font-bold ${mutedText}`}>
@@ -961,7 +967,7 @@ export default function HomePage({
                   className={`px-4 py-2 rounded-full text-xs font-bold border transition ${
                     darkMode
                       ? 'border-[#1C3A52] hover:bg-[#101C2C]'
-                      : 'border-[#E2D6BC] bg-[#FAF6EE] hover:bg-[#E2D6BC]/50'
+                      : 'border-[#D9C69C] bg-[#FAF6EE] hover:bg-[#D9C69C]/50'
                   }`}
                 >
                   {t.viewAllCategoriesBtn}
@@ -969,10 +975,10 @@ export default function HomePage({
                 <button
                   type="button"
                   onClick={() => handleOpenExplorePopup(selectedCategoryGroup)}
-                  className="px-4 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-[#4F7861] to-[#10263F] hover:brightness-110 text-[#FFFFFF] shadow-sm inline-flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-[#2F6B4C] to-[#10263F] hover:brightness-110 text-[#FFFFFF] shadow-sm inline-flex items-center gap-1.5"
                 >
                   <span>{t.exploreBtn}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#2E5C8A]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#1A5FA8]" />
                 </button>
               </div>
             </div>
@@ -988,11 +994,11 @@ export default function HomePage({
                   >
                     <div className="space-y-2.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#FAF6EE] dark:bg-[#0B1D30] text-[#101C2C] dark:text-[#2E5C8A] border border-[#E2D6BC] dark:border-[#1C3A52]">
+                        <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#FAF6EE] dark:bg-[#0B1D30] text-[#101C2C] dark:text-[#1A5FA8] border border-[#D9C69C] dark:border-[#1C3A52]">
                           {ex.shortCode}
                         </span>
                         {otherCats.length > 0 && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#2E5C8A]/20 text-[#4F7861] dark:text-[#8CB4DE]">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#1A5FA8]/20 text-[#2F6B4C] dark:text-[#8CB4DE]">
                             <Link2 className="w-3 h-3" />
                             <span>
                               {t.alsoListedUnder}{' '}
@@ -1024,10 +1030,10 @@ export default function HomePage({
                     <button
                       type="button"
                       onClick={() => handleOpenExplorePopup(selectedCategoryGroup, ex.id)}
-                      className="w-full py-2.5 rounded-2xl bg-gradient-to-r from-[#4F7861] to-[#10263F] hover:brightness-110 text-[#FFFFFF] shadow-sm text-xs font-bold flex items-center justify-center gap-1.5 transition"
+                      className="w-full py-2.5 rounded-2xl bg-gradient-to-r from-[#2F6B4C] to-[#10263F] hover:brightness-110 text-[#FFFFFF] shadow-sm text-xs font-bold flex items-center justify-center gap-1.5 transition"
                     >
                       <span>{t.viewDetailsBtn}</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#2E5C8A]" />
+                      <ArrowUpRight className="w-4 h-4 text-[#1A5FA8]" />
                     </button>
                   </div>
                 );
@@ -1081,10 +1087,10 @@ export default function HomePage({
                           key={ex.id}
                           type="button"
                           onClick={() => handleOpenExplorePopup(grp, ex.id)}
-                          className={`text-[11px] font-bold px-2.5 py-1 rounded-xl border text-left transition hover:border-[#2E5C8A] ${
+                          className={`text-[11px] font-bold px-2.5 py-1 rounded-xl border text-left transition hover:border-[#1A5FA8] ${
                             darkMode
                               ? 'bg-[#0B1D30] text-[#FAF6EE] border-[#1C3A52] hover:bg-[#101C2C]'
-                              : 'bg-[#FAF6EE]/85 text-[#101C2C] border-[#E2D6BC] hover:bg-[#2E5C8A]/25'
+                              : 'bg-[#FAF6EE]/85 text-[#101C2C] border-[#D9C69C] hover:bg-[#1A5FA8]/25'
                           }`}
                         >
                           {lang === 'en' ? ex.name : ex.nameHi}
@@ -1095,7 +1101,7 @@ export default function HomePage({
                         <button
                           type="button"
                           onClick={() => toggleCardExpand(grp.id)}
-                          className="text-[11px] font-extrabold px-2.5 py-1 rounded-xl border border-[#2E5C8A] text-[#4F7861] dark:text-[#2E5C8A] hover:bg-[#2E5C8A]/15 transition"
+                          className="text-[11px] font-extrabold px-2.5 py-1 rounded-xl border border-[#1A5FA8] text-[#2F6B4C] dark:text-[#1A5FA8] hover:bg-[#1A5FA8]/15 transition"
                         >
                           {isExpanded
                             ? t.showLessExamsInCard
@@ -1109,10 +1115,10 @@ export default function HomePage({
                     <button
                       type="button"
                       onClick={() => handleOpenExplorePopup(grp)}
-                      className="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-[#4F7861] to-[#10263F] hover:brightness-110 text-[#FFFFFF] shadow-sm text-xs font-bold flex items-center justify-center gap-1.5 transition"
+                      className="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-[#2F6B4C] to-[#10263F] hover:brightness-110 text-[#FFFFFF] shadow-sm text-xs font-bold flex items-center justify-center gap-1.5 transition"
                     >
                       <span>{t.exploreBtn}</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#2E5C8A]" />
+                      <ArrowUpRight className="w-4 h-4 text-[#1A5FA8]" />
                     </button>
                     <button
                       type="button"
@@ -1120,8 +1126,8 @@ export default function HomePage({
                       title={t.showAllExamsInCard}
                       className={`px-3.5 py-2.5 rounded-2xl border text-xs font-bold transition ${
                         darkMode
-                          ? 'border-[#1C3A52] hover:border-[#2E5C8A]'
-                          : 'border-[#E2D6BC] bg-[#FAF6EE]/70 hover:border-[#101C2C]'
+                          ? 'border-[#1C3A52] hover:border-[#1A5FA8]'
+                          : 'border-[#D9C69C] bg-[#FAF6EE]/70 hover:border-[#101C2C]'
                       }`}
                     >
                       {t.showAllExamsInCard}
@@ -1142,18 +1148,18 @@ export default function HomePage({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`max-w-4xl w-full rounded-3xl border-2 border-[#2E5C8A] overflow-hidden shadow-2xl my-auto max-h-[92vh] flex flex-col ${cardSurface}`}
+            className={`max-w-4xl w-full rounded-3xl border-2 border-[#1A5FA8] overflow-hidden shadow-2xl my-auto max-h-[92vh] flex flex-col ${cardSurface}`}
           >
             <div
               className={`px-6 py-4 bg-gradient-to-r ${categoryGradient(exploreGroup.badge)} text-[#FFFFFF] flex items-center justify-between gap-3 shrink-0`}
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#2E5C8A]">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#1A5FA8]">
                     {lang === 'en' ? exploreGroup.title : exploreGroup.titleHi}
                   </span>
                   {sharedCategoriesForActiveExam.length > 1 && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#2E5C8A]/20 text-[#A8C4AE] border border-[#2E5C8A]/45">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#1A5FA8]/20 text-[#7FD19A] border border-[#1A5FA8]/45">
                       <Link2 className="w-3 h-3" />
                       <span>{t.sharedExamBadge}</span>
                     </span>
@@ -1176,7 +1182,7 @@ export default function HomePage({
             <div className="grid md:grid-cols-12 overflow-y-auto flex-1">
               <aside
                 className={`md:col-span-4 border-b md:border-b-0 md:border-r p-4 space-y-2 ${
-                  darkMode ? 'bg-[#0B1D30] border-[#1C3A52]' : 'bg-[#FAF6EE]/70 border-[#E2D6BC]'
+                  darkMode ? 'bg-[#0B1D30] border-[#1C3A52]' : 'bg-[#FAF6EE]/70 border-[#D9C69C]'
                 }`}
               >
                 <div className={`text-[11px] font-extrabold uppercase tracking-wider px-2 ${accentText}`}>
@@ -1219,8 +1225,8 @@ export default function HomePage({
                           }}
                           className={`px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${
                             isCurrent
-                              ? 'bg-[#2E5C8A] text-[#081322] border-[#2E5C8A]'
-                              : 'border-[#E2D6BC] hover:border-[#2E5C8A]'
+                              ? 'bg-[#1A5FA8] text-[#081322] border-[#1A5FA8]'
+                              : 'border-[#D9C69C] hover:border-[#1A5FA8]'
                           }`}
                         >
                           {lang === 'en' ? cat.title : cat.titleHi}
@@ -1232,7 +1238,7 @@ export default function HomePage({
 
                 <div className={`p-3.5 rounded-2xl border ${subSurface}`}>
                   <div className={`font-extrabold flex items-center gap-1.5 mb-1 ${accentText}`}>
-                    <Info className="w-4 h-4 text-[#2E5C8A]" /> {t.aboutExamLbl}
+                    <Info className="w-4 h-4 text-[#1A5FA8]" /> {t.aboutExamLbl}
                   </div>
                   <p className="leading-relaxed font-medium">
                     {lang === 'en' ? activeExamInSidebar.about : activeExamInSidebar.aboutHi}
@@ -1242,7 +1248,7 @@ export default function HomePage({
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div className={`p-3.5 rounded-2xl border ${subSurface}`}>
                     <div className={`font-extrabold flex items-center gap-1.5 mb-1 ${accentText}`}>
-                      <GraduationCap className="w-4 h-4 text-[#2E5C8A]" /> {t.eligibilityLbl}
+                      <GraduationCap className="w-4 h-4 text-[#1A5FA8]" /> {t.eligibilityLbl}
                     </div>
                     <p className="leading-relaxed font-medium">
                       {lang === 'en'
@@ -1252,7 +1258,7 @@ export default function HomePage({
                   </div>
 
                   <div className={`p-3.5 rounded-2xl border ${subSurface}`}>
-                    <div className="font-extrabold flex items-center gap-1.5 mb-1 text-[#4F7861] dark:text-[#2E5C8A]">
+                    <div className="font-extrabold flex items-center gap-1.5 mb-1 text-[#2F6B4C] dark:text-[#1A5FA8]">
                       <Calendar className="w-4 h-4" /> {t.ageLbl}
                     </div>
                     <p className="leading-relaxed font-medium">
@@ -1262,7 +1268,7 @@ export default function HomePage({
                 </div>
 
                 <div className={`p-3.5 rounded-2xl border ${subSurface}`}>
-                  <div className="font-extrabold flex items-center gap-1.5 mb-1 text-[#4F7861] dark:text-[#A8C4AE]">
+                  <div className="font-extrabold flex items-center gap-1.5 mb-1 text-[#2F6B4C] dark:text-[#7FD19A]">
                     <Layers className="w-4 h-4" /> {t.stagesLbl}
                   </div>
                   <p className="leading-relaxed font-medium">
@@ -1272,7 +1278,7 @@ export default function HomePage({
 
                 <div className={`p-3.5 rounded-2xl border ${subSurface}`}>
                   <div className={`font-extrabold flex items-center gap-1.5 mb-1 ${accentText}`}>
-                    <BookMarked className="w-4 h-4 text-[#2E5C8A]" /> {t.syllabusLbl}
+                    <BookMarked className="w-4 h-4 text-[#1A5FA8]" /> {t.syllabusLbl}
                   </div>
                   <p className="leading-relaxed font-medium">
                     {lang === 'en' ? activeExamInSidebar.syllabus : activeExamInSidebar.syllabusHi}
@@ -1285,7 +1291,7 @@ export default function HomePage({
                       href={activeExamInSidebar.officialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#4F7861] dark:text-[#2E5C8A] hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#2F6B4C] dark:text-[#1A5FA8] hover:underline"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>{t.officialSiteLbl}</span>
@@ -1298,7 +1304,7 @@ export default function HomePage({
                     <button
                       type="button"
                       onClick={() => setExploreGroup(null)}
-                      className="px-4 py-2 rounded-2xl border border-[#E2D6BC] dark:border-[#1C3A52] text-xs font-bold"
+                      className="px-4 py-2 rounded-2xl border border-[#D9C69C] dark:border-[#1C3A52] text-xs font-bold"
                     >
                       {t.closePopup}
                     </button>
@@ -1309,10 +1315,10 @@ export default function HomePage({
                         setExploreGroup(null);
                         openRegistration(chosen);
                       }}
-                      className="px-4 py-2 rounded-2xl bg-gradient-to-r from-[#4F7861] to-[#10263F] hover:brightness-110 text-[#FFFFFF] shadow-sm text-xs font-bold flex items-center gap-1"
+                      className="px-4 py-2 rounded-2xl bg-gradient-to-r from-[#2F6B4C] to-[#10263F] hover:brightness-110 text-[#FFFFFF] shadow-sm text-xs font-bold flex items-center gap-1"
                     >
                       <span>{t.registerForExam}</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#2E5C8A]" />
+                      <ArrowUpRight className="w-4 h-4 text-[#1A5FA8]" />
                     </button>
                   </div>
                 </div>
@@ -1340,7 +1346,7 @@ export default function HomePage({
             <Reveal
               key={book.id}
               delay={idx * 80}
-              className={`group border-l-8 border-l-[#2E5C8A] border overflow-hidden flex flex-col justify-between shadow-sm transition hover:-translate-y-1 hover:shadow-md ${cardSurface} ${
+              className={`group border-l-8 border-l-[#1A5FA8] border overflow-hidden flex flex-col justify-between shadow-sm transition hover:-translate-y-1 hover:shadow-md ${cardSurface} ${
                 idx === 0 ? 'lg:col-span-2 lg:row-span-2 rounded-tr-[2rem] rounded-bl-[2rem]' : 'rounded-tr-[1.5rem] rounded-bl-[1.5rem]'
               }`}
             >
@@ -1364,7 +1370,7 @@ export default function HomePage({
                 </h3>
               </div>
 
-              <div className="p-4 flex items-center justify-between gap-2 border-t border-[#E2D6BC]/60 dark:border-[#1C3A52]">
+              <div className="p-4 flex items-center justify-between gap-2 border-t border-[#D9C69C]/60 dark:border-[#1C3A52]">
                 <span className={`text-[11px] font-bold ${mutedText}`}>
                   {lang === 'en' ? 'E-Book + QB' : 'ई-बुक व प्रश्नसंच'}
                 </span>
@@ -1374,7 +1380,7 @@ export default function HomePage({
                     setActiveBookQb(book);
                     setQbTab('yearly');
                   }}
-                  className="underline-grow text-[#4F7861] dark:text-[#2E5C8A] text-xs font-bold flex items-center gap-1 transition"
+                  className="underline-grow text-[#2F6B4C] dark:text-[#1A5FA8] text-xs font-bold flex items-center gap-1 transition"
                 >
                   <ScrollText className="w-3.5 h-3.5" />
                   <span>{t.qbOptionsBtn}</span>
@@ -1393,9 +1399,9 @@ export default function HomePage({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`max-w-lg w-full rounded-3xl border-2 border-[#2E5C8A] p-6 space-y-4 shadow-2xl ${cardSurface}`}
+            className={`max-w-lg w-full rounded-3xl border-2 border-[#1A5FA8] p-6 space-y-4 shadow-2xl ${cardSurface}`}
           >
-            <div className="flex items-start justify-between gap-3 border-b border-[#E2D6BC] dark:border-[#1C3A52] pb-3">
+            <div className="flex items-start justify-between gap-3 border-b border-[#D9C69C] dark:border-[#1C3A52] pb-3">
               <div>
                 <h3 className="font-serif text-lg font-bold">
                   {lang === 'en' ? activeBookQb.title : activeBookQb.titleHi}
@@ -1407,7 +1413,7 @@ export default function HomePage({
               <button
                 type="button"
                 onClick={() => setActiveBookQb(null)}
-                className="p-2 rounded-full border border-[#E2D6BC] dark:border-[#1C3A52]"
+                className="p-2 rounded-full border border-[#D9C69C] dark:border-[#1C3A52]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1419,8 +1425,8 @@ export default function HomePage({
                 onClick={() => setQbTab('yearly')}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold border ${
                   qbTab === 'yearly'
-                    ? 'bg-gradient-to-r from-[#4F7861] to-[#10263F] text-[#FFFFFF] border-transparent shadow-sm'
-                    : 'border-[#E2D6BC] dark:border-[#1C3A52]'
+                    ? 'bg-gradient-to-r from-[#2F6B4C] to-[#10263F] text-[#FFFFFF] border-transparent shadow-sm'
+                    : 'border-[#D9C69C] dark:border-[#1C3A52]'
                 }`}
               >
                 {t.yearlyPapers}
@@ -1430,8 +1436,8 @@ export default function HomePage({
                 onClick={() => setQbTab('pyqs')}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold border ${
                   qbTab === 'pyqs'
-                    ? 'bg-gradient-to-r from-[#4F7861] to-[#10263F] text-[#FFFFFF] border-transparent shadow-sm'
-                    : 'border-[#E2D6BC] dark:border-[#1C3A52]'
+                    ? 'bg-gradient-to-r from-[#2F6B4C] to-[#10263F] text-[#FFFFFF] border-transparent shadow-sm'
+                    : 'border-[#D9C69C] dark:border-[#1C3A52]'
                 }`}
               >
                 {t.allPyqs}
@@ -1441,8 +1447,8 @@ export default function HomePage({
                 onClick={() => setQbTab('ebooks')}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold border ${
                   qbTab === 'ebooks'
-                    ? 'bg-gradient-to-r from-[#4F7861] to-[#10263F] text-[#FFFFFF] border-transparent shadow-sm'
-                    : 'border-[#E2D6BC] dark:border-[#1C3A52]'
+                    ? 'bg-gradient-to-r from-[#2F6B4C] to-[#10263F] text-[#FFFFFF] border-transparent shadow-sm'
+                    : 'border-[#D9C69C] dark:border-[#1C3A52]'
                 }`}
               >
                 {t.ebooksLbl}
@@ -1461,7 +1467,7 @@ export default function HomePage({
                   className={`p-3.5 rounded-2xl border flex items-center justify-between gap-2 font-bold ${subSurface}`}
                 >
                   <span className="flex items-center gap-2">
-                    <BookmarkCheck className="w-4 h-4 text-[#4F7861] dark:text-[#2E5C8A] shrink-0" />
+                    <BookmarkCheck className="w-4 h-4 text-[#2F6B4C] dark:text-[#1A5FA8] shrink-0" />
                     {entry}
                   </span>
                   <button
@@ -1471,7 +1477,7 @@ export default function HomePage({
                       setActiveBookQb(null);
                       openRegistration(bookName);
                     }}
-                    className="font-extrabold text-[#4F7861] dark:text-[#2E5C8A] hover:underline shrink-0"
+                    className="font-extrabold text-[#2F6B4C] dark:text-[#1A5FA8] hover:underline shrink-0"
                   >
                     {t.register} →
                   </button>
@@ -1487,7 +1493,7 @@ export default function HomePage({
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <Reveal effect="left" className="lg:col-span-5 space-y-4">
             <h3 className="font-serif text-xl sm:text-2xl font-bold flex items-center gap-2.5 pb-4 border-b border-current/10">
-              <ExternalLink className="w-5 h-5 text-[#2E5C8A]" />
+              <ExternalLink className="w-5 h-5 text-[#1A5FA8]" />
               <span>{t.quickApplyTitle}</span>
             </h3>
 
@@ -1526,12 +1532,12 @@ export default function HomePage({
                     className="group flex items-center justify-between py-3.5 transition"
                   >
                     <div>
-                      <div className="text-xs font-extrabold group-hover:text-[#2E5C8A] transition">
+                      <div className="text-xs font-extrabold group-hover:text-[#1A5FA8] transition">
                         {lang === 'en' ? link.name : link.nameHi}
                       </div>
                       <div className={`text-[11px] font-medium ${mutedText}`}>{link.sub}</div>
                     </div>
-                    <ArrowUpRight className="w-4 h-4 text-[#2E5C8A] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="w-4 h-4 text-[#1A5FA8] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                 ))}
             </div>
@@ -1545,7 +1551,7 @@ export default function HomePage({
             className={`lg:col-span-7 border p-7 sm:p-9 space-y-5 shadow-sm rounded-tl-[2.5rem] rounded-br-[2.5rem] ${cardSurface}`}
           >
             <div className="space-y-3">
-              <h3 className="font-serif text-xl sm:text-2xl font-bold flex items-center gap-2.5 pb-4 border-b border-current/10 text-[#4F7861] dark:text-[#2E5C8A]">
+              <h3 className="font-serif text-xl sm:text-2xl font-bold flex items-center gap-2.5 pb-4 border-b border-current/10 text-[#2F6B4C] dark:text-[#1A5FA8]">
                 <CheckCircle2 className="w-5 h-5" />
                 <span>{t.testSeriesTitle}</span>
               </h3>
@@ -1561,10 +1567,10 @@ export default function HomePage({
                 ].map((opt, idx) => {
                   const isCorrect = idx === 1;
                   const isPicked = quizAnswer === idx;
-                  let btnClass = `${subSurface} hover:border-[#4F7861]`;
+                  let btnClass = `${subSurface} hover:border-[#2F6B4C]`;
                   if (quizAnswer !== null) {
                     if (isCorrect) {
-                      btnClass = 'bg-[#4F7861] text-[#FFFFFF] border-[#4F7861]';
+                      btnClass = 'bg-[#2F6B4C] text-[#FFFFFF] border-[#2F6B4C]';
                     } else if (isPicked) {
                       btnClass = 'bg-[#991B1B] text-[#FFFFFF] border-[#991B1B]';
                     }
@@ -1586,7 +1592,7 @@ export default function HomePage({
             <button
               type="button"
               onClick={() => openRegistration('Mock Test Series')}
-              className="w-full py-2.5 rounded-xl bg-[#4F7861] hover:bg-[#3D6350] text-[#FFFFFF] text-xs font-bold transition"
+              className="w-full py-2.5 rounded-xl bg-[#2F6B4C] hover:bg-[#3D6350] text-[#FFFFFF] text-xs font-bold transition"
             >
               {t.startMockBtn}
             </button>
@@ -1597,19 +1603,19 @@ export default function HomePage({
         <Reveal id="notifications" className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-current/10">
             <h3 className="font-serif text-xl sm:text-2xl font-bold flex items-center gap-2.5">
-              <Bell className="w-5 h-5 text-[#2E5C8A]" />
+              <Bell className="w-5 h-5 text-[#1A5FA8]" />
               <span>{t.notifTitle}</span>
             </h3>
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={onNavigateNews}
-                className="underline-grow text-xs font-bold text-[#4F7861] dark:text-[#2E5C8A] inline-flex items-center gap-1"
+                className="underline-grow text-xs font-bold text-[#2F6B4C] dark:text-[#1A5FA8] inline-flex items-center gap-1"
               >
                 <Newspaper className="w-3.5 h-3.5" />
                 <span>{t.viewNewsPageLink}</span>
               </button>
-              <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#2E5C8A] text-[#081322]">
+              <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#1A5FA8] text-[#081322]">
                 {t.liveBadge}
               </span>
             </div>
@@ -1657,9 +1663,9 @@ export default function HomePage({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`max-w-sm w-full rounded-3xl border-2 border-[#4F7861] p-6 text-center space-y-4 shadow-2xl ${cardSurface}`}
+            className={`max-w-sm w-full rounded-3xl border-2 border-[#2F6B4C] p-6 text-center space-y-4 shadow-2xl ${cardSurface}`}
           >
-            <div className="w-12 h-12 rounded-full bg-[#4F7861]/15 text-[#4F7861] dark:text-[#2E5C8A] mx-auto flex items-center justify-center">
+            <div className="w-12 h-12 rounded-full bg-[#2F6B4C]/15 text-[#2F6B4C] dark:text-[#1A5FA8] mx-auto flex items-center justify-center">
               <Award className="w-7 h-7" />
             </div>
             <h4 className="font-serif text-lg font-bold">{t.correctTitle}</h4>
@@ -1668,7 +1674,7 @@ export default function HomePage({
               <button
                 type="button"
                 onClick={() => setShowAnswerPopup(false)}
-                className="flex-1 py-2 rounded-2xl border border-[#E2D6BC] dark:border-[#1C3A52] text-xs font-bold"
+                className="flex-1 py-2 rounded-2xl border border-[#D9C69C] dark:border-[#1C3A52] text-xs font-bold"
               >
                 {t.closePopup}
               </button>
@@ -1678,7 +1684,7 @@ export default function HomePage({
                   setShowAnswerPopup(false);
                   openRegistration('Current Affairs Test Series');
                 }}
-                className="flex-1 py-2 rounded-2xl bg-[#4F7861] hover:bg-[#3D6350] text-[#FFFFFF] text-xs font-bold"
+                className="flex-1 py-2 rounded-2xl bg-[#2F6B4C] hover:bg-[#3D6350] text-[#FFFFFF] text-xs font-bold"
               >
                 {t.practiceMore}
               </button>
@@ -1695,11 +1701,11 @@ export default function HomePage({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`w-full max-w-sm rounded-3xl border-2 border-[#2E5C8A] p-6 space-y-4 shadow-2xl ${cardSurface}`}
+            className={`w-full max-w-sm rounded-3xl border-2 border-[#1A5FA8] p-6 space-y-4 shadow-2xl ${cardSurface}`}
           >
-            <div className="flex items-center justify-between border-b border-[#E2D6BC] dark:border-[#1C3A52] pb-3">
+            <div className="flex items-center justify-between border-b border-[#D9C69C] dark:border-[#1C3A52] pb-3">
               <div className="flex items-center gap-2">
-                <LogIn className="w-5 h-5 text-[#2E5C8A]" />
+                <LogIn className="w-5 h-5 text-[#1A5FA8]" />
                 <div>
                   <h2 className="font-serif text-base font-bold">{t.demoLoginTitle}</h2>
                   <p className={`text-[11px] ${mutedText}`}>{t.demoLoginSub}</p>
@@ -1708,7 +1714,7 @@ export default function HomePage({
               <button
                 type="button"
                 onClick={() => setDemoLoginOpen(false)}
-                className="p-1.5 rounded-full border border-[#E2D6BC] dark:border-[#1C3A52]"
+                className="p-1.5 rounded-full border border-[#D9C69C] dark:border-[#1C3A52]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1718,10 +1724,10 @@ export default function HomePage({
               <button
                 type="button"
                 onClick={() => triggerDemoRole('student')}
-                className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#4F7861] to-[#10263F] hover:brightness-110 text-[#FFFFFF] shadow-sm font-bold flex items-center justify-between transition"
+                className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#2F6B4C] to-[#10263F] hover:brightness-110 text-[#FFFFFF] shadow-sm font-bold flex items-center justify-between transition"
               >
                 <span className="flex items-center gap-2">
-                  <GraduationCap className="w-4 h-4 text-[#2E5C8A]" />
+                  <GraduationCap className="w-4 h-4 text-[#1A5FA8]" />
                   <span>{t.demoStudentBtn}</span>
                 </span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -1730,10 +1736,10 @@ export default function HomePage({
               <button
                 type="button"
                 onClick={() => triggerDemoRole('teacher')}
-                className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#4F7861] to-[#2E5C8A] hover:brightness-110 text-[#FFFFFF] shadow-sm font-bold flex items-center justify-between transition"
+                className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#2F6B4C] to-[#1A5FA8] hover:brightness-110 text-[#FFFFFF] shadow-sm font-bold flex items-center justify-between transition"
               >
                 <span className="flex items-center gap-2">
-                  <UserCheck className="w-4 h-4 text-[#A8C4AE]" />
+                  <UserCheck className="w-4 h-4 text-[#7FD19A]" />
                   <span>{t.demoTeacherBtn}</span>
                 </span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -1742,7 +1748,7 @@ export default function HomePage({
               <button
                 type="button"
                 onClick={() => triggerDemoRole('admin')}
-                className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#4F7861] to-[#4F7861] hover:brightness-110 text-[#FFFFFF] shadow-sm font-bold flex items-center justify-between transition"
+                className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#2F6B4C] to-[#2F6B4C] hover:brightness-110 text-[#FFFFFF] shadow-sm font-bold flex items-center justify-between transition"
               >
                 <span className="flex items-center gap-2">
                   <Shield className="w-4 h-4" />
@@ -1781,12 +1787,12 @@ export default function HomePage({
           <Reveal className="grid md:grid-cols-12 gap-10 pb-12 border-b border-[#1C3A52]">
             <div className="md:col-span-6 space-y-3">
               <div className="flex items-center gap-2.5">
-                <BookOpen className="w-5 h-5 text-[#2E5C8A]" />
+                <BookOpen className="w-5 h-5 text-[#1A5FA8]" />
                 <span className="font-serif font-bold text-2xl sm:text-3xl text-[#FFFFFF]">
                   {t.footerBrand}
                 </span>
               </div>
-              <p className="text-sm text-[#E2D6BC] max-w-sm leading-relaxed">{t.footerTagline}</p>
+              <p className="text-sm text-[#D9C69C] max-w-sm leading-relaxed">{t.footerTagline}</p>
             </div>
 
             <nav className="md:col-span-6 flex flex-wrap gap-x-10 gap-y-3 md:justify-end font-bold text-sm uppercase tracking-wide">
@@ -1808,7 +1814,7 @@ export default function HomePage({
             </nav>
           </Reveal>
 
-          <div className="pt-6 text-xs text-[#5E6B78]">{t.footerCopy}</div>
+          <div className="pt-6 text-xs text-[#3D4A58]">{t.footerCopy}</div>
         </div>
       </footer>
     </div>

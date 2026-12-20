@@ -32,17 +32,19 @@
 .khadi-weave-bg {
   background-color: #FAF6EE;
   background-image:
+    radial-gradient(circle at 15% 0%, rgba(182, 121, 60, 0.05), transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(47, 107, 76, 0.045), transparent 50%),
     repeating-linear-gradient(
       0deg,
-      rgba(16, 28, 44, 0.015) 0px,
-      rgba(16, 28, 44, 0.015) 1px,
+      rgba(16, 28, 44, 0.035) 0px,
+      rgba(16, 28, 44, 0.035) 1px,
       transparent 1px,
       transparent 5px
     ),
     repeating-linear-gradient(
       90deg,
-      rgba(79, 120, 97, 0.015) 0px,
-      rgba(79, 120, 97, 0.015) 1px,
+      rgba(47, 107, 76, 0.035) 0px,
+      rgba(47, 107, 76, 0.035) 1px,
       transparent 1px,
       transparent 5px
     );
