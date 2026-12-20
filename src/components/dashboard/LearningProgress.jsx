@@ -26,7 +26,7 @@ export default function LearningProgress({ ebooks, bookActivities, lang, theme, 
   });
 
   return (
-    <div style={panelStyle} className="rounded-3xl border p-5 space-y-3 shadow-sm text-xs">
+    <div style={panelStyle} className="rounded-3xl border p-5 space-y-3 text-xs">
       <div className="flex items-center justify-between">
         <h2 className="font-serif text-lg font-bold flex items-center gap-2">
           <BookOpen className="w-4 h-4" style={{ color: 'var(--edb-terracotta)' }} />

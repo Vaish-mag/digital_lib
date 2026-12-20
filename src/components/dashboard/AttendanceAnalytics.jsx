@@ -22,7 +22,7 @@ export default function AttendanceAnalytics({ attendanceRecords, lang, theme }) 
   };
 
   return (
-    <div style={panelStyle} className="rounded-3xl border p-5 space-y-4 shadow-sm text-xs">
+    <div style={panelStyle} className="rounded-3xl border p-5 space-y-4 text-xs">
       <h2 className="font-serif text-lg font-bold flex items-center gap-2">
         <CalendarCheck2 className="w-4 h-4" style={{ color: 'var(--edb-forest)' }} />
         {t.heading}

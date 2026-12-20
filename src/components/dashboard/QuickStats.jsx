@@ -45,7 +45,7 @@ export default function QuickStats({ lang, theme, stats, onNavigate }) {
             type="button"
             onClick={() => onNavigate(tile.tab)}
             style={panelStyle}
-            className="rounded-3xl border p-5 text-left hover:border-[var(--edb-terracotta)] transition shadow-sm"
+            className="rounded-3xl border p-5 text-left hover:border-[var(--edb-terracotta)] transition"
           >
             <div className="flex items-center justify-between">
               <div style={{ color: mutedText }} className="text-xs font-bold">

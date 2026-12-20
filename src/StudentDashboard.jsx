@@ -1109,7 +1109,7 @@ export default function StudentDashboard({
     : { backgroundColor: '#FAF6EE', color: '#101C2C', border: '1px solid #2F6B4C' };
 
   const bookSetsBlock = t.resourceBookSets && (
-    <div style={panelStyle} className="rounded-3xl border p-6 space-y-5 text-xs shadow-sm">
+    <div style={panelStyle} className="rounded-3xl border p-6 space-y-5 text-xs">
       <div className="flex items-center gap-2.5">
         <div className="w-9 h-9 rounded-2xl bg-[#101C2C] text-[#1A5FA8] flex items-center justify-center shrink-0 border border-[#1A5FA8]/70">
           <FileText className="w-4 h-4" />
@@ -1154,7 +1154,7 @@ export default function StudentDashboard({
   );
 
   const externalResourcesBlock = t.resourceGroups && (
-    <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs shadow-sm">
+    <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs">
       <div className="flex items-center gap-2.5">
         <div className="w-9 h-9 rounded-2xl bg-[#101C2C] text-[#1A5FA8] flex items-center justify-center shrink-0 border border-[#1A5FA8]/70">
           <ExternalLink className="w-4 h-4" />
@@ -1194,7 +1194,7 @@ export default function StudentDashboard({
   );
 
   const examSectorsBlock = t.examSectors && (
-    <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs shadow-sm">
+    <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs">
       <div className="flex items-center gap-2.5">
         <div className="w-9 h-9 rounded-2xl bg-[#101C2C] text-[#1A5FA8] flex items-center justify-center shrink-0 border border-[#1A5FA8]/70">
           <CalendarCheck className="w-4 h-4" />
@@ -1271,30 +1271,7 @@ export default function StudentDashboard({
           </span>
         </div>
 
-        <nav className="hidden xl:flex items-center gap-6 text-xs">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeNav === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  setActiveNav(item.id);
-                  if (item.id === 'current-affairs') setCaSubTab('affairs');
-                }}
-                className={`underline-grow flex items-center gap-1.5 py-1 font-bold transition ${
-                  isActive ? 'text-[#2F6B4C] dark:text-[#1A5FA8]' : 'opacity-70 hover:opacity-100'
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
-
-        <div className="flex items-center gap-3 shrink-0 text-xs">
+        <div className="flex items-center gap-3 shrink-0 text-xs ml-auto">
           <button
             type="button"
             onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
@@ -1417,88 +1394,111 @@ export default function StudentDashboard({
             const streak = getLearningStreak(user.id);
             const booksAccessedCount = new Set(bookActivities.map((a) => a.title)).size;
 
+            const sectionLabel = (en, hi) => (
+              <div
+                style={{ color: accentText }}
+                className="text-[11px] font-extrabold uppercase tracking-[0.18em] mb-3"
+              >
+                {lang === 'hi' ? hi : en}
+              </div>
+            );
+
             return (
-              <div className="space-y-6">
+              <div className="space-y-10">
                 <WelcomeHeader user={effectiveUser} lang={lang} theme={theme} streak={streak} />
 
-                <div className="grid lg:grid-cols-3 gap-6">
-                  <div className="lg:col-span-1">
-                    <StudentProfileCard
-                      user={effectiveUser}
+                <section>
+                  {sectionLabel('Your Profile & Stats', 'आपकी प्रोफ़ाइल और आँकड़े')}
+                  <div className="grid lg:grid-cols-3 gap-6">
+                    <div className="lg:col-span-1">
+                      <StudentProfileCard
+                        user={effectiveUser}
+                        lang={lang}
+                        theme={theme}
+                        onUpdateProfile={(updates) => {
+                          setProfileOverrides(saveProfileOverrides(user.id, updates));
+                          recordActivity(user.id, { type: 'profile', title: 'Updated profile information' });
+                          bumpDashboard();
+                        }}
+                      />
+                    </div>
+                    <div className="lg:col-span-2">
+                      <QuickStats
+                        lang={lang}
+                        theme={theme}
+                        stats={{
+                          booksAccessed: booksAccessedCount,
+                          quizAttempted: quizStatsPreview.totalAttempted,
+                          averageScore: quizStatsPreview.averageScore,
+                          attendancePercentage: attendanceStatsPreview.percentage,
+                          certificates: certificates.length,
+                        }}
+                        onNavigate={(tab) => {
+                          if (tab === 'certificates') openCurrentAffairsCertificates();
+                          else setActiveNav(tab);
+                        }}
+                      />
+                    </div>
+                  </div>
+                </section>
+
+                <section className="pt-10 border-t" style={{ borderColor: dividerColor }}>
+                  {sectionLabel('Progress & Exam Readiness', 'प्रगति और परीक्षा तैयारी')}
+                  <div className="grid lg:grid-cols-2 gap-6">
+                    <LearningProgress
+                      ebooks={ebooks}
+                      bookActivities={bookActivities}
                       lang={lang}
                       theme={theme}
-                      onUpdateProfile={(updates) => {
-                        setProfileOverrides(saveProfileOverrides(user.id, updates));
-                        recordActivity(user.id, { type: 'profile', title: 'Updated profile information' });
-                        bumpDashboard();
+                      onOpenBook={(bk) => {
+                        setSelectedBook(bk);
+                        setActiveNav('ebooks');
                       }}
                     />
+                    <UpcomingExams lang={lang} theme={theme} selectedExam={effectiveUser.selectedExam} />
                   </div>
-                  <div className="lg:col-span-2">
-                    <QuickStats
-                      lang={lang}
-                      theme={theme}
-                      stats={{
-                        booksAccessed: booksAccessedCount,
-                        quizAttempted: quizStatsPreview.totalAttempted,
-                        averageScore: quizStatsPreview.averageScore,
-                        attendancePercentage: attendanceStatsPreview.percentage,
-                        certificates: certificates.length,
-                      }}
-                      onNavigate={(tab) => {
-                        if (tab === 'certificates') openCurrentAffairsCertificates();
-                        else setActiveNav(tab);
-                      }}
-                    />
+                </section>
+
+                <section className="pt-10 border-t" style={{ borderColor: dividerColor }}>
+                  {sectionLabel('Quiz & Attendance Analytics', 'क्विज़ और उपस्थिति विश्लेषण')}
+                  <div className="space-y-6">
+                    <QuizAnalytics studentId={user.id} lang={lang} theme={theme} refreshKey={dashboardVersion} />
+                    <div className="grid lg:grid-cols-2 gap-6">
+                      <AttendanceAnalytics attendanceRecords={attendanceRecords} lang={lang} theme={theme} />
+                      <StudyPlanner
+                        goals={todayGoals}
+                        streak={streak}
+                        lang={lang}
+                        theme={theme}
+                        onToggle={(goalId) => {
+                          setTodayGoals(toggleGoal(user.id, goalId));
+                          bumpDashboard();
+                        }}
+                        onAddGoal={(label) => {
+                          setTodayGoals(addCustomGoal(user.id, label));
+                          bumpDashboard();
+                        }}
+                      />
+                    </div>
                   </div>
-                </div>
+                </section>
 
-                <div className="grid lg:grid-cols-2 gap-6">
-                  <LearningProgress
-                    ebooks={ebooks}
-                    bookActivities={bookActivities}
-                    lang={lang}
-                    theme={theme}
-                    onOpenBook={(bk) => {
-                      setSelectedBook(bk);
-                      setActiveNav('ebooks');
-                    }}
-                  />
-                  <UpcomingExams lang={lang} theme={theme} selectedExam={effectiveUser.selectedExam} />
-                </div>
-
-                <QuizAnalytics studentId={user.id} lang={lang} theme={theme} refreshKey={dashboardVersion} />
-
-                <div className="grid lg:grid-cols-2 gap-6">
-                  <AttendanceAnalytics attendanceRecords={attendanceRecords} lang={lang} theme={theme} />
-                  <StudyPlanner
-                    goals={todayGoals}
-                    streak={streak}
-                    lang={lang}
-                    theme={theme}
-                    onToggle={(goalId) => {
-                      setTodayGoals(toggleGoal(user.id, goalId));
-                      bumpDashboard();
-                    }}
-                    onAddGoal={(label) => {
-                      setTodayGoals(addCustomGoal(user.id, label));
-                      bumpDashboard();
-                    }}
-                  />
-                </div>
-
-                <div className="grid lg:grid-cols-2 gap-6">
-                  <RecentBooks materials={materialActivities} lang={lang} theme={theme} />
-                  <RecentActivity activities={timelineActivities} lang={lang} theme={theme} />
-                </div>
-
-                <Achievements achievements={achievements} lang={lang} theme={theme} />
+                <section className="pt-10 border-t" style={{ borderColor: dividerColor }}>
+                  {sectionLabel('Recent Activity & Achievements', 'हाल की गतिविधि और उपलब्धियाँ')}
+                  <div className="space-y-6">
+                    <div className="grid lg:grid-cols-2 gap-6">
+                      <RecentBooks materials={materialActivities} lang={lang} theme={theme} />
+                      <RecentActivity activities={timelineActivities} lang={lang} theme={theme} />
+                    </div>
+                    <Achievements achievements={achievements} lang={lang} theme={theme} />
+                  </div>
+                </section>
               </div>
             );
           })()}
 
           {activeNav === 'courses' && (
-            <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 shadow-sm">
+            <div style={panelStyle} className="rounded-3xl border p-6 space-y-4">
               <h2 className="font-serif text-xl font-bold">{t.lecturesTitle}</h2>
               <div className="grid md:grid-cols-2 gap-4 text-xs">
                 {videos.map((vid) => (
@@ -1571,7 +1571,7 @@ export default function StudentDashboard({
               {caSubTab === 'affairs' ? (
                 <div className="grid md:grid-cols-3 gap-4 text-xs">
                   {t.caItems.map((item) => (
-                    <div key={item.id} style={panelStyle} className="rounded-3xl border p-5 space-y-2 shadow-sm">
+                    <div key={item.id} style={panelStyle} className="rounded-3xl border p-5 space-y-2">
                       <div className="flex items-center justify-between font-bold">
                         <span
                           className={`px-2.5 py-0.5 rounded-full text-white text-[11px] font-bold shadow-sm ${examTagClass(item.tag)}`}
@@ -1588,7 +1588,7 @@ export default function StudentDashboard({
                   ))}
                 </div>
               ) : (
-                <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 shadow-sm">
+                <div style={panelStyle} className="rounded-3xl border p-6 space-y-4">
                   <h2 className="font-serif text-xl font-bold flex items-center gap-2">
                     <Award className="w-5 h-5 text-[#1A5FA8]" />
                     <span>{t.myCertsHeading}</span>
@@ -1650,7 +1650,7 @@ export default function StudentDashboard({
                   <div
                     key={book.id}
                     style={panelStyle}
-                    className={`rounded-3xl border overflow-hidden flex flex-col justify-between shadow-sm ${
+                    className={`rounded-3xl border overflow-hidden flex flex-col justify-between ${
                       isSelected ? 'border-[#1A5FA8] border-2' : ''
                     }`}
                   >
@@ -1715,7 +1715,7 @@ export default function StudentDashboard({
           {activeNav === 'quizzes' && (
             <div className="space-y-6">
               {!activeQuizId ? (
-                <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs shadow-sm">
+                <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs">
                   <div>
                     <h2 className="font-serif text-xl font-bold">{t.quizzesHeading}</h2>
                     <p style={{ color: mutedText }} className="font-semibold">
@@ -1820,7 +1820,7 @@ export default function StudentDashboard({
                   return (
                     <div
                       style={panelStyle}
-                      className={`rounded-3xl border p-6 space-y-5 text-xs shadow-sm ${
+                      className={`rounded-3xl border p-6 space-y-5 text-xs ${
                         activeQuizSecure && !quizSubmitted ? 'select-none' : ''
                       }`}
                     >
@@ -2136,7 +2136,7 @@ export default function StudentDashboard({
           )}
 
                     {activeNav === 'question-banks' && (
-            <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs shadow-sm">
+            <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs">
               <h2 className="font-serif text-xl font-bold">{t.qbHeading}</h2>
               <div className="grid md:grid-cols-2 gap-4">
                 {questionBanks.map((qb) => (
@@ -2188,45 +2188,7 @@ export default function StudentDashboard({
           )}
 
           {activeNav === 'attendance' && (
-            <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs shadow-sm">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-serif text-xl font-bold">{t.attendanceHeading}</h2>
-                <span style={emeraldBadgeStyle} className="px-3 py-1 rounded-full font-extrabold">
-                  {presentCount} / {attendanceRecords.length} {t.presentWord} ({attendancePct}%)
-                </span>
-              </div>
-
-              <div className="space-y-2">
-                {attendanceRecords.map((rec) => (
-                  <div
-                    key={rec.id}
-                    style={subStyle}
-                    className="p-3.5 rounded-2xl border flex flex-wrap items-center justify-between gap-2"
-                  >
-                    <div>
-                      <div className="font-bold">{rec.topic}</div>
-                      <div style={{ color: mutedText }} className="font-medium">
-                        {rec.batch} • {rec.date}
-                      </div>
-                    </div>
-                    <span
-                      className={`px-3 py-1 rounded-full font-extrabold text-[11px] ${
-                        rec.status === 'Present'
-                          ? 'bg-[#2F6B4C] text-[#FFFFFF]'
-                          : 'bg-[#991B1B] text-[#FFFFFF]'
-                      }`}
-                    >
-                      {rec.status === 'Present' ? t.presentWord : t.absentWord}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-          
-
-          {activeNav === 'attendance' && (
-            <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs shadow-sm">
+            <div style={panelStyle} className="rounded-3xl border p-6 space-y-4 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-serif text-xl font-bold">{t.attendanceHeading}</h2>
                 <span style={emeraldBadgeStyle} className="px-3 py-1 rounded-full font-extrabold">

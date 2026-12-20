@@ -23,7 +23,7 @@ export default function RecentActivity({ activities, lang, theme }) {
   const { panelStyle, subStyle, mutedText, dividerColor } = theme;
 
   return (
-    <div style={panelStyle} className="rounded-3xl border p-5 space-y-3 shadow-sm text-xs">
+    <div style={panelStyle} className="rounded-3xl border p-5 space-y-3 text-xs">
       <h2 className="font-serif text-lg font-bold flex items-center gap-2">
         <History className="w-4 h-4" style={{ color: 'var(--edb-forest)' }} />
         {lang === 'hi' ? 'हाल की गतिविधियां' : 'Recent Activity Timeline'}

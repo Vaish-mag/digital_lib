@@ -35,7 +35,7 @@ export default function QuizAnalytics({ studentId, lang, theme, refreshKey }) {
   };
 
   return (
-    <div style={panelStyle} className="rounded-3xl border p-5 space-y-5 shadow-sm text-xs">
+    <div style={panelStyle} className="rounded-3xl border p-5 space-y-5 text-xs">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-serif text-lg font-bold flex items-center gap-2">
           <BarChart3 className="w-4 h-4" style={{ color: 'var(--edb-terracotta)' }} />

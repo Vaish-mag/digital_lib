@@ -37,7 +37,7 @@ export default function StudentProfileCard({ user, lang, theme, onUpdateProfile 
   };
 
   return (
-    <div style={panelStyle} className="rounded-3xl border p-5 space-y-4 shadow-sm text-xs">
+    <div style={panelStyle} className="rounded-3xl border p-5 space-y-4 text-xs">
       <div className="flex items-center gap-4">
         <div
           style={{ backgroundColor: user?.avatarColor || AVATAR_COLORS[0] }}
