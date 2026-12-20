@@ -221,6 +221,24 @@ export function addCustomGoal(studentId, label) {
   return state.studyGoalsByDay[key];
 }
 
+export function deleteGoal(studentId, goalId) {
+  const state = read(studentId);
+  const key = todayKey();
+  const goals = state.studyGoalsByDay[key] || getTodayGoals(studentId);
+  state.studyGoalsByDay[key] = goals.filter((g) => g.id !== goalId);
+  write(studentId, state);
+  return state.studyGoalsByDay[key];
+}
+
+export function editGoal(studentId, goalId, label) {
+  const state = read(studentId);
+  const key = todayKey();
+  const goals = state.studyGoalsByDay[key] || getTodayGoals(studentId);
+  state.studyGoalsByDay[key] = goals.map((g) => (g.id === goalId ? { ...g, label } : g));
+  write(studentId, state);
+  return state.studyGoalsByDay[key];
+}
+
 export function getLearningStreak(studentId) {
   const state = read(studentId);
   const dates = new Set(state.lastActiveDates);

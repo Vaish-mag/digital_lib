@@ -38,6 +38,8 @@ import {
   getTodayGoals,
   toggleGoal,
   addCustomGoal,
+  deleteGoal,
+  editGoal,
   getProfileOverrides,
   saveProfileOverrides,
   getAttendanceStats,
@@ -1476,6 +1478,14 @@ export default function StudentDashboard({
                         }}
                         onAddGoal={(label) => {
                           setTodayGoals(addCustomGoal(user.id, label));
+                          bumpDashboard();
+                        }}
+                        onDeleteGoal={(goalId) => {
+                          setTodayGoals(deleteGoal(user.id, goalId));
+                          bumpDashboard();
+                        }}
+                        onEditGoal={(goalId, label) => {
+                          setTodayGoals(editGoal(user.id, goalId, label));
                           bumpDashboard();
                         }}
                       />
