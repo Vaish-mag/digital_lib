@@ -1,17 +1,21 @@
-import React, { useState } from 'react';
-import { User, Mail, BookOpen, CalendarDays, Pencil, Camera, Settings, X, ChevronDown } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { User, Mail, BookOpen, CalendarDays, Pencil, Camera, Settings, X, ChevronDown, Upload, Trash2 } from 'lucide-react';
 import { EXAM_OPTIONS } from '../../data/examOptions';
 
 const AVATAR_COLORS = ['#9C4A32', '#1F3A2E', '#C69B42', '#66603A', '#5D5137', '#3D6350'];
+const MAX_AVATAR_BYTES = 2 * 1024 * 1024;
 
 export default function StudentProfileCard({ user, lang, theme, onUpdateProfile }) {
   const { panelStyle, subStyle, innerRowStyle, mutedText, dividerColor, darkMode } = theme;
   const [editing, setEditing] = useState(false);
+  const [uploadError, setUploadError] = useState('');
+  const fileInputRef = useRef(null);
   const [form, setForm] = useState({
     name: user?.name || '',
     email: user?.email || '',
     selectedExam: user?.selectedExam || '',
     avatarColor: user?.avatarColor || AVATAR_COLORS[0],
+    avatarImage: user?.avatarImage || '',
   });
 
   const initials = (user?.name || '?')
@@ -25,6 +29,10 @@ export default function StudentProfileCard({ user, lang, theme, onUpdateProfile 
     viewProfile: lang === 'hi' ? 'प्रोफाइल देखें' : 'View Profile',
     editProfile: lang === 'hi' ? 'प्रोफाइल संपादित करें' : 'Edit Profile',
     changePic: lang === 'hi' ? 'तस्वीर बदलें' : 'Change Picture',
+    uploadFromDevice: lang === 'hi' ? 'डिवाइस से अपलोड करें' : 'Upload from Device',
+    removePhoto: lang === 'hi' ? 'तस्वीर हटाएं' : 'Remove Photo',
+    fileTooLarge: lang === 'hi' ? 'छवि 2MB से छोटी होनी चाहिए।' : 'Image must be smaller than 2MB.',
+    invalidFileType: lang === 'hi' ? 'कृपया एक छवि फ़ाइल चुनें।' : 'Please choose an image file.',
     manageExams: lang === 'hi' ? 'परीक्षा अपडेट करें' : 'Update Exam',
     settings: lang === 'hi' ? 'सेटिंग्स' : 'Settings',
     save: lang === 'hi' ? 'परिवर्तन सहेजें' : 'Save Changes',
@@ -42,14 +50,43 @@ export default function StudentProfileCard({ user, lang, theme, onUpdateProfile 
     onUpdateProfile({ selectedExam: value });
   };
 
+  const handlePhotoSelect = (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    setUploadError('');
+    if (!file.type.startsWith('image/')) {
+      setUploadError(t.invalidFileType);
+      return;
+    }
+    if (file.size > MAX_AVATAR_BYTES) {
+      setUploadError(t.fileTooLarge);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      setForm((f) => ({ ...f, avatarImage: reader.result }));
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleRemovePhoto = () => {
+    setUploadError('');
+    setForm((f) => ({ ...f, avatarImage: '' }));
+  };
+
   return (
     <div style={panelStyle} className="rounded-3xl border p-5 space-y-4 text-xs">
       <div className="flex items-center gap-4">
         <div
-          style={{ backgroundColor: user?.avatarColor || AVATAR_COLORS[0] }}
-          className="w-16 h-16 rounded-2xl flex items-center justify-center text-[#FFF8E9] font-serif text-xl font-bold shrink-0"
+          style={user?.avatarImage ? undefined : { backgroundColor: user?.avatarColor || AVATAR_COLORS[0] }}
+          className="w-16 h-16 rounded-2xl flex items-center justify-center text-[#FFF8E9] font-serif text-xl font-bold shrink-0 overflow-hidden"
         >
-          {initials}
+          {user?.avatarImage ? (
+            <img src={user.avatarImage} alt={user?.name || 'Profile'} className="w-full h-full object-cover" />
+          ) : (
+            initials
+          )}
         </div>
         <div className="min-w-0">
           <div className="font-serif text-lg font-bold truncate">{user?.name || t.completeProfile}</div>
@@ -194,6 +231,50 @@ export default function StudentProfileCard({ user, lang, theme, onUpdateProfile 
               </div>
               <div>
                 <label className="font-bold block mb-2">{t.changePic}</label>
+                <div className="flex items-center gap-3 mb-3">
+                  <div
+                    style={form.avatarImage ? undefined : { backgroundColor: form.avatarColor }}
+                    className="w-12 h-12 rounded-2xl flex items-center justify-center text-[#FFF8E9] font-serif text-base font-bold shrink-0 overflow-hidden"
+                  >
+                    {form.avatarImage ? (
+                      <img src={form.avatarImage} alt="" className="w-full h-full object-cover" />
+                    ) : (
+                      initials
+                    )}
+                  </div>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={handlePhotoSelect}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current && fileInputRef.current.click()}
+                    style={innerRowStyle}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-bold"
+                  >
+                    <Upload className="w-3.5 h-3.5" />
+                    {t.uploadFromDevice}
+                  </button>
+                  {form.avatarImage && (
+                    <button
+                      type="button"
+                      onClick={handleRemovePhoto}
+                      style={innerRowStyle}
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-bold"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      {t.removePhoto}
+                    </button>
+                  )}
+                </div>
+                {uploadError && (
+                  <div className="text-[11px] font-bold mb-2" style={{ color: '#9C4A32' }}>
+                    {uploadError}
+                  </div>
+                )}
                 <div className="flex gap-2">
                   {AVATAR_COLORS.map((c) => (
                     <button
