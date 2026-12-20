@@ -36,6 +36,8 @@ import {
   Search,
   Newspaper,
   Link2,
+  Languages,
+  Users,
 } from 'lucide-react';
 import Navbar from './components/Navbar';
 import NewsCarousel from './components/NewsCarousel';
@@ -135,8 +137,10 @@ const UI_TEXT = {
     resetFilters: 'Reset Search & Filters',
     aboutExamLbl: 'What This Exam Is About',
     eligibilityLbl: 'Eligibility',
+    whoCanApplyLbl: 'Who Can Apply',
+    languageLbl: 'Exam Language / Medium',
     ageLbl: 'Age Group',
-    stagesLbl: 'Selection Stages',
+    stagesLbl: 'Selection Stages & Sub-Exams',
     syllabusLbl: 'Syllabus Overview',
     officialSiteLbl: 'Official Exam Portal',
     registerForExam: 'Register for This Exam',
@@ -228,8 +232,10 @@ const UI_TEXT = {
     resetFilters: 'खोज व फिल्टर रीसेट करें',
     aboutExamLbl: 'यह परीक्षा किस बारे में है',
     eligibilityLbl: 'शैक्षणिक पात्रता',
+    whoCanApplyLbl: 'कौन आवेदन कर सकता है',
+    languageLbl: 'परीक्षा भाषा / माध्यम',
     ageLbl: 'आयु सीमा',
-    stagesLbl: 'चयन चरण',
+    stagesLbl: 'चयन चरण व उप-परीक्षाएं',
     syllabusLbl: 'पाठ्यक्रम',
     officialSiteLbl: 'आधिकारिक वेबसाइट',
     registerForExam: 'इस परीक्षा के लिए पंजीकरण करें',
@@ -1266,6 +1272,36 @@ export default function HomePage({
                     </p>
                   </div>
                 </div>
+
+                {(activeExamInSidebar.whoCanApply || activeExamInSidebar.language) && (
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    {activeExamInSidebar.whoCanApply && (
+                      <div className={`p-3.5 rounded-2xl border ${subSurface}`}>
+                        <div className={`font-extrabold flex items-center gap-1.5 mb-1 ${accentText}`}>
+                          <Users className="w-4 h-4 text-[#1A5FA8]" /> {t.whoCanApplyLbl}
+                        </div>
+                        <p className="leading-relaxed font-medium">
+                          {lang === 'en'
+                            ? activeExamInSidebar.whoCanApply
+                            : activeExamInSidebar.whoCanApplyHi}
+                        </p>
+                      </div>
+                    )}
+
+                    {activeExamInSidebar.language && (
+                      <div className={`p-3.5 rounded-2xl border ${subSurface}`}>
+                        <div className="font-extrabold flex items-center gap-1.5 mb-1 text-[#2F6B4C] dark:text-[#1A5FA8]">
+                          <Languages className="w-4 h-4" /> {t.languageLbl}
+                        </div>
+                        <p className="leading-relaxed font-medium">
+                          {lang === 'en'
+                            ? activeExamInSidebar.language
+                            : activeExamInSidebar.languageHi}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 <div className={`p-3.5 rounded-2xl border ${subSurface}`}>
                   <div className="font-extrabold flex items-center gap-1.5 mb-1 text-[#2F6B4C] dark:text-[#7FD19A]">
