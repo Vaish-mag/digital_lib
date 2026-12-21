@@ -99,6 +99,19 @@ const UI_TEXT = {
     trustFree: 'Free NCERT & Balbharati resources',
     trustBilingual: 'English + Hindi content',
     trustUpdated: 'Current affairs updated daily',
+    statExamsLabel: 'Exams Covered',
+    statCategoriesLabel: 'Examination Wings',
+    statLanguagesLabel: 'Languages Supported',
+    statCostLabel: 'Cost To Students',
+    statCostValue: 'Free',
+    statLanguagesValue: '2',
+    servicesEyebrow: 'CITIZEN-STYLE SERVICES',
+    servicesTitle: 'Everything a Candidate Needs, One Portal',
+    footerQuickLinksLbl: 'Quick Links',
+    footerResourcesLbl: 'Resources',
+    footerStayConnectedLbl: 'Stay Connected',
+    footerAccessibilityNote: 'Accessibility tools (text size, high contrast) are available in the utility bar above the navigation.',
+    verifiedResourcesFooterLbl: 'NCERT & Balbharati sourced resources',
     previewLive: 'Platform live',
     previewExamName: 'UPSC Civil Services',
     previewExamStage: 'Prelims + Mains',
@@ -194,6 +207,19 @@ const UI_TEXT = {
     trustFree: 'मुफ्त NCERT व बालभारती सामग्री',
     trustBilingual: 'अंग्रेज़ी + हिंदी सामग्री',
     trustUpdated: 'प्रतिदिन अपडेट होने वाले करेंट अफेयर्स',
+    statExamsLabel: 'परीक्षाएं शामिल',
+    statCategoriesLabel: 'परीक्षा श्रेणियां',
+    statLanguagesLabel: 'समर्थित भाषाएं',
+    statCostLabel: 'छात्रों हेतु शुल्क',
+    statCostValue: 'मुफ्त',
+    statLanguagesValue: '2',
+    servicesEyebrow: 'नागरिक-शैली सेवाएं',
+    servicesTitle: 'एक ही पोर्टल पर अभ्यर्थी की हर आवश्यकता',
+    footerQuickLinksLbl: 'त्वरित लिंक',
+    footerResourcesLbl: 'संसाधन',
+    footerStayConnectedLbl: 'जुड़े रहें',
+    footerAccessibilityNote: 'सुलभता उपकरण (टेक्स्ट आकार, हाई कॉन्ट्रास्ट) ऊपर नेविगेशन पट्टी में उपलब्ध हैं।',
+    verifiedResourcesFooterLbl: 'NCERT व बालभारती स्रोत सामग्री',
     previewLive: 'मंच सक्रिय है',
     previewExamName: 'UPSC नागरिक सेवा',
     previewExamStage: 'प्रारंभिक + मुख्य परीक्षा',
@@ -645,6 +671,25 @@ export default function HomePage({
           </div>
         </div>
       </section>
+
+      {/* 3a) Credibility / Stats strip — inspired by official portal "visitor counter" conventions */}
+      <div className={`border-b ${darkMode ? 'bg-[#0B1D30] border-[#1C3A52]' : 'bg-[#FAF6EE] border-[#D9C69C]'}`}>
+        <div className="editorial-container grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 py-6">
+          {[
+            { value: `${totalExamsCovered}+`, label: t.statExamsLabel },
+            { value: `${EXAM_CARDS_DATA.length}`, label: t.statCategoriesLabel },
+            { value: t.statLanguagesValue, label: t.statLanguagesLabel },
+            { value: t.statCostValue, label: t.statCostLabel },
+          ].map((stat, i) => (
+            <Reveal key={stat.label} delay={i * 80} effect="fade" className="text-center sm:text-left sm:border-l first:border-l-0 sm:pl-5 border-current/10">
+              <div className="font-serif font-bold text-2xl sm:text-3xl text-[#1A5FA8]">{stat.value}</div>
+              <div className={`text-[10px] sm:text-[11px] font-bold uppercase tracking-wide mt-0.5 ${mutedText}`}>
+                {stat.label}
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
 
       {/* 3b) Latest News & Current Affairs Slideshow */}
       <NewsCarousel
@@ -1821,7 +1866,7 @@ export default function HomePage({
 
         <div className="editorial-container relative z-10 pt-16 pb-8">
           <Reveal className="grid md:grid-cols-12 gap-10 pb-12 border-b border-[#1C3A52]">
-            <div className="md:col-span-6 space-y-3">
+            <div className="md:col-span-5 space-y-3">
               <div className="flex items-center gap-2.5">
                 <BookOpen className="w-5 h-5 text-[#1A5FA8]" />
                 <span className="font-serif font-bold text-2xl sm:text-3xl text-[#FFFFFF]">
@@ -1829,28 +1874,75 @@ export default function HomePage({
                 </span>
               </div>
               <p className="text-sm text-[#D9C69C] max-w-sm leading-relaxed">{t.footerTagline}</p>
+              <p className="inline-flex items-start gap-2 text-[11px] text-[#7FD19A] max-w-sm leading-relaxed pt-1">
+                <ShieldCheck className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                <span>{t.footerAccessibilityNote}</span>
+              </p>
             </div>
 
-            <nav className="md:col-span-6 flex flex-wrap gap-x-10 gap-y-3 md:justify-end font-bold text-sm uppercase tracking-wide">
-              <button type="button" onClick={onNavigateNews} className="underline-grow text-left">
-                {t.news}
-              </button>
-              <a href="#about" className="underline-grow">
-                {t.about}
-              </a>
-              <a href="#courses" className="underline-grow">
-                {t.courses}
-              </a>
-              <a href="#library" className="underline-grow">
-                {t.library}
-              </a>
-              <a href="#test-series" className="underline-grow">
-                {t.testSeries}
-              </a>
-            </nav>
+            <div className="md:col-span-3 space-y-3">
+              <div className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#8CB4DE]">
+                {t.footerQuickLinksLbl}
+              </div>
+              <nav className="flex flex-col gap-2.5 font-bold text-sm">
+                <button type="button" onClick={onNavigateNews} className="underline-grow text-left w-fit">
+                  {t.news}
+                </button>
+                <a href="#about" className="underline-grow w-fit">
+                  {t.about}
+                </a>
+                <a href="#courses" className="underline-grow w-fit">
+                  {t.courses}
+                </a>
+              </nav>
+            </div>
+
+            <div className="md:col-span-2 space-y-3">
+              <div className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#8CB4DE]">
+                {t.footerResourcesLbl}
+              </div>
+              <nav className="flex flex-col gap-2.5 font-bold text-sm">
+                <a href="#library" className="underline-grow w-fit">
+                  {t.library}
+                </a>
+                <a href="#apply-test" className="underline-grow w-fit">
+                  {t.testSeries}
+                </a>
+              </nav>
+            </div>
+
+            <div className="md:col-span-2 space-y-3">
+              <div className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#8CB4DE]">
+                {t.footerStayConnectedLbl}
+              </div>
+              <div className="flex flex-col gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
+                  className="inline-flex items-center gap-1.5 text-sm font-bold underline-grow w-fit"
+                >
+                  <Languages className="w-3.5 h-3.5 text-[#1A5FA8]" />
+                  <span>{lang === 'en' ? 'हिंदी' : 'English'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDarkMode(!darkMode)}
+                  className="inline-flex items-center gap-1.5 text-sm font-bold underline-grow w-fit"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-[#1A5FA8]" />
+                  <span>{darkMode ? 'Light Mode' : 'Dark Mode'}</span>
+                </button>
+              </div>
+            </div>
           </Reveal>
 
-          <div className="pt-6 text-xs text-[#3D4A58]">{t.footerCopy}</div>
+          <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#3D4A58]">
+            <span>{t.footerCopy}</span>
+            <span className="inline-flex items-center gap-1.5 text-[#3D4A58]">
+              <ShieldCheck className="w-3 h-3" />
+              {t.verifiedResourcesFooterLbl}
+            </span>
+          </div>
         </div>
       </footer>
     </div>

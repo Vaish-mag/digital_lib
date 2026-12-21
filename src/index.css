@@ -2,6 +2,55 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --a11y-scale: 1;
+}
+
+html {
+  font-size: calc(16px * var(--a11y-scale));
+}
+
+/* Government-portal-style high-contrast accessibility mode */
+html.a11y-high-contrast {
+  filter: contrast(1.28) saturate(1.1);
+}
+
+html.a11y-high-contrast body {
+  background-color: #000000 !important;
+  color: #FFFF00 !important;
+}
+
+html.a11y-high-contrast a,
+html.a11y-high-contrast button {
+  outline: 1px solid #FFFF00;
+}
+
+html.a11y-high-contrast *:not(img):not(svg):not(path) {
+  background-image: none !important;
+  text-shadow: none !important;
+  background-color: #000000 !important;
+  color: #FFFF00 !important;
+  border-color: #FFFF00 !important;
+}
+
+.a11y-skip-link {
+  position: fixed;
+  top: -3rem;
+  left: 0.75rem;
+  z-index: 9999;
+  background: #1A5FA8;
+  color: #FFFFFF;
+  padding: 0.6rem 1rem;
+  font-weight: 800;
+  font-size: 0.8rem;
+  border-radius: 0 0 0.5rem 0.5rem;
+  transition: top 0.15s ease;
+}
+
+.a11y-skip-link:focus {
+  top: 0;
+}
+
 @layer base {
   html,
   body {

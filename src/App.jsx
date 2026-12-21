@@ -15,6 +15,7 @@ import StudentDashboard from './StudentDashboard';
 import TeacherDashboard from './TeacherDashboard';
 import AdminDashboard from './AdminDashboard';
 import { getCachedArticleFromSession } from './utils/newsApi';
+import AccessibilityBar from './components/AccessibilityBar';
 
 const INITIAL_BOOKS = [
   {
@@ -226,6 +227,8 @@ export default function App() {
 
   if (activeRole === 'student') {
     return (
+      <>
+      <AccessibilityBar lang={lang} />
       <StudentDashboard
         user={currentUser}
         lang={lang}
@@ -239,11 +242,14 @@ export default function App() {
         certificates={certificates}
         onLogout={handleLogout}
       />
+      </>
     );
   }
 
   if (activeRole === 'teacher') {
     return (
+      <>
+      <AccessibilityBar lang={lang} />
       <TeacherDashboard
         user={currentUser}
         lang={lang}
@@ -258,11 +264,14 @@ export default function App() {
         onAddAttendance={handleAddAttendance}
         onLogout={handleLogout}
       />
+      </>
     );
   }
 
   if (activeRole === 'admin') {
     return (
+      <>
+      <AccessibilityBar lang={lang} />
       <AdminDashboard
         user={currentUser}
         lang={lang}
@@ -279,6 +288,7 @@ export default function App() {
         onGenerateCertificate={handleGenerateCertificate}
         onLogout={handleLogout}
       />
+      </>
     );
   }
 
@@ -431,23 +441,26 @@ export default function App() {
   }
 
   return (
-    <HomePage
-      lang={lang}
-      setLang={setLang}
-      darkMode={darkMode}
-      setDarkMode={setDarkMode}
-      onDemoLogin={handleDemoLogin}
-      onRegisterSuccess={handleRegisterSuccess}
-      onNavigateNews={navigateToNews}
-      onSelectNewsArticle={navigateToArticle}
-      cachedNewsArticles={cachedNewsArticles}
-      onNewsArticlesLoaded={handleNewsArticlesLoaded}
-      demoLoginOpen={demoLoginOpen}
-      setDemoLoginOpen={setDemoLoginOpen}
-      registerOpen={registerOpen}
-      setRegisterOpen={setRegisterOpen}
-      preselectedExam={preselectedExam}
-      setPreselectedExam={setPreselectedExam}
-    />
+    <>
+      <AccessibilityBar lang={lang} />
+      <HomePage
+        lang={lang}
+        setLang={setLang}
+        darkMode={darkMode}
+        setDarkMode={setDarkMode}
+        onDemoLogin={handleDemoLogin}
+        onRegisterSuccess={handleRegisterSuccess}
+        onNavigateNews={navigateToNews}
+        onSelectNewsArticle={navigateToArticle}
+        cachedNewsArticles={cachedNewsArticles}
+        onNewsArticlesLoaded={handleNewsArticlesLoaded}
+        demoLoginOpen={demoLoginOpen}
+        setDemoLoginOpen={setDemoLoginOpen}
+        registerOpen={registerOpen}
+        setRegisterOpen={setRegisterOpen}
+        preselectedExam={preselectedExam}
+        setPreselectedExam={setPreselectedExam}
+      />
+    </>
   );
 }
