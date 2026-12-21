@@ -16,6 +16,7 @@ const NAV_LABELS = {
   en: {
     brand: 'EduBharat Digital Library & LMS',
     brandShort: 'EduBharat',
+    portalTagline: 'Student Preparation Portal',
     home: 'Home',
     news: 'News',
     about: 'About',
@@ -31,6 +32,7 @@ const NAV_LABELS = {
   hi: {
     brand: 'एजुभारत डिजिटल पुस्तकालय एवं LMS',
     brandShort: 'एजुभारत',
+    portalTagline: 'छात्र तैयारी पोर्टल',
     home: 'मुख्य पृष्ठ',
     news: 'समाचार',
     about: 'जानकारी',
@@ -154,14 +156,19 @@ export default function Navbar({
           }}
           className="flex items-center gap-3 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1A5FA8]"
         >
-          <div className="w-10 h-10 border-2 border-[#101C2C] dark:border-[#FAF6EE] flex items-center justify-center shrink-0">
-            <BookOpen className="w-4.5 h-4.5" />
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2F6B4C] to-[#10263F] shadow-sm flex items-center justify-center shrink-0">
+            <BookOpen className="w-4.5 h-4.5 text-white" />
           </div>
-          <span className="hidden md:inline font-serif font-bold text-lg lg:text-xl tracking-tight leading-none">
-            {t.brand}
-          </span>
-          <span className="md:hidden font-serif font-bold text-base tracking-tight">
-            {t.brandShort}
+          <span className="flex flex-col leading-none">
+            <span className="hidden md:inline font-serif font-bold text-lg lg:text-xl tracking-tight">
+              {t.brand}
+            </span>
+            <span className="md:hidden font-serif font-bold text-base tracking-tight">
+              {t.brandShort}
+            </span>
+            <span className={`text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.16em] mt-1 ${darkMode ? 'text-[#8CB4DE]' : 'text-[#2F6B4C]'}`}>
+              {t.portalTagline}
+            </span>
           </span>
         </a>
 
