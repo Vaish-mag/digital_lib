@@ -926,9 +926,11 @@ export default function HomePage({
                 return (
                   <div
                     key={ex.id}
-                    className={`rounded-3xl border p-5 flex flex-col justify-between space-y-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${cardSurface}`}
+                    className={`group relative rounded-2xl border overflow-hidden flex flex-col justify-between shadow-sm transition hover:-translate-y-1 hover:shadow-lg ${cardSurface}`}
                   >
-                    <div className="space-y-2.5">
+                    <div className={`h-1.5 w-full bg-gradient-to-r ${categoryGradient(ex.categories[0]?.badge)} shrink-0`} />
+
+                    <div className="p-5 space-y-2.5 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         {ex.categories.map((c) => (
                           <span
@@ -968,14 +970,20 @@ export default function HomePage({
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handleOpenExamFromSearch(ex)}
-                      className="w-full py-2.5 rounded-2xl bg-gradient-to-r from-[#2F6B4C] to-[#10263F] hover:brightness-110 text-[#FFFFFF] shadow-sm text-xs font-bold flex items-center justify-center gap-1.5 transition"
+                    <div
+                      className={`p-3 sm:p-4 border-t ${
+                        darkMode ? 'border-[#1C3A52] bg-[#0B1D30]/40' : 'border-[#D9C69C] bg-[#FAF6EE]/60'
+                      }`}
                     >
-                      <span>{t.viewDetailsBtn}</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#1A5FA8]" />
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => handleOpenExamFromSearch(ex)}
+                        className="w-full py-2.5 rounded-2xl bg-gradient-to-r from-[#2F6B4C] to-[#10263F] hover:brightness-110 text-[#FFFFFF] shadow-sm text-xs font-bold flex items-center justify-center gap-1.5 transition"
+                      >
+                        <span>{t.viewDetailsBtn}</span>
+                        <ArrowUpRight className="w-4 h-4 text-[#1A5FA8]" />
+                      </button>
+                    </div>
                   </div>
                 );
               })}
@@ -1041,9 +1049,11 @@ export default function HomePage({
                 return (
                   <div
                     key={ex.id}
-                    className={`rounded-3xl border p-5 flex flex-col justify-between space-y-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${cardSurface}`}
+                    className={`group relative rounded-2xl border overflow-hidden flex flex-col justify-between shadow-sm transition hover:-translate-y-1 hover:shadow-lg ${cardSurface}`}
                   >
-                    <div className="space-y-2.5">
+                    <div className={`h-1.5 w-full bg-gradient-to-r ${categoryGradient(selectedCategoryGroup.badge)} shrink-0`} />
+
+                    <div className="p-5 space-y-2.5 flex-1">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#FAF6EE] dark:bg-[#0B1D30] text-[#101C2C] dark:text-[#1A5FA8] border border-[#D9C69C] dark:border-[#1C3A52]">
                           {ex.shortCode}
@@ -1078,14 +1088,20 @@ export default function HomePage({
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handleOpenExplorePopup(selectedCategoryGroup, ex.id)}
-                      className="w-full py-2.5 rounded-2xl bg-gradient-to-r from-[#2F6B4C] to-[#10263F] hover:brightness-110 text-[#FFFFFF] shadow-sm text-xs font-bold flex items-center justify-center gap-1.5 transition"
+                    <div
+                      className={`p-3 sm:p-4 border-t ${
+                        darkMode ? 'border-[#1C3A52] bg-[#0B1D30]/40' : 'border-[#D9C69C] bg-[#FAF6EE]/60'
+                      }`}
                     >
-                      <span>{t.viewDetailsBtn}</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#1A5FA8]" />
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => handleOpenExplorePopup(selectedCategoryGroup, ex.id)}
+                        className="w-full py-2.5 rounded-2xl bg-gradient-to-r from-[#2F6B4C] to-[#10263F] hover:brightness-110 text-[#FFFFFF] shadow-sm text-xs font-bold flex items-center justify-center gap-1.5 transition"
+                      >
+                        <span>{t.viewDetailsBtn}</span>
+                        <ArrowUpRight className="w-4 h-4 text-[#1A5FA8]" />
+                      </button>
+                    </div>
                   </div>
                 );
               })}
@@ -1103,30 +1119,31 @@ export default function HomePage({
               return (
                 <div
                   key={grp.id}
-                  className={`rounded-3xl border p-5 sm:p-6 flex flex-col justify-between space-y-4 shadow-sm transition hover:-translate-y-1 hover:shadow-md ${cardSurface}`}
+                  className={`group relative rounded-2xl border overflow-hidden flex flex-col justify-between shadow-sm transition hover:-translate-y-1.5 hover:shadow-xl ${cardSurface}`}
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <div
-                          className={`w-9 h-9 rounded-xl bg-gradient-to-br ${categoryGradient(grp.badge)} text-white shadow-sm flex items-center justify-center shrink-0`}
-                        >
-                          {renderCategoryIcon(grp.iconName, 'w-4 h-4')}
-                        </div>
-                        <span
-                          className={`text-[11px] font-extrabold px-2.5 py-1 rounded-full text-white shadow-sm bg-gradient-to-r ${categoryGradient(grp.badge)}`}
-                        >
-                          {lang === 'en' ? grp.badge : grp.badgeHi}
-                        </span>
+                  {/* Service-tile accent band — institutional-portal convention */}
+                  <div className={`h-1.5 w-full bg-gradient-to-r ${categoryGradient(grp.badge)} shrink-0`} />
+
+                  <div className="p-5 sm:p-6 space-y-3 flex-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <div
+                        className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${categoryGradient(grp.badge)} text-white shadow-md flex items-center justify-center shrink-0 transition-transform group-hover:scale-105`}
+                      >
+                        {renderCategoryIcon(grp.iconName, 'w-7 h-7')}
                       </div>
-                      <span className={`text-[11px] font-bold ${mutedText}`}>
+                      <span className={`text-[11px] font-bold text-right pt-1 ${mutedText}`}>
                         {grp.exams.length} {t.examsUnderLbl}
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-xl font-bold leading-snug">
-                      {lang === 'en' ? grp.title : grp.titleHi}
-                    </h3>
+                    <div>
+                      <div className={`text-[10px] font-extrabold uppercase tracking-[0.18em] ${accentText}`}>
+                        {lang === 'en' ? grp.badge : grp.badgeHi}
+                      </div>
+                      <h3 className="font-serif text-xl font-bold leading-snug mt-0.5">
+                        {lang === 'en' ? grp.title : grp.titleHi}
+                      </h3>
+                    </div>
 
                     <p className={`text-xs leading-relaxed font-medium ${mutedText}`}>
                       {lang === 'en' ? grp.summary : grp.summaryHi}
@@ -1162,7 +1179,11 @@ export default function HomePage({
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 pt-1">
+                  <div
+                    className={`flex items-center gap-2 p-3 sm:p-4 border-t ${
+                      darkMode ? 'border-[#1C3A52] bg-[#0B1D30]/40' : 'border-[#D9C69C] bg-[#FAF6EE]/60'
+                    }`}
+                  >
                     <button
                       type="button"
                       onClick={() => handleOpenExplorePopup(grp)}
@@ -1177,8 +1198,8 @@ export default function HomePage({
                       title={t.showAllExamsInCard}
                       className={`px-3.5 py-2.5 rounded-2xl border text-xs font-bold transition ${
                         darkMode
-                          ? 'border-[#1C3A52] hover:border-[#1A5FA8]'
-                          : 'border-[#D9C69C] bg-[#FAF6EE]/70 hover:border-[#101C2C]'
+                          ? 'border-[#1C3A52] hover:border-[#1A5FA8] bg-[#101C2C]'
+                          : 'border-[#D9C69C] bg-[#FFFFFF] hover:border-[#101C2C]'
                       }`}
                     >
                       {t.showAllExamsInCard}
